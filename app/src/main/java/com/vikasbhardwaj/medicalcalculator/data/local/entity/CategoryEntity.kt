@@ -3,8 +3,8 @@ package com.vikasbhardwaj.medicalcalculator.data.local.entity
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "calculator_categories")
-data class CalculatorCategoryEntity(
+@Entity(tableName = "categories")
+data class CategoryEntity(
     @PrimaryKey val id: String,
     val name: String,
     val slug: String

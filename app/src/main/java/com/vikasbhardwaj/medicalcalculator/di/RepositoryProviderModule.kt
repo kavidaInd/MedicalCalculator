@@ -1,11 +1,11 @@
 package com.vikasbhardwaj.medicalcalculator.di
 
 import com.vikasbhardwaj.medicalcalculator.data.local.CalculatorDao
+import com.vikasbhardwaj.medicalcalculator.data.local.CalculatorDetailsDao
 import com.vikasbhardwaj.medicalcalculator.data.local.CategoryDao
 import com.vikasbhardwaj.medicalcalculator.data.local.LastUpdateDao
 import com.vikasbhardwaj.medicalcalculator.data.remote.MedicalCalculatorApi
 import com.vikasbhardwaj.medicalcalculator.data.repository.MedicalCalculatorRepositoryImpl
-import com.vikasbhardwaj.medicalcalculator.domain.repository.DataStoreRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -22,8 +22,9 @@ object RepositoryProviderModule {
         api: MedicalCalculatorApi,
         calculatorDao: CalculatorDao,
         categoryDao: CategoryDao,
-        lastUpdateDao: LastUpdateDao
+        lastUpdateDao: LastUpdateDao,
+        calculatorDetailsDao: CalculatorDetailsDao
         ): MedicalCalculatorRepositoryImpl {
-        return MedicalCalculatorRepositoryImpl(api, calculatorDao, categoryDao, lastUpdateDao)
+        return MedicalCalculatorRepositoryImpl(api, calculatorDao, categoryDao, lastUpdateDao, calculatorDetailsDao)
     }
 }

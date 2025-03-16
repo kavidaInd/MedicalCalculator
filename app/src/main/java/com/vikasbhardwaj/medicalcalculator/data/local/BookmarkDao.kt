@@ -24,4 +24,7 @@ interface BookmarkDao {
 
     @Query("SELECT COUNT(*) > 0 FROM bookmarks WHERE calculatorId = :id")
     fun isBookmarked(id: String): Flow<Boolean>  // ✅ Returns Flow<Boolean> directly
+
+    @Query("SELECT * FROM bookmarks WHERE calculatorId = :calculatorId LIMIT 1")
+    fun getBookmarkByIdFlow(calculatorId: String): Flow<BookmarkEntity?>
 }

@@ -11,8 +11,8 @@ interface LastUpdateDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertOrUpdate(lastUpdate: LastUpdateEntity)
 
-    @Query("SELECT lastUpdated FROM last_update_tracker WHERE id = :id AND type = :type")
-    suspend fun getLastUpdate(id: String, type: String): Long?
+    @Query("SELECT lastUpdated FROM last_update_tracker WHERE id = :id")
+    suspend fun getLastUpdate(id: String): Long?
 
     @Query("DELETE FROM last_update_tracker WHERE lastUpdated < :threshold")
     suspend fun clearExpiredData(threshold: Long)

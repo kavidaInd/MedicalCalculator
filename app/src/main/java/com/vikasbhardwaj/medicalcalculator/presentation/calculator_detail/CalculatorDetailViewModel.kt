@@ -1,6 +1,5 @@
 package com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.vikasbhardwaj.medicalcalculator.data.repository.MedicalCalculatorRepositoryImpl
@@ -181,7 +180,7 @@ class CalculatorDetailViewModel @Inject constructor(
             } else {
                 bookmarkRepository.addBookmark(calculator)
             }
-            observeBookmarkStatus(calculator.id) // Refresh bookmark status
         }
     }
+
 }

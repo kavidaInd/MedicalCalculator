@@ -1,19 +1,19 @@
 package com.vikasbhardwaj.medicalcalculator.data.local
 
 import androidx.room.*
-import com.vikasbhardwaj.medicalcalculator.data.local.entity.CalculatorCategoryEntity
+import com.vikasbhardwaj.medicalcalculator.data.local.entity.CategoryEntity
 
 @Dao
 interface CategoryDao {
     // Insert & Update
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertCategories(categories: List<CalculatorCategoryEntity>)
+    suspend fun insertCategories(categories: List<CategoryEntity>)
 
     // Get Data
-    @Query("SELECT * FROM calculator_categories")
-    suspend fun getCategories(): List<CalculatorCategoryEntity>
+    @Query("SELECT * FROM categories")
+    suspend fun getCategories(): List<CategoryEntity>
 
     // Delete
-    @Query("DELETE FROM calculator_categories")
+    @Query("DELETE FROM categories")
     suspend fun clearCategories()
 }

@@ -6,19 +6,20 @@ import com.vikasbhardwaj.medicalcalculator.data.local.entity.*
 
 @Database(
     entities = [
-        CalculatorCategoryEntity::class,
+        CategoryEntity::class,
         CalculatorEntity::class,
         CalculatorDetailEntity::class,
         LastUpdateEntity::class,
         BookmarkEntity::class
                ],
-    version = 3,
+    version = 1,
     exportSchema = false
 )
 
 abstract class MedicalCalculatorDatabase : RoomDatabase() {
     abstract fun calculatorDao(): CalculatorDao
     abstract fun categoryDao(): CategoryDao
+    abstract fun calculatorDetailDao(): CalculatorDetailsDao
     abstract fun lastUpdateDao(): LastUpdateDao
     abstract fun bookmarkDao(): BookmarkDao
 }

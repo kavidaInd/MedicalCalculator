@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.vikasbhardwaj.medicalcalculator.data.local.BookmarkDao
 import com.vikasbhardwaj.medicalcalculator.data.local.CalculatorDao
+import com.vikasbhardwaj.medicalcalculator.data.local.CalculatorDetailsDao
 import com.vikasbhardwaj.medicalcalculator.data.local.CategoryDao
 import com.vikasbhardwaj.medicalcalculator.data.local.LastUpdateDao
 import com.vikasbhardwaj.medicalcalculator.data.local.MedicalCalculatorDatabase
@@ -32,7 +33,7 @@ object DatabaseModule {
             MedicalCalculatorDatabase::class.java,
             "medical_calculator_db"
         )
-//            .fallbackToDestructiveMigration() // Clears data but prevents crashes
+            .fallbackToDestructiveMigration() // Clears data but prevents crashes
             .addTypeConverter(fieldConverter)
             .addTypeConverter(interpretationConverter)
             .build()
@@ -64,6 +65,11 @@ object DatabaseModule {
     @Provides
     fun provideBookmarkDao(database: MedicalCalculatorDatabase): BookmarkDao {
         return database.bookmarkDao()
+    }
+
+    @Provides
+    fun provideCalculatorDetailsDao(database: MedicalCalculatorDatabase): CalculatorDetailsDao {
+        return database.calculatorDetailDao()
     }
 
 }

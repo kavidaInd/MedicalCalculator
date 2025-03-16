@@ -12,12 +12,12 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.vikasbhardwaj.medicalcalculator.R
-import com.vikasbhardwaj.medicalcalculator.data.remote.dto.CalculatorCategory
+import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Category
 
 @Composable
 fun CategoriesScreen(
     viewModel: CategoriesViewModel = hiltViewModel(),
-    onCategoryClicked: (CalculatorCategory) -> Unit
+    onCategoryClicked: (Category) -> Unit
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -55,7 +55,7 @@ fun CategoriesScreen(
 }
 
 @Composable
-fun CategoryItem(category: CalculatorCategory, onCategoryClicked: (CalculatorCategory) -> Unit) {
+fun CategoryItem(category: Category, onCategoryClicked: (Category) -> Unit) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
