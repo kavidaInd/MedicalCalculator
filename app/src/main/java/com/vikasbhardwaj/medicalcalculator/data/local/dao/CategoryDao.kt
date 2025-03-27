@@ -1,4 +1,4 @@
-package com.vikasbhardwaj.medicalcalculator.data.local
+package com.vikasbhardwaj.medicalcalculator.data.local.dao
 
 import androidx.room.*
 import com.vikasbhardwaj.medicalcalculator.data.local.entity.CategoryEntity

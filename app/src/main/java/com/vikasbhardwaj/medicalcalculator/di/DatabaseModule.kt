@@ -2,11 +2,11 @@ package com.vikasbhardwaj.medicalcalculator.di
 
 import android.content.Context
 import androidx.room.Room
-import com.vikasbhardwaj.medicalcalculator.data.local.BookmarkDao
-import com.vikasbhardwaj.medicalcalculator.data.local.CalculatorDao
-import com.vikasbhardwaj.medicalcalculator.data.local.CalculatorDetailsDao
-import com.vikasbhardwaj.medicalcalculator.data.local.CategoryDao
-import com.vikasbhardwaj.medicalcalculator.data.local.LastUpdateDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.BookmarkDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.CalculatorDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.CalculatorDetailsDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.CategoryDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.LastUpdateDao
 import com.vikasbhardwaj.medicalcalculator.data.local.MedicalCalculatorDatabase
 import com.vikasbhardwaj.medicalcalculator.data.local.converters.FieldConverter
 import com.vikasbhardwaj.medicalcalculator.data.local.converters.InterpretationConverter

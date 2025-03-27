@@ -9,6 +9,10 @@ sealed interface DataError : Error {
         UNAUTHORIZED,
         UNKNOWN
     }
+
+    enum class Database: DataError {
+        NO_RESULTS_FOUND
+    }
 }
 
 fun httpCodeToNetworkError(code: Int): DataError.Network {

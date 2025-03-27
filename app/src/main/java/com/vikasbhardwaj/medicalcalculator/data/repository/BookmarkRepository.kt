@@ -1,6 +1,6 @@
 package com.vikasbhardwaj.medicalcalculator.data.repository
 
-import com.vikasbhardwaj.medicalcalculator.data.local.BookmarkDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.BookmarkDao
 import com.vikasbhardwaj.medicalcalculator.data.local.entity.BookmarkEntity
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.CalculatorDetail
 import kotlinx.coroutines.flow.Flow

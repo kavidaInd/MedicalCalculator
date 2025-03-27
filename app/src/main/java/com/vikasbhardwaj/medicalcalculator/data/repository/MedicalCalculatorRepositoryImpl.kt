@@ -1,9 +1,9 @@
 package com.vikasbhardwaj.medicalcalculator.data.repository
 
-import com.vikasbhardwaj.medicalcalculator.data.local.CalculatorDao
-import com.vikasbhardwaj.medicalcalculator.data.local.CalculatorDetailsDao
-import com.vikasbhardwaj.medicalcalculator.data.local.CategoryDao
-import com.vikasbhardwaj.medicalcalculator.data.local.LastUpdateDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.CalculatorDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.CalculatorDetailsDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.CategoryDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.LastUpdateDao
 import com.vikasbhardwaj.medicalcalculator.data.local.entity.*
 import com.vikasbhardwaj.medicalcalculator.data.remote.MedicalCalculatorApi
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.CalculatorDetail
@@ -39,7 +39,6 @@ class MedicalCalculatorRepositoryImpl @Inject constructor(
         val localData = categoryDao.getCategories()
 
         if (localData.isNotEmpty() && (currentTime - lastUpdated) < oneWeekInMillis) {
-            // ✅ Use local data if it exists and is fresh
             emit(Result.Success(localData.map { Category(it.id, it.name, it.slug) }))
             return@flow
         }
@@ -67,7 +66,6 @@ class MedicalCalculatorRepositoryImpl @Inject constructor(
         val localData = calculatorDao.getCalculators(categoryId)
 
         if (localData.isNotEmpty() && (currentTime - lastUpdated) < oneWeekInMillis) {
-            // ✅ Use local database first
             emit(Result.Success(localData.map { Calculator(it.id, it.name, it.description) }))
             return@flow
         }
@@ -97,7 +95,6 @@ class MedicalCalculatorRepositoryImpl @Inject constructor(
         val localData = calculatorDetailsDao.getCalculatorDetail(id)
 
         if (localData != null && (currentTime - lastUpdated) < oneWeekInMillis) {
-            // ✅ Use local data
             emit(Result.Success(CalculatorDetail(
                 id = localData.id,
                 title = localData.title,
@@ -146,5 +143,76 @@ class MedicalCalculatorRepositoryImpl @Inject constructor(
             }
         }
     }
+
+    /**
+     * Search calculators (Offline)
+     */
+    fun searchCalculators(query: String): Flow<Result<List<Calculator>, RootError>> = flow {
+        val localData = calculatorDao.searchCalculators(query)
+
+        if (localData.isNotEmpty()) {
+            emit(Result.Success(localData.map { Calculator(it.id, it.name, it.description) }))
+        } else {
+            emit(Result.Error(DataError.Database.NO_RESULTS_FOUND, null))
+        }
+    }
+
+    /**
+     * Get all calculators (Offline-First)
+     */
+    fun getAllCalculators(): Flow<Result<List<Calculator>, RootError>> = flow {
+        val currentTime = System.currentTimeMillis()
+        val oneWeekInMillis = 7 * 24 * 60 * 60 * 1000
+        val uniqueId = "all_calculators"
+        val lastUpdated = lastUpdateDao.getLastUpdate(uniqueId) ?: 0
+
+        val localData = calculatorDao.getAllCalculators()
+
+        if (localData.isNotEmpty() && (currentTime - lastUpdated) < oneWeekInMillis) {
+            emit(Result.Success(localData.map { Calculator(it.id, it.name, it.description) }))
+            return@flow
+        }
+
+        try {
+            val response = api.getAllCalculators()
+            calculatorDao.insertCalculators(response.map { CalculatorEntity(it.id, it.name, it.description, it.categoryId ?: "") })
+            lastUpdateDao.insertOrUpdate(LastUpdateEntity(uniqueId, "all", "calculator_list", currentTime))
+            emit(Result.Success(response))
+        } catch (e: Exception) {
+            emit(handleError(e))
+        }
+
+    }
+
+    suspend fun isCalculatorsDataExpired(): Boolean {
+        val lastUpdatedTime = lastUpdateDao.getLastUpdatedTime("all_calculators") ?: return true
+        val oneWeekMillis = 7 * 24 * 60 * 60 * 1000L
+        return System.currentTimeMillis() - lastUpdatedTime > oneWeekMillis
+    }
+
+
+    suspend fun updateAllCalculators() {
+        try {
+            val response = api.getAllCalculators() // Fetch from API
+            if (response.isNotEmpty()) {  // Ensure response is valid
+                val calculators = response.map {
+                    CalculatorEntity(it.id, it.name, it.description, it.categoryId ?: "")
+                }
+                calculatorDao.insertCalculators(calculators)
+
+                lastUpdateDao.insertOrUpdate(
+                    LastUpdateEntity(
+                        id = "all_calculators",
+                        categoryId = null,
+                        type = "calculator_list",
+                        lastUpdated = System.currentTimeMillis()
+                    )
+                )
+            }
+        } catch (e: Exception) {
+            e.printStackTrace() // Log errors for debugging
+        }
+    }
+
 
 }

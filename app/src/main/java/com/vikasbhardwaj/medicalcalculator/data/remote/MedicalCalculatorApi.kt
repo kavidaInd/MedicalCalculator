@@ -16,4 +16,7 @@ interface MedicalCalculatorApi {
 
     @GET("calculator/{id}")
     suspend fun getCalculatorDetails(@Path("id") id: String): CalculatorDetail
+
+    @GET("calculators")
+    suspend fun getAllCalculators(): List<Calculator>
 }

@@ -2,6 +2,7 @@ package com.vikasbhardwaj.medicalcalculator.presentation.categories
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Calculator
 import com.vikasbhardwaj.medicalcalculator.data.repository.MedicalCalculatorRepositoryImpl
 import com.vikasbhardwaj.medicalcalculator.domain.util.DataError
 import com.vikasbhardwaj.medicalcalculator.domain.util.Result
@@ -22,6 +23,7 @@ class CategoriesViewModel @Inject constructor(
     val uiState = _uiState.asStateFlow()
 
     init {
+        refreshCalculatorsIfNeeded()
         getCategories()
     }
 
@@ -41,14 +43,69 @@ class CategoriesViewModel @Inject constructor(
                     }
 
                     is Result.Success -> {
-                        _uiState.update { it.copy(categories = result.data, isLoading = false) }
+                        _uiState.update {
+                            it.copy(
+                                categories = result.data,
+                                isLoading = false
+                            )
+                        }
                     }
                 }
             }
         }
     }
 
+    fun searchCalculators(query: String) {
+        if (query.isBlank()) {
+            _uiState.update { it.copy(searchedCalculators = emptyList(), isLoading = false) }
+            return
+        }
+
+        _uiState.update { it.copy(isLoading = true) }
+
+        viewModelScope.launch {
+            repository.searchCalculators(query).collect { result ->
+                when (result) {
+                    is Result.Error -> {
+                        _uiState.update {
+                            it.copy(
+                                errorMessage = (result.error as? DataError.Network)?.toNetworkErrorMessageId(),
+                                isLoading = false
+                            )
+                        }
+                    }
+
+                    is Result.Success -> {
+                        _uiState.update {
+                            it.copy(
+                                searchedCalculators = result.data,
+                                isLoading = false
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    fun clearSearch() {
+        _uiState.update { it.copy(searchedCalculators = emptyList()) }
+    }
+
     fun clearErrorMessage() {
         _uiState.update { it.copy(errorMessage = null) }
     }
+
+    /**
+     * ✅ Check if calculators are outdated and update them if needed
+     */
+    private fun refreshCalculatorsIfNeeded() {
+        viewModelScope.launch {
+            val isExpired = repository.isCalculatorsDataExpired() // Check expiry from DB
+            if (isExpired) {
+                repository.updateAllCalculators() // Fetch and update calculators
+            }
+        }
+    }
+
 }

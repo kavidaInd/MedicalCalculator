@@ -55,53 +55,34 @@ import com.vikasbhardwaj.medicalcalculator.presentation.welcome.WelcomeViewModel
 fun RootNavHost(navController: NavHostController, startDestination: String) {
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
     var appBarTitle by rememberSaveable { mutableStateOf("Medical Calculator") }
-
     var selectedItem by rememberSaveable { mutableIntStateOf(0) }
 
-    val showBottomBar by remember {
-        derivedStateOf {
-            currentBackStackEntry?.destination?.hierarchy?.any {
-                it.route in listOf(Screens.Welcome.route, Screens.SignIn.route)
-            } == false
-        }
-    }
-
-    val showTopBar by remember {
-        derivedStateOf {
-            currentBackStackEntry?.destination?.route !in listOf(Screens.Welcome.route, Screens.SignIn.route)
-        }
-    }
-
-    val title = remember {
-        derivedStateOf {
-            when (currentBackStackEntry?.destination?.route) {
-                Screens.Categories.route -> "Calculator Categories"
-                Screens.CalculatorList.route -> "Calculators"
-                Screens.CalculatorDetail.route -> "Calculator Detail"
-                Screens.Account.route -> "Account"
-                else -> "Medical Calculator"
-            }
-        }
-    }
-
-    val items = listOf(
+    val bottomNavItems = listOf(
         Screens.Categories,
         Screens.Bookmark,
-        Screens.Account,
-        )
+        Screens.Account
+    )
 
+    val hideTopBarRoutes = setOf(Screens.Welcome.route, Screens.SignIn.route)
+    val hideBottomBarRoutes = setOf(Screens.Welcome.route, Screens.SignIn.route)
+
+    val currentRoute = currentBackStackEntry?.destination?.route
+
+    val showTopBar by remember { derivedStateOf { currentRoute !in hideTopBarRoutes } }
+    val showBottomBar by remember { derivedStateOf { currentRoute !in hideBottomBarRoutes } }
+
+    val titleMap = mapOf(
+        Screens.Categories.route to "Calculator Categories",
+        Screens.CalculatorList.route to "Calculators",
+        Screens.CalculatorDetail.route to "Calculator Detail",
+        Screens.Account.route to "Account",
+        Screens.Bookmark.route to "Bookmarks"
+    )
+
+    // Ensure appBarTitle updates dynamically
     LaunchedEffect(currentBackStackEntry) {
-        currentBackStackEntry?.destination?.route?.let { route ->
-            selectedItem = items.indexOfFirst { it.route == route }.takeIf { it != -1 } ?: 0
-        }
-    }
-
-    val signInScreen = currentBackStackEntry?.destination?.hierarchy?.any {
-        it.route == Screens.SignIn.route
-    } == true
-
-    if (signInScreen) {
-        selectedItem = 0
+        appBarTitle = titleMap[currentRoute] ?: "Medical Calculator"
+        selectedItem = bottomNavItems.indexOfFirst { it.route == currentRoute }.takeIf { it != -1 } ?: 0
     }
 
     Scaffold(
@@ -110,7 +91,7 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                 TopAppBar(
                     title = { Text(appBarTitle) },
                     navigationIcon = {
-                        if (currentBackStackEntry?.destination?.route != Screens.Categories.route) {
+                        if (currentRoute != Screens.Categories.route) {
                             IconButton(onClick = { navController.popBackStack() }) {
                                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                             }
@@ -126,22 +107,15 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
         bottomBar = {
             if (showBottomBar) {
                 NavigationBar {
-                    items.forEachIndexed { index, screen ->
+                    bottomNavItems.forEachIndexed { index, screen ->
                         NavigationBarItem(
-                            icon = {
-                                Icon(
-                                    painter = painterResource(id = screen.icon),
-                                    contentDescription = stringResource(id = screen.label)
-                                )
-                            },
+                            icon = { Icon(painter = painterResource(id = screen.icon), contentDescription = stringResource(id = screen.label)) },
                             label = { Text(text = stringResource(id = screen.label)) },
                             selected = selectedItem == index,
                             onClick = {
                                 selectedItem = index
                                 navController.navigate(screen.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) {
-                                        saveState = true
-                                    }
+                                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
                                     launchSingleTop = true
                                     restoreState = true
                                 }
@@ -192,11 +166,9 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                 )
             }
 
-
             composable(Screens.Account.route) {
                 val accountViewModel: AccountViewModel = hiltViewModel()
                 val uiState by accountViewModel.uiState.collectAsState()
-                appBarTitle = "Account"
                 AccountScreen(
                     userData = uiState.userData,
                     isLoading = uiState.isLoading,
@@ -217,10 +189,12 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
             }
 
             composable(Screens.Categories.route) {
-                appBarTitle = "Calculator Categories" // 🔹 Update title when entering category screen
                 CategoriesScreen(
                     onCategoryClicked = { category ->
-                        navController.navigate(Screens.CalculatorList.createRoute(category.slug))
+                            navController.navigate(Screens.CalculatorList.createRoute(category.slug))
+                                        },
+                    onCalculatorClicked = { calculator ->
+                            navController.navigate(Screens.CalculatorDetail.createRoute(calculator.id))
                     }
                 )
             }
@@ -230,7 +204,6 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                 arguments = listOf(navArgument("category") { type = NavType.StringType })
             ) { backStackEntry ->
                 val category = backStackEntry.arguments?.getString("category") ?: ""
-                appBarTitle = category.replaceFirstChar { it.uppercase() } + " Calculators" // 🔹 Update title with category name
                 CalculatorListScreen(
                     category = category,
                     onCalculatorClicked = { calculatorId ->
@@ -240,18 +213,17 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
             }
 
             composable(
-                    route = Screens.CalculatorDetail.route,
-                    arguments = listOf(navArgument("calculatorId") { type = NavType.StringType })
-                ) { backStackEntry ->
-                    val calculatorId = backStackEntry.arguments?.getString("calculatorId") ?: ""
-                    CalculatorDetailScreen(
-                        calculatorId = calculatorId,
-                        onTitleChange = { title -> appBarTitle = title }
-                    )
-                }
+                route = Screens.CalculatorDetail.route,
+                arguments = listOf(navArgument("calculatorId") { type = NavType.StringType })
+            ) { backStackEntry ->
+                val calculatorId = backStackEntry.arguments?.getString("calculatorId") ?: ""
+                CalculatorDetailScreen(
+                    calculatorId = calculatorId,
+                    onTitleChange = { title -> appBarTitle = title }
+                )
+            }
 
-            composable("bookmarks") {
-                appBarTitle = "Bookmarks"
+            composable(Screens.Bookmark.route) {
                 BookmarkScreen()
             }
         }

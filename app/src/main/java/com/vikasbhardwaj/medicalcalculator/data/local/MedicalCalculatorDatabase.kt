@@ -2,6 +2,11 @@ package com.vikasbhardwaj.medicalcalculator.data.local
 
 import androidx.room.*
 import androidx.room.RoomDatabase
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.BookmarkDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.CalculatorDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.CalculatorDetailsDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.CategoryDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.LastUpdateDao
 import com.vikasbhardwaj.medicalcalculator.data.local.entity.*
 
 @Database(

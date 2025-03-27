@@ -1,9 +1,9 @@
 package com.vikasbhardwaj.medicalcalculator.di
 
-import com.vikasbhardwaj.medicalcalculator.data.local.CalculatorDao
-import com.vikasbhardwaj.medicalcalculator.data.local.CalculatorDetailsDao
-import com.vikasbhardwaj.medicalcalculator.data.local.CategoryDao
-import com.vikasbhardwaj.medicalcalculator.data.local.LastUpdateDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.CalculatorDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.CalculatorDetailsDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.CategoryDao
+import com.vikasbhardwaj.medicalcalculator.data.local.dao.LastUpdateDao
 import com.vikasbhardwaj.medicalcalculator.data.remote.MedicalCalculatorApi
 import com.vikasbhardwaj.medicalcalculator.data.repository.MedicalCalculatorRepositoryImpl
 import dagger.Module

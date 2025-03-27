@@ -1,4 +1,4 @@
-package com.vikasbhardwaj.medicalcalculator.data.local
+package com.vikasbhardwaj.medicalcalculator.data.local.dao
 
 import androidx.room.*
 import com.vikasbhardwaj.medicalcalculator.data.local.entity.*
@@ -15,4 +15,9 @@ interface CalculatorDao {
     @Query("DELETE FROM calculators")
     suspend fun clearCalculators()
 
+    @Query("SELECT * FROM calculators WHERE name LIKE '%' || :query || '%'")
+    suspend fun searchCalculators(query: String): List<CalculatorEntity>
+
+    @Query("SELECT * FROM calculators")
+    suspend fun getAllCalculators(): List<CalculatorEntity>
 }
