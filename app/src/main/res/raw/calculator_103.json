@@ -1,0 +1,48 @@
+{
+  "id": 103,
+  "title": "Heart Rate Calculator",
+  "category": 1,
+  "formula": "(220 - age - resting_heart_rate) * intensity / 100 + resting_heart_rate",
+  "resultUnit": "bpm",
+  "fields": [
+    {
+      "name": "Age",
+      "unit": ["yrs"],
+      "baseUnit": "yrs",
+      "type": "number"
+    },
+    {
+      "name": "Resting Heart Rate",
+      "unit": ["bpm"],
+      "baseUnit": "bpm",
+      "type": "number"
+    },
+    {
+      "name": "Intensity",
+      "unit": ["%"],
+      "baseUnit": "%",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Below Target Zone",
+      "min": 0,
+      "max": 50,
+      "color": "#FFA07A"
+    },
+    {
+      "label": "Target Heart Rate Zone",
+      "min": 50,
+      "max": 85,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Above Target Zone",
+      "min": 86,
+      "max": 220,
+      "color": "#FF6347"
+    }
+  ],
+  "description": "## Heart Rate Calculator\n\nThe Heart Rate Calculator uses the Karvonen formula to estimate your target heart rate zone during exercise.\n\n### Formula Explanation\n- **220 - Age**: This provides a rough estimate of your maximum heart rate.\n- **Resting Heart Rate**: Your resting pulse, typically measured when you wake up.\n- **Intensity**: The percentage of effort at which you wish to exercise.\n\n### How to Use\n1. Enter your age in years.\n2. Provide your resting heart rate in beats per minute (bpm).\n3. Choose your desired exercise intensity percentage.\n\nThe result will indicate your estimated heart rate for the given intensity.\n\n### Target Heart Rate Zone\n- **50-85%**: Ideal for cardiovascular exercise.\n- **Below 50%**: Low effort, good for warm-up or recovery.\n- **Above 85%**: High intensity, suitable for experienced athletes.\n\nMake sure to consult a healthcare provider before starting any intense exercise routine."
+}

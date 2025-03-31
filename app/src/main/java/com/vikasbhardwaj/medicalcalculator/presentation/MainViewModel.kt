@@ -18,19 +18,24 @@ class MainViewModel @Inject constructor(
     private val authRepository: AuthRepository
 ) : ViewModel() {
 
-    private val _startDestination = MutableStateFlow(Screens.SignIn.route) // ✅ Flow for UI updates
+    private val _startDestination = MutableStateFlow("") // ✅ Start with an empty state
     val startDestination = _startDestination.asStateFlow()
+
+    private val _isInitialized = MutableStateFlow(false)
+    val isInitialized = _isInitialized.asStateFlow()
 
     init {
         viewModelScope.launch {
             val isOnboardingCompleted = dataStoreRepository.readOnboardingState().first()
-            val isUserLoggedIn = dataStoreRepository.isUserLoggedIn().first() // ✅ Fetch login state from DataStore
+            val isUserLoggedIn = dataStoreRepository.isUserLoggedIn().first()
 
             _startDestination.value = when {
                 !isOnboardingCompleted -> Screens.Welcome.route
                 isUserLoggedIn -> Screens.Categories.route
                 else -> Screens.SignIn.route
             }
+
+            _isInitialized.value = true
         }
     }
 }

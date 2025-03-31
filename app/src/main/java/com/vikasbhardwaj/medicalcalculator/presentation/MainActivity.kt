@@ -11,13 +11,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.rememberNavController
 import com.vikasbhardwaj.medicalcalculator.presentation.navigation.RootNavHost
 import com.vikasbhardwaj.medicalcalculator.presentation.ui.theme.NewsShoTheme
 import dagger.hilt.android.AndroidEntryPoint
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -27,7 +24,11 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setupSplashScreen()
+        var keepSplashScreenOn = true
+
+        // Install splash screen and hold it until startDestination is ready
+        installSplashScreen().setKeepOnScreenCondition { keepSplashScreenOn }
+
         enableEdgeToEdge()
 
         setContent {
@@ -37,22 +38,21 @@ class MainActivity : ComponentActivity() {
                     color = MaterialTheme.colorScheme.background
                 ) {
                     val navController = rememberNavController()
-                    val startDestination by viewModel.startDestination.collectAsState() // ✅ Observe changes properly
+                    val startDestination by viewModel.startDestination.collectAsState()
 
-                    RootNavHost(navController = navController, startDestination = startDestination)
+                    // Dismiss splash screen once startDestination is ready
+                    LaunchedEffect(startDestination) {
+                        if (startDestination.isNotEmpty()) {
+                            keepSplashScreenOn = false
+                        }
+                    }
+
+                    // Navigate using the correct startDestination
+                    if (startDestination.isNotEmpty()) {
+                        RootNavHost(navController = navController, startDestination = startDestination)
+                    }
                 }
             }
-        }
-    }
-
-    private fun setupSplashScreen() {
-        var keepSplashScreenOn = true
-
-        installSplashScreen().setKeepOnScreenCondition { keepSplashScreenOn }
-
-        lifecycleScope.launch {
-            delay(1000)
-            keepSplashScreenOn = false
         }
     }
 }

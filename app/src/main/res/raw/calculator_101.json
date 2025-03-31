@@ -1,0 +1,28 @@
+{
+  "id": 101,
+  "title": "BMI Calculator",
+  "category": 1,
+  "description": "Calculate your Body Mass Index (BMI).",
+  "formula": "weight / (height ^ 2)",
+  "resultUnit": "kg/m2",
+  "fields": [
+    {
+      "name": "Weight",
+      "unit": ["kg", "lb"],
+      "baseUnit": "kg",
+      "type": "number"
+    },
+    {
+      "name": "Height",
+      "unit": ["cm", "m", "ft", "in"],
+      "baseUnit": "m",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    { "label": "Underweight", "min": 0, "max": 18.5, "color": "#ADD8E6" },
+    { "label": "Normal weight", "min": 18.5, "max": 24.9, "color": "#90EE90" },
+    { "label": "Overweight", "min": 25, "max": 29.9, "color": "#FFD700" },
+    { "label": "Obese", "min": 30, "max": 10000, "color": "#FF4500" }
+  ]
+}

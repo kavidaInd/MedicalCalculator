@@ -1,0 +1,55 @@
+{
+  "id": 102,
+  "title": "BMR Calculator",
+  "category": 1,
+  "description": "Calculate your Basal Metabolic Rate (BMR).",
+  "formula": "if (gender == 'male') then (10 * weight + 6.25 * height - 5 * age + 5) else (10 * weight + 6.25 * height - 5 * age - 161)",
+  "resultUnit": "kcal/day",
+  "fields": [
+    {
+      "name": "Weight",
+      "unit": ["kg", "lb"],
+      "baseUnit": "kg",
+      "type": "number"
+    },
+    {
+      "name": "Height",
+      "unit": ["cm", "m", "ft", "in"],
+      "baseUnit": "cm",
+      "type": "number"
+    },
+    {
+      "name": "Age",
+      "unit": ["yrs"],
+      "baseUnit": "yrs",
+      "type": "number"
+    },
+    {
+      "name": "Gender",
+      "options": ["male", "female"],
+      "unit": ["no_unit"],
+      "baseUnit": "male",
+      "type": "radio"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal BMR Range",
+      "min": 1200,
+      "max": 2500,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Abnormal BMR Range",
+      "min": 0,
+      "max": 1199,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Abnormal BMR Range",
+      "min": 2501,
+      "max": 100000,
+      "color": "#90EE90"
+    }
+  ]
+}

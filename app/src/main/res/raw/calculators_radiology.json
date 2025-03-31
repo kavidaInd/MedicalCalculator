@@ -1,0 +1,62 @@
+[
+  {
+    "id": "2101",
+    "name": "CT Dose Index Calculator",
+    "description": "Calculate the CT dose index for radiation exposure.",
+    "categoryId": "21"
+  },
+  {
+    "id": "2102",
+    "name": "Radiation Risk Assessment Tool",
+    "description": "Estimate radiation risk based on imaging modality.",
+    "categoryId": "21"
+  },
+  {
+    "id": "2103",
+    "name": "Chest X-ray Interpretation Guide",
+    "description": "Assist in the systematic interpretation of chest X-rays.",
+    "categoryId": "21"
+  },
+  {
+    "id": "2104",
+    "name": "MRI Contrast Dosage Calculator",
+    "description": "Calculate the required dosage of MRI contrast agents.",
+    "categoryId": "21"
+  },
+  {
+    "id": "2105",
+    "name": "Bone Age Assessment Tool",
+    "description": "Estimate bone age using radiographic data.",
+    "categoryId": "21"
+  },
+  {
+    "id": "2106",
+    "name": "Mammography Risk Assessment",
+    "description": "Evaluate breast cancer risk based on mammography results.",
+    "categoryId": "21"
+  },
+  {
+    "id": "2107",
+    "name": "Ultrasound Biometry Calculator",
+    "description": "Calculate fetal biometry parameters from ultrasound measurements.",
+    "categoryId": "21"
+  },
+  {
+    "id": "2108",
+    "name": "PET-CT SUV Calculator",
+    "description": "Calculate Standardized Uptake Values (SUV) for PET-CT scans.",
+    "categoryId": "21"
+  },
+  {
+    "id": "2109",
+    "name": "Lung Nodule Risk Calculator",
+    "description": "Estimate the risk of malignancy in lung nodules detected on CT.",
+    "categoryId": "21"
+  },
+  {
+    "id": "2110",
+    "name": "Radiographic Fracture Risk Assessment",
+    "description": "Evaluate fracture risk based on radiographic findings.",
+    "categoryId": "21"
+  }
+]

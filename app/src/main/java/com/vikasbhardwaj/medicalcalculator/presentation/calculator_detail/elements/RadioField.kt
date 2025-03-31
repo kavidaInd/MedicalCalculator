@@ -13,7 +13,11 @@ import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.Calcul
 @Composable
 fun RadioField(field: Field, uiState: CalculatorDetailUiState, viewModel: CalculatorDetailViewModel) {
     val options = field.options ?: emptyList()
-    val selected = uiState.inputs[field.name] ?: options.firstOrNull()
+    val selected = uiState.inputs[field.name]?.takeIf { it in options } ?: options.firstOrNull()
+
+    if (selected == null) {
+        viewModel.updateInput(field.name, options.first())
+    }
 
     Column {
         Text(text = field.name)

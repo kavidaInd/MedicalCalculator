@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1101",
+    "name": "Pediatric Growth Chart",
+    "description": "Evaluate a child's growth using WHO or CDC growth charts",
+    "categoryId": "11"
+  },
+  {
+    "id": "1102",
+    "name": "APGAR Score Calculator",
+    "description": "Calculate APGAR score to assess the health of newborns",
+    "categoryId": "11"
+  },
+  {
+    "id": "1103",
+    "name": "Pediatric Blood Pressure Percentile Calculator",
+    "description": "Determine blood pressure percentiles for children",
+    "categoryId": "11"
+  },
+  {
+    "id": "1104",
+    "name": "Weight for Age Calculator",
+    "description": "Calculate a child's weight percentile for age",
+    "categoryId": "11"
+  },
+  {
+    "id": "1105",
+    "name": "BMI for Age Calculator",
+    "description": "Assess BMI percentile for children and teens",
+    "categoryId": "11"
+  },
+  {
+    "id": "1106",
+    "name": "Neonatal Sepsis Calculator",
+    "description": "Estimate the risk of early-onset neonatal sepsis",
+    "categoryId": "11"
+  },
+  {
+    "id": "1107",
+    "name": "Maintenance Fluid Calculator",
+    "description": "Calculate maintenance fluid requirements for pediatric patients",
+    "categoryId": "11"
+  },
+  {
+    "id": "1108",
+    "name": "Pediatric Dosage Calculator",
+    "description": "Determine the appropriate drug dosage for children",
+    "categoryId": "11"
+  },
+  {
+    "id": "1109",
+    "name": "Bilirubin Calculator",
+    "description": "Assess the risk of neonatal hyperbilirubinemia",
+    "categoryId": "11"
+  },
+  {
+    "id": "1110",
+    "name": "Dehydration Severity Calculator",
+    "description": "Evaluate the severity of dehydration in pediatric patients",
+    "categoryId": "11"
+  }
+]

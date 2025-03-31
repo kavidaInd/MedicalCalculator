@@ -11,7 +11,8 @@ sealed interface DataError : Error {
     }
 
     enum class Database: DataError {
-        NO_RESULTS_FOUND
+        NO_RESULTS_FOUND,
+        DATA_PARSE_ERROR
     }
 }
 

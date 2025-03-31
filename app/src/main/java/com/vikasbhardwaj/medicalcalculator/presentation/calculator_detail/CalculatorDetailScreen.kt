@@ -1,20 +1,20 @@
 package com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.elements.*
-import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.elements.ResultCard
 import dev.jeziellago.compose.markdowntext.MarkdownText
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
-import androidx.compose.ui.Alignment
 import androidx.hilt.navigation.compose.hiltViewModel
+import kotlinx.coroutines.launch
 
 @Composable
 fun CalculatorDetailScreen(
@@ -34,15 +34,15 @@ fun CalculatorDetailScreen(
     }
 
     when {
-        uiState.isLoading -> CircularProgressIndicator(modifier = Modifier.padding(16.dp))
+        uiState.isLoading -> Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            CircularProgressIndicator()
+        }
         uiState.errorMessage != null -> ErrorScreen(uiState.errorMessage, onRetry = { viewModel.fetchCalculatorDetails(calculatorId) })
         uiState.calculatorDetail != null -> CalculatorDetailTabLayout(uiState, viewModel)
+        else -> Text("No data available", modifier = Modifier.padding(16.dp))
     }
 }
 
-/**
- * 🎯 **Tab Layout for Calculator & Information**
- */
 @Composable
 fun CalculatorDetailTabLayout(uiState: CalculatorDetailUiState, viewModel: CalculatorDetailViewModel) {
     var selectedTabIndex by remember { mutableIntStateOf(0) }
@@ -54,8 +54,7 @@ fun CalculatorDetailTabLayout(uiState: CalculatorDetailUiState, viewModel: Calcu
                 .padding(16.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            // 🔹 **Tabs**
-            TabRow(selectedTabIndex = selectedTabIndex, modifier = Modifier.weight(1f)) {
+            TabRow(selectedTabIndex = selectedTabIndex, modifier = Modifier.weight(1f), contentColor = MaterialTheme.colorScheme.primary) {
                 Tab(selected = selectedTabIndex == 0, onClick = { selectedTabIndex = 0 }) {
                     Text("Calculator", modifier = Modifier.padding(16.dp))
                 }
@@ -64,26 +63,22 @@ fun CalculatorDetailTabLayout(uiState: CalculatorDetailUiState, viewModel: Calcu
                 }
             }
 
-            // 🔹 **Bookmark Icon**
+            // Bookmark Toggle Button
             IconButton(onClick = { viewModel.toggleBookmark() }) {
                 Icon(
                     imageVector = if (uiState.isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
-                    contentDescription = "Bookmark"
+                    contentDescription = if (uiState.isBookmarked) "Remove Bookmark" else "Add Bookmark"
                 )
             }
         }
 
-        // 🔹 **Tab Content**
         when (selectedTabIndex) {
-            0 -> CalculatorDetailContent(uiState, viewModel) // Calculator UI
-            1 -> InformationContent(uiState) // Markdown Information
+            0 -> CalculatorDetailContent(uiState, viewModel)
+            1 -> InformationContent(uiState)
         }
     }
 }
 
-/**
- * 🎯 **Markdown Information Tab**
- */
 @Composable
 fun InformationContent(uiState: CalculatorDetailUiState) {
     val description = uiState.calculatorDetail?.description ?: "No information available."
@@ -94,23 +89,25 @@ fun InformationContent(uiState: CalculatorDetailUiState) {
             .padding(16.dp)
             .verticalScroll(rememberScrollState())
     ) {
-        MarkdownText(markdown  = description)
+        MarkdownText(markdown = description)
     }
 }
 
 @Composable
 fun CalculatorDetailContent(uiState: CalculatorDetailUiState, viewModel: CalculatorDetailViewModel) {
-    val calculator = uiState.calculatorDetail!!
+    val calculator = uiState.calculatorDetail ?: return
+    val scrollState = rememberScrollState()
+    val coroutineScope = rememberCoroutineScope()
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(16.dp),
+            .padding(16.dp)
+            .verticalScroll(scrollState),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(text = calculator.title, style = MaterialTheme.typography.headlineMedium)
 
-        // 🔹 **Dynamic Field Rendering**
         calculator.fields.forEach { field ->
             when (field.type) {
                 "text" -> TextInputField(field, uiState, viewModel)
@@ -123,18 +120,28 @@ fun CalculatorDetailContent(uiState: CalculatorDetailUiState, viewModel: Calcula
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // 🔹 **Calculate Button**
         Button(
-            onClick = { viewModel.calculateResult() },
+            onClick = {
+                viewModel.calculateResult()
+            },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(text = "Calculate")
         }
 
-        // 🔹 **Result & Interpretation**
-        uiState.result?.let { result ->
-            Spacer(modifier = Modifier.height(16.dp))
-            ResultCard(result, uiState.interpretation)
+        // Trigger scroll to result when available
+        LaunchedEffect(uiState.result) {
+            if (!uiState.result.isNullOrEmpty()) {
+                coroutineScope.launch {
+                    scrollState.animateScrollTo(scrollState.maxValue)
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        if (!uiState.result.isNullOrEmpty()) {
+            ResultCard(uiState.result, uiState.interpretation)
         }
     }
 }
@@ -147,11 +154,10 @@ fun ErrorScreen(errorMessage: String?, onRetry: () -> Unit) {
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = errorMessage ?: "Unknown error", color = MaterialTheme.colorScheme.error)
+        Text(text = errorMessage ?: "Unknown error", color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
         Spacer(modifier = Modifier.height(8.dp))
         Button(onClick = onRetry) {
             Text(text = "Retry")
         }
     }
 }
-

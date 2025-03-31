@@ -2,20 +2,18 @@ package com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.vikasbhardwaj.medicalcalculator.data.repository.MedicalCalculatorRepositoryImpl
+import com.vikasbhardwaj.medicalcalculator.data.remote.dto.CalculatorDetail
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Interpretation
 import com.vikasbhardwaj.medicalcalculator.data.repository.BookmarkRepository
+import com.vikasbhardwaj.medicalcalculator.data.repository.MedicalCalculatorRepositoryImpl
 import com.vikasbhardwaj.medicalcalculator.domain.util.DataError
 import com.vikasbhardwaj.medicalcalculator.domain.util.Result
 import com.vikasbhardwaj.medicalcalculator.presentation.util.convertToBaseUnit
-import com.vikasbhardwaj.medicalcalculator.presentation.util.toNetworkErrorMessageId
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.mariuszgromada.math.mxparser.Argument
-import org.mariuszgromada.math.mxparser.Expression
 import timber.log.Timber
 import javax.inject.Inject
 
@@ -28,140 +26,155 @@ class CalculatorDetailViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(CalculatorDetailUiState())
     val uiState = _uiState.asStateFlow()
 
+    fun updateInput(fieldName: String, value: String) {
+        Timber.d("Updating input - Field: $fieldName, Value: $value")
+        _uiState.update { state ->
+            state.copy(inputs = state.inputs.toMutableMap().apply { put(fieldName, value) })
+        }
+    }
+
+    fun updateSelectedUnit(fieldName: String, unit: String) {
+        if (fieldName.isBlank() || unit.isBlank()) {
+            Timber.e("Invalid fieldName or unit. FieldName: $fieldName, Unit: $unit")
+            return
+        }
+
+        _uiState.update { state ->
+            val updatedUnits = state.selectedUnits.toMutableMap().apply {
+                put(fieldName, unit)
+            }
+            state.copy(selectedUnits = updatedUnits)
+        }
+        Timber.d("Unit updated. FieldName: $fieldName, Unit: $unit")
+    }
+
+
     fun fetchCalculatorDetails(id: String) {
         _uiState.update { it.copy(isLoading = true) }
 
         viewModelScope.launch {
             repository.getCalculatorDetails(id).collect { result ->
                 when (result) {
-                    is Result.Success -> {
-                        val calculatorDetail = result.data
-                        val defaultUnits = calculatorDetail.fields.associate { it.name to it.unit.first() }
-                        val baseUnits = calculatorDetail.fields.associate { it.name to it.baseUnit }
-                            .toMutableMap()
-
-                        // Ensure result unit is included in base units
-                        baseUnits["result"] = calculatorDetail.resultUnit
-
-                        _uiState.update {
-                            it.copy(
-                                calculatorDetail = calculatorDetail,
-                                inputs = calculatorDetail.fields.associate { it.name to "" },
-                                selectedUnits = defaultUnits,
-                                baseUnits = baseUnits,
-                                isLoading = false,
-                                result = null,
-                            )
-                        }
-                    }
-
-                    is Result.Error -> {
-                        _uiState.update {
-                            it.copy(
-                                errorMessage = (result.error as? DataError.Network)?.toNetworkErrorMessageId()
-                                    .toString(),
-                                isLoading = false
-                            )
-                        }
-                    }
+                    is Result.Success -> initializeCalculatorState(result.data)
+                    is Result.Error -> handleError(DataError.Network.SERVER_ERROR)
                 }
             }
         }
     }
 
-    fun updateSelectedUnit(fieldName: String, unit: String) {
-        _uiState.update { state ->
-            state.copy(selectedUnits = state.selectedUnits.toMutableMap().apply { put(fieldName, unit) })
+    private fun initializeCalculatorState(calculatorDetail: CalculatorDetail) {
+        val defaultUnits = calculatorDetail.fields.associate { it.name to it.unit.first() }
+        val baseUnits = calculatorDetail.fields.associate { it.name to it.baseUnit }.toMutableMap()
+        baseUnits["result"] = calculatorDetail.resultUnit
+
+        // Initialize inputs with first radio option if available
+        val defaultInputs = calculatorDetail.fields.associate { field ->
+            field.name to when (field.type) {
+                "radio" -> field.options?.firstOrNull().orEmpty() // First option as default
+                else -> ""
+            }
         }
+
+        _uiState.update {
+            it.copy(
+                calculatorDetail = calculatorDetail,
+                inputs = defaultInputs,
+                selectedUnits = defaultUnits,
+                baseUnits = baseUnits,
+                isLoading = false
+            )
+        }
+
+        Timber.d("Calculator state initialized with default inputs: $defaultInputs")
     }
 
-    fun updateInput(fieldName: String, value: String) {
-        _uiState.update { state ->
-            state.copy(inputs = state.inputs.toMutableMap().apply { put(fieldName, value) })
+    private fun handleError(error: DataError) {
+        _uiState.update {
+            it.copy(
+                errorMessage = "An unexpected error occurred",
+                isLoading = false
+            )
         }
     }
 
     fun calculateResult() {
         val state = _uiState.value
-        val formula = state.calculatorDetail?.formula ?: return
-        val inputs = state.inputs
-        val selectedUnits = state.selectedUnits
-        val baseUnits = state.baseUnits
-        val resultUnit = state.calculatorDetail?.resultUnit ?: "Unknown Unit"
 
-        Timber.d("Formula: $formula")
-        Timber.d("Inputs: $inputs")
-        Timber.d("Selected Units: $selectedUnits")
-        Timber.d("Base Units: $baseUnits")
-        Timber.d( "Result Unit: $resultUnit")
-
-        if (inputs.values.any { it.isBlank() }) {
-            Timber.e("Some inputs are blank!")
+        // Check if inputs are valid
+        if (!validateInputs(state.inputs)) {
+            Timber.e("Some inputs are blank: ${state.inputs}")
             return
         }
 
         try {
-            val convertedInputs = inputs.mapNotNull { (key, value) ->
-                val numericValue = value.toDoubleOrNull()
-                if (numericValue == null) {
-                    Timber.e("Invalid number format for key: $key, value: $value")
-                    return@mapNotNull null
-                }
+            // Ensure calculatorDetail is not null
+            val calculatorDetail = state.calculatorDetail
+            if (calculatorDetail == null) {
+                Timber.e("Calculator details are missing!")
+                _uiState.update { it.copy(result = "Error in calculation", interpretation = null) }
+                return
+            }
 
-                val unit = selectedUnits[key]
-                if (unit == null) {
-                    Timber.e("No unit selected for key: $key")
-                    return@mapNotNull null
-                }
+            // Log before input conversion
+            Timber.d("Inputs before conversion: ${state.inputs}")
+            val convertedInputs = convertInputs(state)
+            Timber.d("Converted inputs: $convertedInputs")
 
-                val baseUnit = baseUnits[key]
-                if (baseUnit == null) {
-                    Timber.e("No base unit defined for key: $key")
-                    return@mapNotNull null
-                }
+            val parser = CustomPathParser()
+            val result = parser.parseAndEvaluate(calculatorDetail.formula, convertedInputs)
 
-                val convertedValue = convertToBaseUnit(numericValue, unit, baseUnit)
-                Timber.d("Converted: $key -> $convertedValue $baseUnit (from $numericValue $unit)")
+            Timber.d("Raw calculation result: $result")
 
-                Argument(key.lowercase(), convertedValue)
-            }.toTypedArray()
-
-            Timber.d("Converted Inputs: ${convertedInputs.joinToString { "${it.argumentName} = ${it.argumentValue}" }}")
-
-            val expression = Expression(formula, *convertedInputs)
-            val result = expression.calculate()
-
-            Timber.d("Expression result: $result")
-
-            val finalResult = if (result.isNaN()) {
-                Timber.e( "Calculation returned NaN!")
+            val finalResult = if (!result.isFinite()) {
+                Timber.e("Result is not finite: $result")
                 "Error in calculation"
             } else {
-                "%.2f $resultUnit".format(result)
+                "%.2f ${calculatorDetail.resultUnit}".format(result)
             }
 
             val interpretation = getInterpretation(result)
-            Timber.d("Interpretation: $interpretation")
+
+            // Log final result
+            Timber.d("Final result: $finalResult, Interpretation: $interpretation")
 
             _uiState.update { it.copy(result = finalResult, interpretation = interpretation) }
+
         } catch (e: Exception) {
-            Timber.e("Exception in calculation: ${e.message}", e)
+            Timber.e(e, "Exception in calculation")
             _uiState.update { it.copy(result = "Error in calculation", interpretation = null) }
         }
     }
 
+    private fun validateInputs(inputs: Map<String, String>): Boolean {
+        return inputs.values.none { it.isBlank() }
+    }
+
+    private fun convertInputs(state: CalculatorDetailUiState): Map<String, Any> {
+        return state.inputs.mapNotNull { (key, value) ->
+            val sanitizedKey = key.trim().replace(" ", "_").lowercase()
+
+            val field = state.calculatorDetail?.fields?.find { it.name.equals(key, ignoreCase = true) }
+                ?: return@mapNotNull null
+
+            when {
+                field.type == "radio" || field.unit?.contains("no_unit") == true -> {
+                    sanitizedKey to value.lowercase() // Ensure lowercase for comparison
+                }
+                else -> {
+                    val numericValue = value.toDoubleOrNull() ?: return@mapNotNull null
+                    val unit = state.selectedUnits[key] ?: return@mapNotNull null
+                    val baseUnit = state.baseUnits[key] ?: return@mapNotNull null
+                    val convertedValue = convertToBaseUnit(numericValue, unit, baseUnit)
+                    sanitizedKey to convertedValue
+                }
+            }
+        }.toMap()
+    }
+
+
     private fun getInterpretation(result: Double): Interpretation? {
-        val interpretations = _uiState.value.calculatorDetail?.interpretations ?: return null
-
-        return interpretations.find { result in it.min..it.max }?.let {
-            Interpretation(it.min, it.max, it.label, it.color)
-        }
+        return _uiState.value.calculatorDetail?.interpretations?.find { result >= it.min && result < it.max }
     }
-
-    fun clearErrorMessage() {
-        _uiState.update { it.copy(errorMessage = null) }
-    }
-
 
     fun observeBookmarkStatus(calculatorId: String) {
         viewModelScope.launch {
@@ -171,16 +184,12 @@ class CalculatorDetailViewModel @Inject constructor(
         }
     }
 
-
     fun toggleBookmark() {
         val calculator = _uiState.value.calculatorDetail ?: return
         viewModelScope.launch {
-            if (_uiState.value.isBookmarked) {
-                bookmarkRepository.removeBookmark(calculator.id)
-            } else {
-                bookmarkRepository.addBookmark(calculator)
-            }
+            if (_uiState.value.isBookmarked) bookmarkRepository.removeBookmark(calculator.id)
+            else bookmarkRepository.addBookmark(calculator)
+            _uiState.update { it.copy(isBookmarked = !_uiState.value.isBookmarked) }
         }
     }
-
 }

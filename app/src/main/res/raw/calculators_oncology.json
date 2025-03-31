@@ -1,0 +1,62 @@
+[
+  {
+    "id": "601",
+    "name": "TNM Staging Calculator",
+    "description": "Determine cancer stage using the TNM classification system.",
+    "categoryId": "6"
+  },
+  {
+    "id": "602",
+    "name": "Breast Cancer Risk Assessment Tool",
+    "description": "Estimate the risk of developing breast cancer.",
+    "categoryId": "6"
+  },
+  {
+    "id": "603",
+    "name": "Prostate Cancer Risk Calculator",
+    "description": "Assess the risk of prostate cancer based on PSA levels and other factors.",
+    "categoryId": "6"
+  },
+  {
+    "id": "604",
+    "name": "Lung Cancer Risk Assessment",
+    "description": "Evaluate the risk of lung cancer using patient history and imaging results.",
+    "categoryId": "6"
+  },
+  {
+    "id": "605",
+    "name": "Colorectal Cancer Screening Calculator",
+    "description": "Determine the recommended colorectal cancer screening protocol.",
+    "categoryId": "6"
+  },
+  {
+    "id": "606",
+    "name": "Chemotherapy Dosage Calculator",
+    "description": "Calculate chemotherapy doses based on body surface area and other factors.",
+    "categoryId": "6"
+  },
+  {
+    "id": "607",
+    "name": "Survival Rate Estimator",
+    "description": "Estimate the survival rate based on cancer type and stage.",
+    "categoryId": "6"
+  },
+  {
+    "id": "608",
+    "name": "Neutropenia Risk Calculator",
+    "description": "Assess the risk of neutropenia in patients undergoing chemotherapy.",
+    "categoryId": "6"
+  },
+  {
+    "id": "609",
+    "name": "Lymphoma Prognosis Calculator",
+    "description": "Determine prognosis for lymphoma using validated scoring systems.",
+    "categoryId": "6"
+  },
+  {
+    "id": "610",
+    "name": "Cancer Recurrence Risk Estimator",
+    "description": "Calculate the probability of cancer recurrence post-treatment.",
+    "categoryId": "6"
+  }
+]

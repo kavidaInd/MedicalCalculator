@@ -1,0 +1,50 @@
+[
+  {
+    "id": "501",
+    "name": "Child-Pugh Score",
+    "description": "Assess the severity of chronic liver disease.",
+    "categoryId": "5"
+  },
+  {
+    "id": "502",
+    "name": "MELD Score Calculator",
+    "description": "Calculate the Model for End-Stage Liver Disease (MELD) score.",
+    "categoryId": "5"
+  },
+  {
+    "id": "503",
+    "name": "Glasgow-Blatchford Score",
+    "description": "Evaluate the risk of upper gastrointestinal bleeding.",
+    "categoryId": "5"
+  },
+  {
+    "id": "504",
+    "name": "Pancreatitis Severity Calculator",
+    "description": "Estimate the severity of acute pancreatitis.",
+    "categoryId": "5"
+  },
+  {
+    "id": "505",
+    "name": "Hepatic Encephalopathy Staging",
+    "description": "Determine the stage of hepatic encephalopathy.",
+    "categoryId": "5"
+  },
+  {
+    "id": "506",
+    "name": "Liver Fibrosis Score",
+    "description": "Estimate the degree of liver fibrosis using various parameters.",
+    "categoryId": "5"
+  },
+  {
+    "id": "507",
+    "name": "Ascites Management Tool",
+    "description": "Guide the management of ascites in cirrhosis patients.",
+    "categoryId": "5"
+  },
+  {
+    "id": "508",
+    "name": "Gastroesophageal Reflux Score",
+    "description": "Assess the severity of gastroesophageal reflux disease (GERD).",
+    "categoryId": "5"
+  }
+]

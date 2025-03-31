@@ -1,0 +1,56 @@
+[
+  {
+    "id": "1401",
+    "name": "Bladder Volume Calculator",
+    "description": "Estimate bladder volume using ultrasound measurements.",
+    "categoryId": "14"
+  },
+  {
+    "id": "1402",
+    "name": "Prostate Volume Calculator",
+    "description": "Calculate prostate volume based on ultrasound dimensions.",
+    "categoryId": "14"
+  },
+  {
+    "id": "1403",
+    "name": "Creatinine Clearance Calculator",
+    "description": "Estimate creatinine clearance using the Cockcroft-Gault formula.",
+    "categoryId": "14"
+  },
+  {
+    "id": "1404",
+    "name": "Urinary Tract Infection (UTI) Risk Calculator",
+    "description": "Assess the risk of UTI based on patient symptoms and history.",
+    "categoryId": "14"
+  },
+  {
+    "id": "1405",
+    "name": "International Prostate Symptom Score (IPSS) Calculator",
+    "description": "Evaluate lower urinary tract symptoms using IPSS scoring.",
+    "categoryId": "14"
+  },
+  {
+    "id": "1406",
+    "name": "Nephrolithiasis Risk Calculator",
+    "description": "Estimate the risk of kidney stone formation.",
+    "categoryId": "14"
+  },
+  {
+    "id": "1407",
+    "name": "GFR Estimation Calculator",
+    "description": "Calculate glomerular filtration rate using various formulas.",
+    "categoryId": "14"
+  },
+  {
+    "id": "1408",
+    "name": "Post-Void Residual Volume Calculator",
+    "description": "Evaluate post-void residual bladder volume.",
+    "categoryId": "14"
+  },
+  {
+    "id": "1409",
+    "name": "Bladder Cancer Risk Calculator",
+    "description": "Estimate bladder cancer risk based on symptoms and risk factors.",
+    "categoryId": "14"
+  }
+]

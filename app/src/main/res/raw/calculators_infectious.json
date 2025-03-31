@@ -1,0 +1,62 @@
+[
+  {
+    "id": "801",
+    "name": "Sepsis Risk Calculator",
+    "description": "Estimate the risk of sepsis in patients with suspected infection.",
+    "categoryId": "8"
+  },
+  {
+    "id": "802",
+    "name": "Fever Workup Tool",
+    "description": "Guide the diagnostic approach to fever in adult and pediatric patients.",
+    "categoryId": "8"
+  },
+  {
+    "id": "803",
+    "name": "HIV Risk Assessment Tool",
+    "description": "Calculate HIV risk and recommend testing and prophylaxis.",
+    "categoryId": "8"
+  },
+  {
+    "id": "804",
+    "name": "Pneumonia Severity Index (PSI)",
+    "description": "Estimate the severity of pneumonia and guide management.",
+    "categoryId": "8"
+  },
+  {
+    "id": "805",
+    "name": "CURB-65 Score",
+    "description": "Assess mortality risk in community-acquired pneumonia (CAP).",
+    "categoryId": "8"
+  },
+  {
+    "id": "806",
+    "name": "Meningitis Score",
+    "description": "Evaluate the likelihood of bacterial meningitis based on symptoms.",
+    "categoryId": "8"
+  },
+  {
+    "id": "807",
+    "name": "Tuberculosis Risk Assessment",
+    "description": "Calculate the likelihood of active tuberculosis infection.",
+    "categoryId": "8"
+  },
+  {
+    "id": "808",
+    "name": "Malaria Diagnosis Support Tool",
+    "description": "Assist in diagnosing malaria using symptomatology and risk factors.",
+    "categoryId": "8"
+  },
+  {
+    "id": "809",
+    "name": "Hepatitis Severity Score",
+    "description": "Estimate the severity of hepatitis infection using lab values.",
+    "categoryId": "8"
+  },
+  {
+    "id": "810",
+    "name": "Antibiotic Stewardship Guide",
+    "description": "Provide antibiotic recommendations based on infection type and resistance patterns.",
+    "categoryId": "8"
+  }
+]

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "101",
+    "name": "BMI Calculator",
+    "description": "Calculate your Body Mass Index (BMI) to assess body weight relative to height.",
+    "categoryId": "1"
+  },
+  {
+    "id": "102",
+    "name": "BMR Calculator",
+    "description": "Calculate your Basal Metabolic Rate (BMR) to estimate the number of calories your body needs at rest.",
+    "categoryId": "1"
+  },
+  {
+    "id": "103",
+    "name": "Heart Rate Calculator",
+    "description": "Calculate your maximum heart rate and target heart rate zones for exercise.",
+    "categoryId": "1"
+  },
+  {
+    "id": "104",
+    "name": "Cardiac Output Calculator",
+    "description": "Estimate the cardiac output using heart rate and stroke volume.",
+    "categoryId": "1"
+  },
+  {
+    "id": "105",
+    "name": "Mean Arterial Pressure (MAP) Calculator",
+    "description": "Calculate the mean arterial pressure using systolic and diastolic blood pressure values.",
+    "categoryId": "1"
+  },
+  {
+    "id": "106",
+    "name": "Pulse Pressure Calculator",
+    "description": "Calculate pulse pressure to assess the health of your arteries.",
+    "categoryId": "1"
+  },
+  {
+    "id": "107",
+    "name": "QTc Interval Calculator",
+    "description": "Calculate the corrected QT interval using Bazett's formula.",
+    "categoryId": "1"
+  },
+  {
+    "id": "108",
+    "name": "CHA2DS2-VASc Score Calculator",
+    "description": "Estimate the risk of stroke in patients with atrial fibrillation using the CHA2DS2-VASc Score.",
+    "categoryId": "1"
+  },
+  {
+    "id": "109",
+    "name": "HAS-BLED Score Calculator",
+    "description": "Evaluate the risk of bleeding in patients on anticoagulation therapy using the HAS-BLED Score.",
+    "categoryId": "1"
+  },
+  {
+    "id": "110",
+    "name": "Framingham Risk Score Calculator",
+    "description": "Estimate the 10-year cardiovascular disease risk using the Framingham Risk Score.",
+    "categoryId": "1"
+  },
+  {
+    "id": "111",
+    "name": "Duke Treadmill Score Calculator",
+    "description": "Assess the risk of coronary artery disease based on exercise treadmill test results.",
+    "categoryId": "1"
+  },
+  {
+    "id": "112",
+    "name": "Cardiovascular Risk Calculator",
+    "description": "Evaluate the overall cardiovascular risk using standard clinical parameters.",
+    "categoryId": "1"
+  },
+  {
+    "id": "113",
+    "name": "eGFR Calculator",
+    "description": "Estimate the glomerular filtration rate (eGFR) to evaluate kidney function, often important in cardiac patients.",
+    "categoryId": "1"
+  },
+  {
+    "id": "114",
+    "name": "LDL Cholesterol Calculator",
+    "description": "Calculate the LDL cholesterol level using the Friedewald formula.",
+    "categoryId": "1"
+  },
+  {
+    "id": "115",
+    "name": "Ankle-Brachial Index (ABI) Calculator",
+    "description": "Assess peripheral artery disease using the ankle-brachial index.",
+    "categoryId": "1"
+  },
+  {
+    "id": "116",
+    "name": "Cardiac Index Calculator",
+    "description": "Calculate the cardiac index by dividing cardiac output by body surface area.",
+    "categoryId": "1"
+  },
+  {
+    "id": "117",
+    "name": "Stroke Volume Calculator",
+    "description": "Determine the stroke volume using end-diastolic and end-systolic volumes.",
+    "categoryId": "1"
+  },
+  {
+    "id": "118",
+    "name": "Aortic Valve Area Calculator",
+    "description": "Estimate the aortic valve area using the continuity equation.",
+    "categoryId": "1"
+  },
+  {
+    "id": "119",
+    "name": "LV Mass Index Calculator",
+    "description": "Calculate the left ventricular mass index (LVMI) for assessing left ventricular hypertrophy.",
+    "categoryId": "1"
+  },
+  {
+    "id": "120",
+    "name": "Sodium Correction Calculator",
+    "description": "Estimate the corrected sodium level for hyperglycemia in patients with cardiac or renal concerns.",
+    "categoryId": "1"
+  }
+]

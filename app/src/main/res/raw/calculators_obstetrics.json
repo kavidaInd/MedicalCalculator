@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1201",
+    "name": "Gestational Age Calculator",
+    "description": "Estimate the gestational age based on the last menstrual period (LMP) or ultrasound.",
+    "categoryId": "12"
+  },
+  {
+    "id": "1202",
+    "name": "Due Date Calculator",
+    "description": "Calculate the estimated due date (EDD) based on LMP or ultrasound data.",
+    "categoryId": "12"
+  },
+  {
+    "id": "1203",
+    "name": "Bishop Score Calculator",
+    "description": "Assess the readiness of the cervix for labor induction using the Bishop Score.",
+    "categoryId": "12"
+  },
+  {
+    "id": "1204",
+    "name": "Pregnancy Weight Gain Calculator",
+    "description": "Estimate recommended pregnancy weight gain based on BMI.",
+    "categoryId": "12"
+  },
+  {
+    "id": "1205",
+    "name": "Contraction Timer",
+    "description": "Track and monitor labor contractions to determine when to go to the hospital.",
+    "categoryId": "12"
+  },
+  {
+    "id": "1206",
+    "name": "Preeclampsia Risk Calculator",
+    "description": "Estimate the risk of developing preeclampsia during pregnancy.",
+    "categoryId": "12"
+  },
+  {
+    "id": "1207",
+    "name": "Beta-hCG Doubling Time Calculator",
+    "description": "Assess the doubling time of beta-hCG levels for early pregnancy evaluation.",
+    "categoryId": "12"
+  },
+  {
+    "id": "1208",
+    "name": "Amniotic Fluid Index (AFI) Calculator",
+    "description": "Calculate the AFI using ultrasound measurements to evaluate amniotic fluid levels.",
+    "categoryId": "12"
+  },
+  {
+    "id": "1209",
+    "name": "VBAC Success Calculator",
+    "description": "Estimate the likelihood of a successful vaginal birth after cesarean (VBAC).",
+    "categoryId": "12"
+  },
+  {
+    "id": "1210",
+    "name": "Fetal Weight Estimator",
+    "description": "Estimate the fetal weight using ultrasound measurements.",
+    "categoryId": "12"
+  }
+]

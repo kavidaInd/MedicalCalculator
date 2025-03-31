@@ -12,13 +12,13 @@ import com.vikasbhardwaj.medicalcalculator.presentation.util.parseColor
 @Composable
 fun ResultCard(result: String, interpretation: Interpretation?) {
     val cardColor = interpretation?.let { parseColor(it.color) } ?: MaterialTheme.colorScheme.primaryContainer
-    val textColor = MaterialTheme.colorScheme.onPrimaryContainer // Keep text dark
+    val textColor = MaterialTheme.colorScheme.onPrimaryContainer
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .padding(8.dp),
-        colors = CardDefaults.cardColors(containerColor = cardColor) // Set dynamic background color
+        colors = CardDefaults.cardColors(containerColor = cardColor)
     ) {
         Column(
             modifier = Modifier
@@ -38,11 +38,18 @@ fun ResultCard(result: String, interpretation: Interpretation?) {
                 color = textColor
             )
 
-            interpretation?.let {
+            if (interpretation != null) {
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = it.label, // Display interpretation message
-                    color = textColor, // Keep text color dark
+                    text = interpretation.label,
+                    color = textColor,
+                    style = MaterialTheme.typography.bodyLarge
+                )
+            } else {
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(
+                    text = "No interpretation available",
+                    color = MaterialTheme.colorScheme.onSurface,
                     style = MaterialTheme.typography.bodyLarge
                 )
             }

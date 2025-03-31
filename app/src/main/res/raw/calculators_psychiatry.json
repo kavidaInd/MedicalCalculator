@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1801",
+    "name": "PHQ-9 Depression Screening",
+    "description": "Patient Health Questionnaire for depression severity assessment.",
+    "categoryId": "18"
+  },
+  {
+    "id": "1802",
+    "name": "GAD-7 Anxiety Screening",
+    "description": "Generalized Anxiety Disorder 7-item scale for anxiety assessment.",
+    "categoryId": "18"
+  },
+  {
+    "id": "1803",
+    "name": "CAGE Alcohol Screening",
+    "description": "Screening tool to identify alcohol dependence.",
+    "categoryId": "18"
+  },
+  {
+    "id": "1804",
+    "name": "MOCA Cognitive Assessment",
+    "description": "Montreal Cognitive Assessment for detecting cognitive impairment.",
+    "categoryId": "18"
+  },
+  {
+    "id": "1805",
+    "name": "HAM-D Depression Scale",
+    "description": "Hamilton Depression Rating Scale for evaluating depression severity.",
+    "categoryId": "18"
+  },
+  {
+    "id": "1806",
+    "name": "Y-BOCS OCD Severity Scale",
+    "description": "Yale-Brown Obsessive Compulsive Scale for assessing OCD symptoms.",
+    "categoryId": "18"
+  },
+  {
+    "id": "1807",
+    "name": "PCL-5 PTSD Screening",
+    "description": "Post-Traumatic Stress Disorder Checklist for PTSD assessment.",
+    "categoryId": "18"
+  },
+  {
+    "id": "1808",
+    "name": "BDI Depression Inventory",
+    "description": "Beck Depression Inventory for self-assessment of depression symptoms.",
+    "categoryId": "18"
+  },
+  {
+    "id": "1809",
+    "name": "GCS Coma Scale",
+    "description": "Glasgow Coma Scale to assess the level of consciousness.",
+    "categoryId": "18"
+  },
+  {
+    "id": "1810",
+    "name": "MINI Psychiatric Interview",
+    "description": "Mini International Neuropsychiatric Interview for diagnosing psychiatric disorders.",
+    "categoryId": "18"
+  }
+]

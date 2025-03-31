@@ -32,7 +32,7 @@ fun DropdownField(field: Field, uiState: CalculatorDetailUiState, viewModel: Cal
         onExpandedChange = { expanded = it }
     ) {
         OutlinedTextField(
-            value = selectedOption ?: "",
+            value = selectedOption.orEmpty(),
             onValueChange = {},
             label = { Text(field.name) },
             readOnly = true,

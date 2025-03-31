@@ -54,6 +54,8 @@ import com.vikasbhardwaj.medicalcalculator.presentation.welcome.WelcomeViewModel
 @Composable
 fun RootNavHost(navController: NavHostController, startDestination: String) {
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = remember { derivedStateOf { currentBackStackEntry?.destination?.route } }
+
     var appBarTitle by rememberSaveable { mutableStateOf("Medical Calculator") }
     var selectedItem by rememberSaveable { mutableIntStateOf(0) }
 
@@ -66,10 +68,13 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
     val hideTopBarRoutes = setOf(Screens.Welcome.route, Screens.SignIn.route)
     val hideBottomBarRoutes = setOf(Screens.Welcome.route, Screens.SignIn.route)
 
-    val currentRoute = currentBackStackEntry?.destination?.route
+    val showTopBar by remember(currentRoute.value) {
+        derivedStateOf { currentRoute.value !in hideTopBarRoutes }
+    }
 
-    val showTopBar by remember { derivedStateOf { currentRoute !in hideTopBarRoutes } }
-    val showBottomBar by remember { derivedStateOf { currentRoute !in hideBottomBarRoutes } }
+    val showBottomBar by remember(currentRoute.value) {
+        derivedStateOf { currentRoute.value !in hideBottomBarRoutes }
+    }
 
     val titleMap = mapOf(
         Screens.Categories.route to "Calculator Categories",
@@ -80,9 +85,10 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
     )
 
     // Ensure appBarTitle updates dynamically
-    LaunchedEffect(currentBackStackEntry) {
-        appBarTitle = titleMap[currentRoute] ?: "Medical Calculator"
-        selectedItem = bottomNavItems.indexOfFirst { it.route == currentRoute }.takeIf { it != -1 } ?: 0
+    LaunchedEffect(currentRoute.value) {
+        appBarTitle = titleMap[currentRoute.value] ?: "Medical Calculator"
+        selectedItem = bottomNavItems.indexOfFirst { it.route == currentRoute.value }
+            .takeIf { it != -1 } ?: 0
     }
 
     Scaffold(
@@ -91,7 +97,7 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                 TopAppBar(
                     title = { Text(appBarTitle) },
                     navigationIcon = {
-                        if (currentRoute != Screens.Categories.route) {
+                        if (currentRoute.value != Screens.Categories.route) {
                             IconButton(onClick = { navController.popBackStack() }) {
                                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                             }
@@ -154,7 +160,7 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                     if (uiState.isLoggedIn) {
                         Toast.makeText(context, "Sign-in successful!", Toast.LENGTH_SHORT).show()
                         navController.navigate(Screens.Categories.route) {
-                            popUpTo(Screens.SignIn.route) { inclusive = true }
+                            popUpTo(navController.graph.findStartDestination().id) { inclusive = true }
                         }
                         signInViewModel.resetState()
                     }
@@ -191,10 +197,10 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
             composable(Screens.Categories.route) {
                 CategoriesScreen(
                     onCategoryClicked = { category ->
-                            navController.navigate(Screens.CalculatorList.createRoute(category.slug))
-                                        },
+                        navController.navigate(Screens.CalculatorList.createRoute(category.slug))
+                    },
                     onCalculatorClicked = { calculator ->
-                            navController.navigate(Screens.CalculatorDetail.createRoute(calculator.id))
+                        navController.navigate(Screens.CalculatorDetail.createRoute(calculator.id))
                     }
                 )
             }

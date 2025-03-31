@@ -1,0 +1,62 @@
+[
+  {
+    "id": "201",
+    "name": "Stroke Risk Calculator",
+    "description": "Estimate your risk of stroke",
+    "categoryId": "2"
+  },
+  {
+    "id": "202",
+    "name": "Epilepsy Seizure Risk Calculator",
+    "description": "Assess seizure risk for epilepsy patients",
+    "categoryId": "2"
+  },
+  {
+    "id": "203",
+    "name": "Glasgow Coma Scale (GCS) Calculator",
+    "description": "Evaluate the level of consciousness using GCS",
+    "categoryId": "2"
+  },
+  {
+    "id": "204",
+    "name": "Parkinson's Disease Progression Calculator",
+    "description": "Estimate disease progression for Parkinson's",
+    "categoryId": "2"
+  },
+  {
+    "id": "205",
+    "name": "Multiple Sclerosis Disability Calculator",
+    "description": "Evaluate disability in MS patients",
+    "categoryId": "2"
+  },
+  {
+    "id": "206",
+    "name": "Alzheimer's Disease Assessment Scale (ADAS) Calculator",
+    "description": "Assess cognitive impairment using ADAS",
+    "categoryId": "2"
+  },
+  {
+    "id": "207",
+    "name": "Headache Severity Calculator",
+    "description": "Evaluate headache severity and treatment needs",
+    "categoryId": "2"
+  },
+  {
+    "id": "208",
+    "name": "Neuropathy Severity Score Calculator",
+    "description": "Determine severity of peripheral neuropathy",
+    "categoryId": "2"
+  },
+  {
+    "id": "209",
+    "name": "Cerebral Perfusion Pressure (CPP) Calculator",
+    "description": "Calculate cerebral perfusion pressure",
+    "categoryId": "2"
+  },
+  {
+    "id": "210",
+    "name": "Carotid Stenosis Risk Calculator",
+    "description": "Evaluate the risk of carotid artery stenosis",
+    "categoryId": "2"
+  }
+]

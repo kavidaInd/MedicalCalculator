@@ -26,7 +26,7 @@ fun TextInputField(field: Field, uiState: CalculatorDetailUiState, viewModel: Ca
             value = uiState.inputs[field.name] ?: "",
             onValueChange = { viewModel.updateInput(field.name, it) },
             label = { Text(field.name) },
-            modifier = Modifier.weight(if (hasUnits) 1f else 1.2f)
+            modifier = Modifier.weight(if (hasUnits) 0.7f else 1.0f)
         )
 
         if (hasUnits) {

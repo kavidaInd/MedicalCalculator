@@ -6,6 +6,7 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import dagger.hilt.android.HiltAndroidApp
 import leakcanary.LeakCanary
 import timber.log.Timber
+import java.io.IOException
 
 @HiltAndroidApp
 class NewsShoApp : Application() {
@@ -13,7 +14,10 @@ class NewsShoApp : Application() {
         super.onCreate()
 
         // Initialize Firebase
-        FirebaseApp.initializeApp(this)
+        if (FirebaseApp.getApps(this).isEmpty()) {
+            FirebaseApp.initializeApp(this)
+        }
+
         FirebaseCrashlytics.getInstance().isCrashlyticsCollectionEnabled = true
 
         // Initialize Timber
@@ -23,7 +27,7 @@ class NewsShoApp : Application() {
             Timber.plant(CrashReportingTree())
         }
 
-        LeakCanary.config = LeakCanary.config.copy(dumpHeap = true)
+        LeakCanary.config = LeakCanary.config.run { copy(dumpHeap = true) }
 
     }
 }
@@ -40,7 +44,16 @@ class CrashReportingTree : Timber.Tree() {
         }
 
         // Send logs to Firebase Crashlytics
+        crashlytics.setCustomKey("App_Version", BuildConfig.VERSION_NAME)
+        crashlytics.setCustomKey("Device_Model", android.os.Build.MODEL)
+        crashlytics.setCustomKey("OS_Version", android.os.Build.VERSION.RELEASE)
         crashlytics.log(message)
-        t?.let { crashlytics.recordException(it) }
+        t?.let {
+            if (it is IOException) {
+                Timber.e(it, "Network Error")
+            } else {
+                crashlytics.recordException(it)
+            }
+        }
     }
 }

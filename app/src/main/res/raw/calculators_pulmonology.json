@@ -1,0 +1,62 @@
+[
+  {
+    "id": "301",
+    "name": "Asthma Control Test (ACT)",
+    "description": "Evaluate asthma control in patients.",
+    "categoryId": "3"
+  },
+  {
+    "id": "302",
+    "name": "COPD Assessment Test (CAT)",
+    "description": "Assess the impact of Chronic Obstructive Pulmonary Disease.",
+    "categoryId": "3"
+  },
+  {
+    "id": "303",
+    "name": "Spirometry Interpretation Calculator",
+    "description": "Interpret spirometry test results for lung function.",
+    "categoryId": "3"
+  },
+  {
+    "id": "304",
+    "name": "Oxygen Flow Rate Calculator",
+    "description": "Determine the appropriate oxygen flow rate for patients.",
+    "categoryId": "3"
+  },
+  {
+    "id": "305",
+    "name": "Pulmonary Embolism Severity Index (PESI)",
+    "description": "Assess the severity of pulmonary embolism and estimate mortality risk.",
+    "categoryId": "3"
+  },
+  {
+    "id": "306",
+    "name": "Lung Age Calculator",
+    "description": "Estimate lung age based on spirometry results.",
+    "categoryId": "3"
+  },
+  {
+    "id": "307",
+    "name": "ARDS Severity Calculator",
+    "description": "Evaluate Acute Respiratory Distress Syndrome (ARDS) severity.",
+    "categoryId": "3"
+  },
+  {
+    "id": "308",
+    "name": "Peak Flow Prediction Calculator",
+    "description": "Estimate peak expiratory flow for asthma management.",
+    "categoryId": "3"
+  },
+  {
+    "id": "309",
+    "name": "Sleep Apnea Risk Assessment",
+    "description": "Evaluate the risk of obstructive sleep apnea using validated criteria.",
+    "categoryId": "3"
+  },
+  {
+    "id": "310",
+    "name": "Pulmonary Nodule Risk Calculator",
+    "description": "Estimate the malignancy risk of pulmonary nodules detected on imaging.",
+    "categoryId": "3"
+  }
+]

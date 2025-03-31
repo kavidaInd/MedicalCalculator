@@ -1,0 +1,62 @@
+[
+  {
+    "id": "2401",
+    "name": "GCS Calculator",
+    "description": "Calculate the Glasgow Coma Scale (GCS) score to assess consciousness levels.",
+    "categoryId": "24"
+  },
+  {
+    "id": "2402",
+    "name": "Shock Index Calculator",
+    "description": "Evaluate the severity of shock using the Shock Index.",
+    "categoryId": "24"
+  },
+  {
+    "id": "2403",
+    "name": "ABG Analyzer",
+    "description": "Interpret arterial blood gas (ABG) values for clinical decision-making.",
+    "categoryId": "24"
+  },
+  {
+    "id": "2404",
+    "name": "Anion Gap Calculator",
+    "description": "Calculate the anion gap to diagnose metabolic acidosis.",
+    "categoryId": "24"
+  },
+  {
+    "id": "2405",
+    "name": "NEXUS Criteria Calculator",
+    "description": "Determine the need for cervical spine imaging using the NEXUS criteria.",
+    "categoryId": "24"
+  },
+  {
+    "id": "2406",
+    "name": "Canadian CT Head Rule",
+    "description": "Assess the necessity of a CT scan for head trauma using the Canadian CT Head Rule.",
+    "categoryId": "24"
+  },
+  {
+    "id": "2407",
+    "name": "Parkland Formula Calculator",
+    "description": "Calculate fluid resuscitation requirements for burn patients using the Parkland Formula.",
+    "categoryId": "24"
+  },
+  {
+    "id": "2408",
+    "name": "PERC Rule Calculator",
+    "description": "Evaluate the Pulmonary Embolism Rule-out Criteria (PERC) to rule out pulmonary embolism.",
+    "categoryId": "24"
+  },
+  {
+    "id": "2409",
+    "name": "qSOFA Score Calculator",
+    "description": "Estimate the risk of sepsis using the quick Sequential Organ Failure Assessment (qSOFA) score.",
+    "categoryId": "24"
+  },
+  {
+    "id": "2410",
+    "name": "APGAR Score Calculator",
+    "description": "Assess the health status of newborns using the APGAR score.",
+    "categoryId": "24"
+  }
+]

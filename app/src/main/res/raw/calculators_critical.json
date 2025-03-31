@@ -1,0 +1,62 @@
+[
+  {
+    "id": "2301",
+    "name": "APACHE II Score Calculator",
+    "description": "Estimate ICU mortality based on Acute Physiology and Chronic Health Evaluation II score.",
+    "categoryId": "23"
+  },
+  {
+    "id": "2302",
+    "name": "SOFA Score Calculator",
+    "description": "Calculate Sequential Organ Failure Assessment (SOFA) score for ICU patients.",
+    "categoryId": "23"
+  },
+  {
+    "id": "2303",
+    "name": "Glasgow Coma Scale (GCS) Calculator",
+    "description": "Assess consciousness level using the Glasgow Coma Scale.",
+    "categoryId": "23"
+  },
+  {
+    "id": "2304",
+    "name": "Ranson's Criteria Calculator",
+    "description": "Evaluate severity and mortality risk in acute pancreatitis.",
+    "categoryId": "23"
+  },
+  {
+    "id": "2305",
+    "name": "Ventilator Settings Calculator",
+    "description": "Determine appropriate ventilator settings based on patient parameters.",
+    "categoryId": "23"
+  },
+  {
+    "id": "2306",
+    "name": "Shock Index Calculator",
+    "description": "Evaluate the severity of shock using heart rate and blood pressure.",
+    "categoryId": "23"
+  },
+  {
+    "id": "2307",
+    "name": "Acute Kidney Injury (AKI) Risk Calculator",
+    "description": "Estimate the risk of developing acute kidney injury in ICU patients.",
+    "categoryId": "23"
+  },
+  {
+    "id": "2308",
+    "name": "Tidal Volume Calculator",
+    "description": "Calculate the appropriate tidal volume for mechanical ventilation.",
+    "categoryId": "23"
+  },
+  {
+    "id": "2309",
+    "name": "Fluid Resuscitation Calculator",
+    "description": "Estimate fluid needs in critically ill patients.",
+    "categoryId": "23"
+  },
+  {
+    "id": "2310",
+    "name": "Anion Gap Calculator",
+    "description": "Assess metabolic acidosis using serum electrolytes.",
+    "categoryId": "23"
+  }
+]

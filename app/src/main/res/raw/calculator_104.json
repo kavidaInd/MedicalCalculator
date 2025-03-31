@@ -1,0 +1,42 @@
+{
+  "id": 104,
+  "title": "Cardiac Output Calculator",
+  "category": 1,
+  "formula": "heart_rate * stroke_volume",
+  "resultUnit": "L/min",
+  "fields": [
+    {
+      "name": "Heart Rate",
+      "unit": ["bpm"],
+      "baseUnit": "bpm",
+      "type": "number"
+    },
+    {
+      "name": "Stroke Volume",
+      "unit": ["mL"],
+      "baseUnit": "mL",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal Cardiac Output",
+      "min": 4.0,
+      "max": 8.0,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Low Cardiac Output",
+      "min": 0,
+      "max": 3.9,
+      "color": "#FFB6C1"
+    },
+    {
+      "label": "High Cardiac Output",
+      "min": 8.1,
+      "max": 20.0,
+      "color": "#FFD700"
+    }
+  ],
+  "description": "## Cardiac Output Calculation\n\nCardiac output (CO) is the amount of blood the heart pumps through the circulatory system in a minute. It is calculated using the following formula:\n\n```CO = Heart Rate (bpm) * Stroke Volume (mL)```\n- **Heart Rate (HR)**: Number of heartbeats per minute.\n- **Stroke Volume (SV)**: The amount of blood pumped out of the left ventricle with each beat.\n\n### Interpretation:\n- **Normal Cardiac Output:** Typically ranges from **4.0 to 8.0 L/min** in adults.\n- **Low Cardiac Output:** May indicate heart failure, hypovolemia, or cardiogenic shock.\n- **High Cardiac Output:** Could be due to hyperthyroidism, fever, or sepsis.\n\n### Clinical Use:\nCardiac output is a critical measurement in assessing a patient's cardiovascular health. Regular monitoring is essential in patients with cardiac disease or during intensive care."
+}

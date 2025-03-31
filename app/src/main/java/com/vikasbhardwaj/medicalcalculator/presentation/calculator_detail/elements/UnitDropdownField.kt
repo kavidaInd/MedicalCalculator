@@ -1,6 +1,7 @@
 package com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.elements
 
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.DropdownMenuItem
@@ -8,6 +9,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -41,8 +43,8 @@ fun UnitDropdownField(field: Field, uiState: CalculatorDetailUiState, viewModel:
             label = { Text("Unit") },
             readOnly = true,
             modifier = Modifier
-                .width(100.dp)
-                .menuAnchor()
+                .widthIn(min = 100.dp, max = 150.dp)
+                .menuAnchor(MenuAnchorType.PrimaryEditable, enabled = true) // Updated here
                 .focusRequester(focusRequester),
             trailingIcon = {
                 IconButton(onClick = { expanded = !expanded }) {

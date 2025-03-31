@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1501",
+    "name": "FRAX Score Calculator",
+    "description": "Estimate the 10-year probability of fractures in osteoporosis patients.",
+    "categoryId": "15"
+  },
+  {
+    "id": "1502",
+    "name": "Calcium Correction Calculator",
+    "description": "Calculate corrected calcium levels based on albumin levels.",
+    "categoryId": "15"
+  },
+  {
+    "id": "1503",
+    "name": "Bone Mineral Density (BMD) T-Score Calculator",
+    "description": "Evaluate bone density and assess osteoporosis risk.",
+    "categoryId": "15"
+  },
+  {
+    "id": "1504",
+    "name": "Parkland Formula Calculator",
+    "description": "Calculate fluid resuscitation needs for burn patients.",
+    "categoryId": "15"
+  },
+  {
+    "id": "1505",
+    "name": "Ankle-Brachial Index (ABI) Calculator",
+    "description": "Evaluate peripheral arterial disease using ABI ratio.",
+    "categoryId": "15"
+  },
+  {
+    "id": "1506",
+    "name": "Scoliosis Cobb Angle Calculator",
+    "description": "Determine the Cobb angle for scoliosis assessment.",
+    "categoryId": "15"
+  },
+  {
+    "id": "1507",
+    "name": "Risser Sign Calculator",
+    "description": "Estimate skeletal maturity in scoliosis patients.",
+    "categoryId": "15"
+  },
+  {
+    "id": "1508",
+    "name": "Pelvic Fracture Classification Calculator",
+    "description": "Classify pelvic fractures using Tile or Young-Burgess classification.",
+    "categoryId": "15"
+  },
+  {
+    "id": "1509",
+    "name": "DVT Wells Score Calculator",
+    "description": "Assess risk of deep vein thrombosis using Wells Score.",
+    "categoryId": "15"
+  },
+  {
+    "id": "1510",
+    "name": "Muscle Strength Grading Calculator",
+    "description": "Evaluate muscle strength using the Medical Research Council (MRC) scale.",
+    "categoryId": "15"
+  }
+]

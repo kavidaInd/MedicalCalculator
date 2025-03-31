@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1701",
+    "name": "Epworth Sleepiness Scale",
+    "description": "Assess daytime sleepiness for sleep apnea screening.",
+    "categoryId": "17"
+  },
+  {
+    "id": "1702",
+    "name": "Hearing Handicap Inventory",
+    "description": "Evaluate the impact of hearing loss on daily life.",
+    "categoryId": "17"
+  },
+  {
+    "id": "1703",
+    "name": "Tinnitus Handicap Inventory",
+    "description": "Assess the perceived impact of tinnitus.",
+    "categoryId": "17"
+  },
+  {
+    "id": "1704",
+    "name": "OSA Risk Assessment Tool",
+    "description": "Screen for obstructive sleep apnea risk.",
+    "categoryId": "17"
+  },
+  {
+    "id": "1705",
+    "name": "Dizziness Handicap Inventory",
+    "description": "Evaluate dizziness-related impairment.",
+    "categoryId": "17"
+  },
+  {
+    "id": "1706",
+    "name": "Sinusitis Severity Score",
+    "description": "Quantify sinusitis symptoms and severity.",
+    "categoryId": "17"
+  },
+  {
+    "id": "1707",
+    "name": "Voice Handicap Index",
+    "description": "Assess the impact of voice disorders.",
+    "categoryId": "17"
+  },
+  {
+    "id": "1708",
+    "name": "Nasal Obstruction Symptom Evaluation (NOSE) Score",
+    "description": "Evaluate nasal obstruction severity.",
+    "categoryId": "17"
+  },
+  {
+    "id": "1709",
+    "name": "Reflux Symptom Index (RSI)",
+    "description": "Assess symptoms of laryngopharyngeal reflux.",
+    "categoryId": "17"
+  },
+  {
+    "id": "1710",
+    "name": "Bell's Palsy Severity Score",
+    "description": "Grade the severity of Bell's palsy.",
+    "categoryId": "17"
+  }
+]

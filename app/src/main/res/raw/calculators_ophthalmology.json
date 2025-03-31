@@ -1,0 +1,32 @@
+[
+  {
+    "id": "1601",
+    "name": "IOP Correction Calculator",
+    "description": "Calculate corrected intraocular pressure based on corneal thickness.",
+    "categoryId": "16"
+  },
+  {
+    "id": "1602",
+    "name": "Visual Acuity Conversion",
+    "description": "Convert visual acuity measurements between different units.",
+    "categoryId": "16"
+  },
+  {
+    "id": "1603",
+    "name": "Axial Length to IOL Power",
+    "description": "Calculate intraocular lens power using axial length and keratometry readings.",
+    "categoryId": "16"
+  },
+  {
+    "id": "1604",
+    "name": "Retinal Detachment Risk Calculator",
+    "description": "Estimate the risk of retinal detachment in patients with symptoms of retinal tears.",
+    "categoryId": "16"
+  },
+  {
+    "id": "1605",
+    "name": "Glaucoma Risk Assessment",
+    "description": "Assess the risk of developing glaucoma based on clinical parameters.",
+    "categoryId": "16"
+  }
+]

@@ -23,7 +23,6 @@ class CategoriesViewModel @Inject constructor(
     val uiState = _uiState.asStateFlow()
 
     init {
-        refreshCalculatorsIfNeeded()
         getCategories()
     }
 
@@ -96,16 +95,5 @@ class CategoriesViewModel @Inject constructor(
         _uiState.update { it.copy(errorMessage = null) }
     }
 
-    /**
-     * ✅ Check if calculators are outdated and update them if needed
-     */
-    private fun refreshCalculatorsIfNeeded() {
-        viewModelScope.launch {
-            val isExpired = repository.isCalculatorsDataExpired() // Check expiry from DB
-            if (isExpired) {
-                repository.updateAllCalculators() // Fetch and update calculators
-            }
-        }
-    }
 
 }

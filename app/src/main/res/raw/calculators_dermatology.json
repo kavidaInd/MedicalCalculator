@@ -1,0 +1,56 @@
+[
+  {
+    "id": "1301",
+    "name": "Psoriasis Area and Severity Index (PASI)",
+    "description": "Assess the severity of psoriasis using PASI score.",
+    "categoryId": "13"
+  },
+  {
+    "id": "1302",
+    "name": "SCORAD (Scoring Atopic Dermatitis)",
+    "description": "Evaluate the severity of atopic dermatitis.",
+    "categoryId": "13"
+  },
+  {
+    "id": "1303",
+    "name": "BSA (Body Surface Area) Calculator",
+    "description": "Calculate the percentage of body surface area affected by skin diseases.",
+    "categoryId": "13"
+  },
+  {
+    "id": "1304",
+    "name": "DLQI (Dermatology Life Quality Index)",
+    "description": "Assess the impact of skin diseases on a patient's quality of life.",
+    "categoryId": "13"
+  },
+  {
+    "id": "1305",
+    "name": "Melanoma Risk Calculator",
+    "description": "Estimate the risk of melanoma using patient risk factors.",
+    "categoryId": "13"
+  },
+  {
+    "id": "1306",
+    "name": "Nail Psoriasis Severity Index (NAPSI)",
+    "description": "Evaluate the severity of nail psoriasis.",
+    "categoryId": "13"
+  },
+  {
+    "id": "1307",
+    "name": "Acne Severity Index",
+    "description": "Determine the severity of acne using a grading system.",
+    "categoryId": "13"
+  },
+  {
+    "id": "1308",
+    "name": "Hidradenitis Suppurativa Severity Score",
+    "description": "Assess the severity of hidradenitis suppurativa.",
+    "categoryId": "13"
+  },
+  {
+    "id": "1309",
+    "name": "Erythema Nodosum Score",
+    "description": "Evaluate and track erythema nodosum severity.",
+    "categoryId": "13"
+  }
+]

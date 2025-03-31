@@ -1,0 +1,62 @@
+[
+  {
+    "id": "2001",
+    "name": "Body Mass Index (BMI) Calculator",
+    "description": "Calculate the BMI to assess nutritional status.",
+    "categoryId": "20"
+  },
+  {
+    "id": "2002",
+    "name": "Fluid Resuscitation Calculator",
+    "description": "Calculate fluid resuscitation for burn injuries using the Parkland formula.",
+    "categoryId": "20"
+  },
+  {
+    "id": "2003",
+    "name": "Glasgow Coma Scale (GCS) Calculator",
+    "description": "Assess the level of consciousness using the GCS scale.",
+    "categoryId": "20"
+  },
+  {
+    "id": "2004",
+    "name": "Surgical APACHE II Score Calculator",
+    "description": "Predict ICU mortality using the APACHE II scoring system.",
+    "categoryId": "20"
+  },
+  {
+    "id": "2005",
+    "name": "Calorie and Protein Requirement Calculator",
+    "description": "Calculate the caloric and protein needs for post-operative patients.",
+    "categoryId": "20"
+  },
+  {
+    "id": "2006",
+    "name": "Modified Alvarado Score Calculator",
+    "description": "Evaluate the likelihood of acute appendicitis.",
+    "categoryId": "20"
+  },
+  {
+    "id": "2007",
+    "name": "Hernia Risk Assessment Calculator",
+    "description": "Estimate the risk of hernia recurrence after repair.",
+    "categoryId": "20"
+  },
+  {
+    "id": "2008",
+    "name": "Wound Healing Time Estimator",
+    "description": "Estimate the healing time for surgical wounds.",
+    "categoryId": "20"
+  },
+  {
+    "id": "2009",
+    "name": "Anastomotic Leak Risk Calculator",
+    "description": "Predict the risk of anastomotic leakage following colorectal surgery.",
+    "categoryId": "20"
+  },
+  {
+    "id": "2010",
+    "name": "Gallstone Probability Calculator",
+    "description": "Estimate the probability of gallstones based on symptoms and test results.",
+    "categoryId": "20"
+  }
+]

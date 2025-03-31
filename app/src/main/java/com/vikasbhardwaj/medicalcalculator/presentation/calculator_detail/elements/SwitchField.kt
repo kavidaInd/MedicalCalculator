@@ -13,7 +13,7 @@ import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.Calcul
 
 @Composable
 fun SwitchField(field: Field, uiState: CalculatorDetailUiState, viewModel: CalculatorDetailViewModel) {
-    val checked = uiState.inputs[field.name]?.toBoolean() ?: false
+    val checked = uiState.inputs[field.name]?.equals("true", ignoreCase = true) ?: false
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -22,7 +22,9 @@ fun SwitchField(field: Field, uiState: CalculatorDetailUiState, viewModel: Calcu
         Text(text = field.name, modifier = Modifier.weight(1f))
         Switch(
             checked = checked,
-            onCheckedChange = { viewModel.updateInput(field.name, it.toString()) }
+            onCheckedChange = { isChecked ->
+                viewModel.updateInput(field.name, isChecked.toString())
+            }
         )
     }
 }

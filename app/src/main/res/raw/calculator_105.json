@@ -1,0 +1,42 @@
+{
+  "id": 105,
+  "title": "Mean Arterial Pressure (MAP) Calculator",
+  "category": 1,
+  "formula": "(systolic_bp + 2 * diastolic_bp) / 3",
+  "resultUnit": "mmHg",
+  "fields": [
+    {
+      "name": "Systolic BP",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg",
+      "type": "number"
+    },
+    {
+      "name": "Diastolic BP",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal MAP Range",
+      "min": 70,
+      "max": 100,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Low MAP",
+      "min": 0,
+      "max": 69,
+      "color": "#FFCCCB"
+    },
+    {
+      "label": "High MAP",
+      "min": 101,
+      "max": 200,
+      "color": "#FFA07A"
+    }
+  ],
+  "description": "The Mean Arterial Pressure (MAP) represents the average blood pressure in a person's arteries during one cardiac cycle.\n\nIt is calculated using the formula:\n\nMAP = (Systolic BP + 2 × Diastolic BP) / 3\n\nMAP is an important indicator of perfusion pressure in organs. Normal values typically range between **70 to 100 mmHg**. A MAP below 70 mmHg may indicate inadequate blood flow, while a MAP above 100 mmHg can suggest hypertension or other cardiovascular concerns."
+}

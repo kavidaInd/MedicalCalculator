@@ -1,0 +1,50 @@
+[
+  {
+    "id": "2501",
+    "name": "Concussion Assessment Tool",
+    "description": "Evaluate and manage concussions using standard assessment criteria.",
+    "categoryId": "25"
+  },
+  {
+    "id": "2502",
+    "name": "Hydration Status Calculator",
+    "description": "Estimate hydration levels based on weight, exercise, and fluid intake.",
+    "categoryId": "25"
+  },
+  {
+    "id": "2503",
+    "name": "Energy Expenditure Calculator",
+    "description": "Calculate energy expenditure during physical activities.",
+    "categoryId": "25"
+  },
+  {
+    "id": "2504",
+    "name": "Injury Risk Assessment Tool",
+    "description": "Assess injury risk in athletes based on movement patterns and medical history.",
+    "categoryId": "25"
+  },
+  {
+    "id": "2505",
+    "name": "Return to Play Calculator",
+    "description": "Determine an athlete's readiness to return to play following injury.",
+    "categoryId": "25"
+  },
+  {
+    "id": "2506",
+    "name": "VO2 Max Estimator",
+    "description": "Estimate VO2 max to evaluate cardiovascular fitness.",
+    "categoryId": "25"
+  },
+  {
+    "id": "2507",
+    "name": "BMI and Body Fat Percentage Calculator",
+    "description": "Calculate BMI and estimate body fat percentage for athletes.",
+    "categoryId": "25"
+  },
+  {
+    "id": "2508",
+    "name": "Muscle Recovery Time Estimator",
+    "description": "Estimate recovery time after exercise based on intensity and duration.",
+    "categoryId": "25"
+  }
+]

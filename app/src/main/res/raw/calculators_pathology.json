@@ -1,0 +1,62 @@
+[
+  {
+    "id": "2201",
+    "name": "Anion Gap Calculator",
+    "description": "Calculate the anion gap to identify metabolic acidosis.",
+    "categoryId": "22"
+  },
+  {
+    "id": "2202",
+    "name": "Corrected Calcium Calculator",
+    "description": "Adjust calcium levels based on albumin concentration.",
+    "categoryId": "22"
+  },
+  {
+    "id": "2203",
+    "name": "Reticulocyte Production Index (RPI) Calculator",
+    "description": "Evaluate bone marrow response to anemia.",
+    "categoryId": "22"
+  },
+  {
+    "id": "2204",
+    "name": "Mean Corpuscular Volume (MCV) Calculator",
+    "description": "Analyze red blood cell size for anemia classification.",
+    "categoryId": "22"
+  },
+  {
+    "id": "2205",
+    "name": "INR Calculator",
+    "description": "Calculate the International Normalized Ratio (INR) for coagulation monitoring.",
+    "categoryId": "22"
+  },
+  {
+    "id": "2206",
+    "name": "Serum Osmolality Calculator",
+    "description": "Estimate serum osmolality to assess hydration and electrolyte balance.",
+    "categoryId": "22"
+  },
+  {
+    "id": "2207",
+    "name": "Liver Function Test (LFT) Interpretation",
+    "description": "Evaluate liver enzyme levels and bilirubin.",
+    "categoryId": "22"
+  },
+  {
+    "id": "2208",
+    "name": "Creatinine Clearance Calculator",
+    "description": "Estimate glomerular filtration rate using creatinine levels.",
+    "categoryId": "22"
+  },
+  {
+    "id": "2209",
+    "name": "LDH Isoenzyme Calculator",
+    "description": "Interpret lactate dehydrogenase (LDH) isoenzymes for tissue damage assessment.",
+    "categoryId": "22"
+  },
+  {
+    "id": "2210",
+    "name": "Sepsis Score Calculator",
+    "description": "Calculate sepsis severity using various clinical parameters.",
+    "categoryId": "22"
+  }
+]

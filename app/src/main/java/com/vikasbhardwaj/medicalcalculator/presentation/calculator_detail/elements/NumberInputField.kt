@@ -31,7 +31,7 @@ fun NumberInputField(field: Field, uiState: CalculatorDetailUiState, viewModel: 
             onValueChange = { if (it.matches(numberRegex)) viewModel.updateInput(field.name, it) },
             label = { Text(field.name) },
             keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Number),
-            modifier = Modifier.weight(if (hasUnits) 1f else 1.2f)
+            modifier = Modifier.weight(if (hasUnits) 0.7f else 1.0f)
         )
 
         if (hasUnits) {
