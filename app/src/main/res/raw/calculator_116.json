@@ -1,0 +1,42 @@
+{
+  "id": 116,
+  "title": "Cardiac Index Calculator",
+  "category": 1,
+  "description": "## Cardiac Index Calculator\n\nCardiac Index (CI) is a hemodynamic parameter that relates the **Cardiac Output (CO)** to **Body Surface Area (BSA)**, providing an assessment of cardiac function relative to body size.\n\n### Formula:\n\n\\[ \\text{Cardiac Index} = \\frac{ \\text{Cardiac Output} }{ \\text{Body Surface Area} } \\]\n\nWhere:\n- **Cardiac Output (CO)** is measured in liters per minute (L/min)\n- **Body Surface Area (BSA)** is calculated using height and weight (m²)\n\n### Normal Ranges:\n- **Normal CI:** 2.5 – 4.0 L/min/m²\n- **Low CI (Possible Heart Failure):** < 2.5 L/min/m²\n- **High CI (Hyperdynamic Circulation):** > 4.0 L/min/m²\n\n### Note:\nCardiac Index helps in diagnosing heart failure, shock, and other circulatory conditions. Always consult with a healthcare professional for accurate interpretation.",
+  "formula": "cardiac_output / body_surface_area",
+  "resultUnit": "L/min/m²",
+  "fields": [
+    {
+      "name": "Cardiac Output",
+      "unit": ["L/min"],
+      "baseUnit": "L/min",
+      "type": "number"
+    },
+    {
+      "name": "Body Surface Area",
+      "unit": ["m²"],
+      "baseUnit": "m²",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Cardiac Index",
+      "min": 0,
+      "max": 2.49,
+      "color": "#FF6347"
+    },
+    {
+      "label": "Normal Cardiac Index",
+      "min": 2.5,
+      "max": 4.0,
+      "color": "#90EE90"
+    },
+    {
+      "label": "High Cardiac Index",
+      "min": 4.01,
+      "max": 10.0,
+      "color": "#FFD700"
+    }
+  ]
+}

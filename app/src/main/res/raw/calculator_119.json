@@ -1,0 +1,48 @@
+{
+  "id": 119,
+  "title": "LV Mass Index Calculator",
+  "category": 1,
+  "description": "## Left Ventricular Mass Index (LVMI) Calculator\n\nThe **Left Ventricular Mass Index (LVMI)** is calculated by dividing the **Left Ventricular Mass (LVM)** by **Body Surface Area (BSA)**. It helps in assessing **left ventricular hypertrophy (LVH)** and cardiovascular risk.\n\n### Formula:\n\n\\[ \\text{LVMI} = \\frac{ \\text{Left Ventricular Mass} }{ \\text{Body Surface Area} } \\]\n\nWhere:\n- **Left Ventricular Mass (LVM)** is measured in grams (g)\n- **Body Surface Area (BSA)** is calculated using height and weight (m²)\n\n### Normal Ranges:\n- **Male:** Normal (< 115 g/m²), LVH (≥ 115 g/m²)\n- **Female:** Normal (< 95 g/m²), LVH (≥ 95 g/m²)\n\n### Clinical Importance:\n- High LVMI is linked to **hypertension, heart failure, and stroke risk**.\n\n### Note:\nConsult a healthcare provider for an accurate diagnosis.",
+  "formula": "left_ventricular_mass / body_surface_area",
+  "resultUnit": "g/m²",
+  "fields": [
+    {
+      "name": "Left Ventricular Mass",
+      "unit": ["g"],
+      "baseUnit": "g",
+      "type": "number"
+    },
+    {
+      "name": "Body Surface Area",
+      "unit": ["m²"],
+      "baseUnit": "m²",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal (Male)",
+      "min": 0,
+      "max": 114,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Normal (Female)",
+      "min": 0,
+      "max": 94,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Left Ventricular Hypertrophy (Male)",
+      "min": 115,
+      "max": 300,
+      "color": "#FF6347"
+    },
+    {
+      "label": "Left Ventricular Hypertrophy (Female)",
+      "min": 95,
+      "max": 300,
+      "color": "#FF6347"
+    }
+  ]
+}

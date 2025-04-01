@@ -1,0 +1,72 @@
+{
+  "id": 112,
+  "title": "Cardiovascular Risk Calculator",
+  "category": 1,
+  "description": "## Cardiovascular Risk Calculator\n\nThe Cardiovascular Risk Calculator estimates the 10-year risk of developing cardiovascular disease (CVD) based on various clinical parameters using the Framingham Risk Score.\n\n### Formula:\n\n\\[ Risk = \\left( \\log \\left( Age \right) \times Coeff_Age \right) + \\left( \\log \\left( Total Cholesterol \right) \times Coeff_Chol \right) + \\left( \\log \\left( HDL Cholesterol \right) \times Coeff_HDL \right) + \\left( Systolic BP \times Coeff_BP \right) + \\left( Smoking \times Coeff_Smoking \right) + \\left( Diabetes \times Coeff_Diabetes \right) \\]n### Interpretation:\n- **Low Risk:** Less than 10% risk\n- **Moderate Risk:** 10-20% risk\n- **High Risk:** Greater than 20% risk\n\n### Note:\nThis calculator is based on population-level data and should not replace clinical judgment. Always consult a healthcare provider for interpretation.",
+  "formula": "10^(-29.8 + (4.884 * log10(age)) + (13.540 * log10(total_cholesterol)) + (-3.967 * log10(hdl_cholesterol)) + (2.812 * log10(systolic_blood_pressure)) + (0.653 * smoking) + (0.658 * diabetes) + (1.957 * hypertension_treatment))",
+  "resultUnit": "%",
+  "fields": [
+    {
+      "name": "Age",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "type": "number"
+    },
+    {
+      "name": "Total Cholesterol",
+      "unit": ["mg/dL", "mmol/L"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "HDL Cholesterol",
+      "unit": ["mg/dL", "mmol/L"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "Systolic Blood Pressure",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg",
+      "type": "number"
+    },
+    {
+      "name": "Smoking",
+      "unit": ["no_unit"],
+      "baseUnit": "Yes",
+      "type": "switch"
+    },
+    {
+      "name": "Diabetes",
+      "unit": ["no_unit"],
+      "baseUnit": "Yes",
+      "type": "switch"
+    },
+    {
+      "name": "Hypertension Treatment",
+      "unit": ["no_unit"],
+      "baseUnit": "Yes",
+      "type": "switch"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk",
+      "min": 0,
+      "max": 9.9,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Moderate Risk",
+      "min": 10,
+      "max": 19.9,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Risk",
+      "min": 20,
+      "max": 100,
+      "color": "#FF6347"
+    }
+  ]
+}

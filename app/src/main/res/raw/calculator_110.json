@@ -1,0 +1,68 @@
+{
+  "id": 110,
+  "title": "Framingham Risk Score Calculator",
+  "category": 1,
+  "description": "## Framingham Risk Score Calculator\n\nThe **Framingham Risk Score (FRS)** estimates the 10-year cardiovascular disease (CVD) risk for individuals based on various risk factors. It is commonly used to guide prevention strategies and treatment plans.\n\n### Formula:\n\nThe FRS is calculated using a series of weighted points assigned for the following risk factors:\n\n- **Age**\n- **Total Cholesterol**\n- **HDL Cholesterol**\n- **Systolic Blood Pressure**\n- **Smoking Status**\n- **Diabetes Status**\n\nThe risk score is then converted to an estimated 10-year risk percentage.\n\n### Normal Ranges:\n- **Low Risk (<10%)**: Typically no aggressive interventions needed.\n- **Moderate Risk (10-20%)**: Lifestyle changes and possible medication.\n- **High Risk (>20%)**: Intensive lifestyle changes and medical management.\n\n### Note:\nAlways consult with a healthcare provider for a complete assessment and personalized recommendations.",
+  "formula": "(age + total_cholesterol + hdl_cholesterol + systolic_blood_pressure + smoking_status + diabetes_status) / 100",
+  "resultUnit": "%",
+  "fields": [
+    {
+      "name": "Age",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "type": "number"
+    },
+    {
+      "name": "Total Cholesterol",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "HDL Cholesterol",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "Systolic Blood Pressure",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg",
+      "type": "number"
+    },
+    {
+      "name": "Smoking Status",
+      "unit": ["no_unit"],
+      "baseUnit": "true",
+      "options": ["true", "false"],
+      "type": "switch"
+    },
+    {
+      "name": "Diabetes Status",
+      "unit": ["no_unit"],
+      "baseUnit": "true",
+      "options": ["true", "false"],
+      "type": "switch"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (<10%)",
+      "min": 0,
+      "max": 9,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Moderate Risk (10-20%)",
+      "min": 10,
+      "max": 20,
+      "color": "#FFFF00"
+    },
+    {
+      "label": "High Risk (>20%)",
+      "min": 21,
+      "max": 100,
+      "color": "#FF6347"
+    }
+  ]
+}

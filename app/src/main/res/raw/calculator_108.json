@@ -1,0 +1,86 @@
+{
+  "id": 108,
+  "title": "CHA2DS2-VASc Score Calculator",
+  "category": 1,
+  "description": "## CHA2DS2-VASc Score Calculator\n\nThe **CHA2DS2-VASc score** is a clinical tool used to estimate the risk of stroke in patients with atrial fibrillation. It assigns points based on the presence of various risk factors such as heart failure, hypertension, age, diabetes, and previous stroke or vascular disease. The higher the score, the higher the risk of stroke.\n\n### Formula:\n\nThe total score is calculated by adding the points for each risk factor:\n\n- **C**: Congestive heart failure (1 point)\n- **H**: Hypertension (1 point)\n- **A2**: Age ≥75 years (2 points)\n- **D**: Diabetes mellitus (1 point)\n- **S2**: History of Stroke or TIA (2 points)\n- **V**: Vascular disease (1 point)\n- **A**: Age 65-74 years (1 point)\n- **Sc**: Sex category (female = 1 point)\n\n### Normal Ranges:\n- **Low risk (0 points)**: No anticoagulation therapy recommended.\n- **Moderate risk (1 point)**: Consider anticoagulation therapy.\n- **High risk (2 or more points)**: Anticoagulation therapy generally recommended.\n\n### Note:\nThis tool should be used in conjunction with clinical judgment. Always consult with a healthcare provider for the appropriate interpretation of results.",
+  "formula": "congestive_heart_failure + hypertension + age___75 + diabetes + history_of_stroke_or_tia + vascular_disease + age_65_74 + sex_category__female_",
+  "resultUnit": "points",
+  "fields": [
+    {
+      "name": "Congestive Heart Failure",
+      "unit": ["no_unit"],
+      "baseUnit": "true",
+      "options": ["true", "false"],
+      "type": "switch"
+    },
+    {
+      "name": "Hypertension",
+      "unit": ["no_unit"],
+      "baseUnit": "true",
+      "options": ["true", "false"],
+      "type": "switch"
+    },
+    {
+      "name": "Age ≥ 75",
+      "unit": ["no_unit"],
+      "baseUnit": "true",
+      "options": ["true", "false"],
+      "type": "switch"
+    },
+    {
+      "name": "Diabetes",
+      "unit": ["no_unit"],
+      "baseUnit": "true",
+      "options": ["true", "false"],
+      "type": "switch"
+    },
+    {
+      "name": "History of Stroke or TIA",
+      "unit": ["no_unit"],
+      "baseUnit": "true",
+      "options": ["true", "false"],
+      "type": "switch"
+    },
+    {
+      "name": "Vascular Disease",
+      "unit": ["no_unit"],
+      "baseUnit": "true",
+      "options": ["true", "false"],
+      "type": "switch"
+    },
+    {
+      "name": "Age 65-74",
+      "unit": ["no_unit"],
+      "baseUnit": "true",
+      "options": ["true", "false"],
+      "type": "switch"
+    },
+    {
+      "name": "Sex Category (Female)",
+      "unit": ["no_unit"],
+      "baseUnit": "true",
+      "options": ["true", "false"],
+      "type": "switch"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (0 points)",
+      "min": 0,
+      "max": 0,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Moderate Risk (1 point)",
+      "min": 1,
+      "max": 1,
+      "color": "#FFFF00"
+    },
+    {
+      "label": "High Risk (2 or more points)",
+      "min": 2,
+      "max": 10,
+      "color": "#FF6347"
+    }
+  ]
+}

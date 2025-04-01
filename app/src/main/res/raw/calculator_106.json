@@ -1,0 +1,42 @@
+{
+  "id": 105,
+  "title": "Pulse Pressure Calculator",
+  "category": 1,
+  "description": "## Pulse Pressure Calculator\n\nPulse Pressure (PP) is the difference between the **Systolic Blood Pressure (SBP)** and the **Diastolic Blood Pressure (DBP)**. It is an important indicator of cardiovascular health.\n\n### Formula:\n\n\\[ \\Pulse Pressure = \\Systolic Blood Pressure - \\text{Diastolic Blood Pressure} \\]\n\n### Normal Ranges:\n- **Normal Pulse Pressure:** 30 to 50 mmHg\n- **Elevated Pulse Pressure:** Greater than 50 mmHg may indicate arterial stiffness or cardiovascular risk.\n- **Low Pulse Pressure:** Below 30 mmHg may suggest poor heart function.\n\n### Note:\nAlways consult with a healthcare provider for interpretation of results.",
+  "formula": "systolic_blood_pressure - diastolic_blood_pressure",
+  "resultUnit": "mmHg",
+  "fields": [
+    {
+      "name": "Systolic Blood Pressure",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg",
+      "type": "number"
+    },
+    {
+      "name": "Diastolic Blood Pressure",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal Pulse Pressure",
+      "min": 30,
+      "max": 50,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Elevated Pulse Pressure",
+      "min": 51,
+      "max": 200,
+      "color": "#FF6347"
+    },
+    {
+      "label": "Low Pulse Pressure",
+      "min": 0,
+      "max": 29,
+      "color": "#1E90FF"
+    }
+  ]
+}

@@ -72,12 +72,6 @@
     "categoryId": "1"
   },
   {
-    "id": "113",
-    "name": "eGFR Calculator",
-    "description": "Estimate the glomerular filtration rate (eGFR) to evaluate kidney function, often important in cardiac patients.",
-    "categoryId": "1"
-  },
-  {
     "id": "114",
     "name": "LDL Cholesterol Calculator",
     "description": "Calculate the LDL cholesterol level using the Friedewald formula.",
@@ -111,12 +105,6 @@
     "id": "119",
     "name": "LV Mass Index Calculator",
     "description": "Calculate the left ventricular mass index (LVMI) for assessing left ventricular hypertrophy.",
-    "categoryId": "1"
-  },
-  {
-    "id": "120",
-    "name": "Sodium Correction Calculator",
-    "description": "Estimate the corrected sodium level for hyperglycemia in patients with cardiac or renal concerns.",
     "categoryId": "1"
   }
 ]

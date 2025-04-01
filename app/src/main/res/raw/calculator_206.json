@@ -1,0 +1,72 @@
+{
+  "id": 206,
+  "title": "Alzheimer's Disease Assessment Scale (ADAS) Calculator",
+  "category": 2,
+  "description": "## Alzheimer's Disease Assessment Scale (ADAS) Calculator\n\nThe **ADAS** is a tool used to assess cognitive and functional impairment in Alzheimer's disease patients. It evaluates the severity of cognitive decline, including memory, language, and behavior.\n\n### Formula:\n\n\\[ \\text{ADAS Score} = \\text{if}(memory_impairment, 2, 0) + \\text{if}(language_difficulty, 2, 0) + \\text{if}(apraxia, 2, 0) + \\text{if}(behavioral_changes, 3, 0) + \\text{if}(depression, 3, 0) \\]\n\n### Note:\nThis tool provides an estimate of Alzheimer's disease severity. A healthcare professional should perform a full evaluation.",
+  "formula": "if(memory_impairment, 2, 0) + if(language_difficulty, 2, 0) + if(apraxia, 2, 0) + if(behavioral_changes, 3, 0) + if(depression, 3, 0)",
+  "resultUnit": "ADAS Score",
+  "fields": [
+    {
+      "name": "Memory Impairment",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    },
+    {
+      "name": "Language Difficulty",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    },
+    {
+      "name": "Apraxia",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    },
+    {
+      "name": "Behavioral Changes",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    },
+    {
+      "name": "Depression",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "No Cognitive Impairment",
+      "min": 0,
+      "max": 3,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Mild Cognitive Impairment",
+      "min": 4,
+      "max": 10,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Moderate Cognitive Impairment",
+      "min": 11,
+      "max": 20,
+      "color": "#FFA500"
+    },
+    {
+      "label": "Severe Cognitive Impairment",
+      "min": 21,
+      "max": 30,
+      "color": "#FF6347"
+    },
+    {
+      "label": "Very Severe Cognitive Impairment",
+      "min": 31,
+      "max": 50,
+      "color": "#8B0000"
+    }
+  ]
+}

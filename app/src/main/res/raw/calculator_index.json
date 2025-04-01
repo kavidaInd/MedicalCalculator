@@ -1,4 +1,27 @@
 {
   "1": "calculators_cardiology.json",
-  "2": "calculators_neurology.json"
+  "2": "calculators_neurology.json",
+  "3": "calculators_endocrinology.json",
+  "4": "calculators_pulmonology.json",
+  "5": "calculators_nephrology.json",
+  "6": "calculators_gastroenterology.json",
+  "7": "calculators_hematology.json",
+  "8": "calculators_oncology.json",
+  "9": "calculators_infectious.json",
+  "10": "calculators_rheumatology.json",
+  "11": "calculators_pediatrics.json",
+  "12": "calculators_obstetrics.json",
+  "13": "calculators_dermatology.json",
+  "14": "calculators_urology.json",
+  "15": "calculators_orthopedics.json",
+  "16": "calculators_ophthalmology.json",
+  "17": "calculators_otolaryngology.json",
+  "18": "calculators_psychiatry.json",
+  "19": "calculators_anesthesiology.json",
+  "20": "calculators_surgery.json",
+  "21": "calculators_radiology.json",
+  "22": "calculators_pathology.json",
+  "23": "calculators_critical.json",
+  "24": "calculators_emergency.json",
+  "25": "calculators_sports.json"
 }

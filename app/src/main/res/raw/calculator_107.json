@@ -1,0 +1,36 @@
+{
+  "id": 107,
+  "title": "QTc Interval Calculator",
+  "category": 1,
+  "description": "## QTc Interval Calculator\n\nThe **QTc Interval** is the **QT interval** corrected for the heart rate. The QT interval measures the time it takes for the heart's electrical system to complete one cycle of depolarization and repolarization. The QT interval is measured on an electrocardiogram (ECG), and the corrected QT (QTc) is used to account for variations in heart rate. A prolonged QTc interval can be indicative of a higher risk for arrhythmias.\n\n### Formula:\n\n\\[ \\text{QTc} = \\frac{QT}{\\sqrt{RR}} \\]\n\nWhere:\n- **QT**: The measured QT interval (in seconds).\n- **RR**: The RR interval, which is the time between two consecutive R-wave peaks (in seconds).\n\n### Normal Range:\n- **Normal QTc Interval**: 350 ms to 450 ms (for men) and 360 ms to 460 ms (for women).\n- **Prolonged QTc Interval**: Greater than 450 ms (for men) and 460 ms (for women) can indicate a risk of arrhythmias or other heart issues.\n\n### Note:\nQTc interval should be interpreted in the context of clinical factors such as patient age, sex, and medications. Always consult with a healthcare provider for the appropriate interpretation of results.",
+  "formula": "qt_interval / sqrt(rr_interval)",
+  "resultUnit": "ms",
+  "fields": [
+    {
+      "name": "QT Interval",
+      "unit": ["ms","seconds"],
+      "baseUnit": "ms",
+      "type": "number"
+    },
+    {
+      "name": "RR Interval",
+      "unit": ["ms","seconds"],
+      "baseUnit": "ms",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal QTc Interval",
+      "min": 350,
+      "max": 450,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Prolonged QTc Interval",
+      "min": 451,
+      "max": 2000,
+      "color": "#FF6347"
+    }
+  ]
+}

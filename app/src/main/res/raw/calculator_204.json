@@ -1,0 +1,72 @@
+{
+  "id": 204,
+  "title": "Parkinson's Disease Progression Calculator",
+  "category": 1,
+  "description": "## Parkinson's Disease Progression Calculator\n\nThe **Parkinson's Disease Progression Calculator** estimates the severity of Parkinson's disease based on the **Hoehn and Yahr Scale**, which classifies the disease into five stages.\n\n### Staging Criteria:\n- **Stage 1:** Unilateral symptoms, minimal or no functional impairment.\n- **Stage 2:** Bilateral symptoms, no balance impairment.\n- **Stage 3:** Balance impairment, still independent.\n- **Stage 4:** Severe disability but can still walk or stand unassisted.\n- **Stage 5:** Wheelchair-bound or bedridden without assistance.\n\n### Formula:\n\\[ \\text{Stage} = (tremor ? 1 : 0) + (bradykinesia ? 1 : 0) + (rigidity ? 1 : 0) + (postural_instability ? 1 : 0) + (functional_impairment ? 1 : 0) \\]\n\n### Note:\nThis tool provides an estimated disease stage based on symptoms. Always consult a neurologist for an accurate assessment.",
+  "formula": "if(tremor, 1, 0) + if(bradykinesia, 1, 0) + if(rigidity, 1, 0) + if(postural_instability, 1, 0) + if(functional_impairment, 1, 0)",
+  "resultUnit": "Hoehn and Yahr Stage",
+  "fields": [
+    {
+      "name": "Tremor",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    },
+    {
+      "name": "Bradykinesia",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    },
+    {
+      "name": "Rigidity",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    },
+    {
+      "name": "Postural Instability",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    },
+    {
+      "name": "Functional Impairment",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Stage 1: Mild Symptoms",
+      "min": 1,
+      "max": 1,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Stage 2: Bilateral Symptoms",
+      "min": 2,
+      "max": 2,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Stage 3: Balance Impairment",
+      "min": 3,
+      "max": 3,
+      "color": "#FFA500"
+    },
+    {
+      "label": "Stage 4: Severe Disability",
+      "min": 4,
+      "max": 4,
+      "color": "#FF6347"
+    },
+    {
+      "label": "Stage 5: Wheelchair-Bound",
+      "min": 5,
+      "max": 5,
+      "color": "#8B0000"
+    }
+  ]
+}

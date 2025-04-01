@@ -1,0 +1,60 @@
+{
+  "id": 114,
+  "title": "LDL Cholesterol Calculator",
+  "category": 1,
+  "description": "## LDL Cholesterol Calculator\n\nLow-Density Lipoprotein (LDL) Cholesterol is often referred to as 'bad cholesterol.' It can build up in the walls of your blood vessels, increasing the risk of heart disease.\n\n### Formula:\n\n\\[ LDL = Total Cholesterol - HDL - \\frac{Triglycerides}{5} \\]\n\nThis formula is called the **Friedewald Equation** and is commonly used to estimate LDL cholesterol levels.\n\n### Normal Ranges:\n- **Optimal:** Less than 100 mg/dL\n- **Near Optimal:** 100 to 129 mg/dL\n- **Borderline High:** 130 to 159 mg/dL\n- **High:** 160 to 189 mg/dL\n- **Very High:** 190 mg/dL and above\n\n### Note:\nThis formula is not accurate if triglycerides are over 400 mg/dL. In such cases, a direct LDL measurement is recommended.",
+  "formula": "total_cholesterol - hdl_cholesterol - (triglycerides / 5)",
+  "resultUnit": "mg/dL",
+  "fields": [
+    {
+      "name": "Total Cholesterol",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "HDL Cholesterol",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "Triglycerides",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Optimal",
+      "min": 0,
+      "max": 99,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Near Optimal",
+      "min": 100,
+      "max": 129,
+      "color": "#FFFF00"
+    },
+    {
+      "label": "Borderline High",
+      "min": 130,
+      "max": 159,
+      "color": "#FFA500"
+    },
+    {
+      "label": "High",
+      "min": 160,
+      "max": 189,
+      "color": "#FF6347"
+    },
+    {
+      "label": "Very High",
+      "min": 190,
+      "max": 500,
+      "color": "#FF0000"
+    }
+  ]
+}

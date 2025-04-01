@@ -1,0 +1,42 @@
+{
+  "id": 117,
+  "title": "Stroke Volume Calculator",
+  "category": 1,
+  "description": "## Stroke Volume Calculator\n\nStroke Volume (SV) is the amount of blood ejected by the left ventricle of the heart in one contraction. It is a crucial parameter in assessing cardiac function.\n\n### Formula:\n\n\\[ \\text{Stroke Volume} = \\text{End-Diastolic Volume} - \\text{End-Systolic Volume} \\]\n\n### Normal Ranges:\n- **Normal Stroke Volume:** 50 to 100 mL\n- **Low Stroke Volume:** Below 50 mL (may indicate heart dysfunction)\n- **High Stroke Volume:** Above 100 mL (may indicate increased cardiac workload)\n\n### Note:\nAlways consult with a healthcare provider for interpretation of results.",
+  "formula": "end_diastolic_volume - end_systolic_volume",
+  "resultUnit": "mL",
+  "fields": [
+    {
+      "name": "End-Diastolic Volume",
+      "unit": ["mL"],
+      "baseUnit": "mL",
+      "type": "number"
+    },
+    {
+      "name": "End-Systolic Volume",
+      "unit": ["mL"],
+      "baseUnit": "mL",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal Stroke Volume",
+      "min": 50,
+      "max": 100,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Low Stroke Volume",
+      "min": 0,
+      "max": 49,
+      "color": "#1E90FF"
+    },
+    {
+      "label": "High Stroke Volume",
+      "min": 101,
+      "max": 300,
+      "color": "#FF6347"
+    }
+  ]
+}

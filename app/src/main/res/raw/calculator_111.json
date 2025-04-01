@@ -1,0 +1,49 @@
+{
+  "id": 111,
+  "title": "Duke Treadmill Score Calculator",
+  "category": 1,
+  "description": "## Duke Treadmill Score (DTS) Calculator\n\nThe **Duke Treadmill Score (DTS)** is a widely used tool to predict the risk of coronary artery disease (CAD) and to estimate prognosis in patients undergoing an exercise stress test. It combines the duration of exercise, ST-segment deviation, and the presence of angina symptoms to provide a comprehensive risk assessment.\n\n### Formula:\n\nDTS = Exercise Time (minutes) - (5 × ST Deviation in mm) - (4 × Angina Index)\n\nWhere:\n- **Angina Index:**\n  - 0 = No angina\n  - 1 = Non-limiting angina\n  - 2 = Exercise-limiting angina\n\n### Interpretation Ranges:\n- **Low Risk (Score ≥ 5)**: Excellent prognosis with low 5-year mortality\n- **Moderate Risk (Score -10 to 4)**: Intermediate prognosis\n- **High Risk (Score ≤ -11)**: Poor prognosis with increased risk of cardiovascular events\n\n### Note:\nThis calculator should be used in conjunction with clinical judgment. Always consult a healthcare provider for proper diagnosis and treatment recommendations.",
+  "formula": "exercise_time__minutes_ - (5 * st_deviation__mm_) - (4 * angina_index)",
+  "resultUnit": "points",
+  "fields": [
+    {
+      "name": "Exercise Time (minutes)",
+      "unit": ["min"],
+      "baseUnit": "min",
+      "type": "number"
+    },
+    {
+      "name": "ST Deviation (mm)",
+      "unit": ["mm"],
+      "baseUnit": "mm",
+      "type": "number"
+    },
+    {
+      "name": "Angina Index",
+      "unit": ["no_unit"],
+      "baseUnit": "true",
+      "options": ["0", "1", "2"],
+      "type": "select"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (Score ≥ 5)",
+      "min": 5,
+      "max": 100,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Moderate Risk (Score -10 to 4)",
+      "min": -10,
+      "max": 4,
+      "color": "#FFFF00"
+    },
+    {
+      "label": "High Risk (Score ≤ -11)",
+      "min": -1000,
+      "max": -11,
+      "color": "#FF6347"
+    }
+  ]
+}

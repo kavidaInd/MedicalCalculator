@@ -71,6 +71,7 @@ class CalculatorDetailViewModel @Inject constructor(
         val defaultInputs = calculatorDetail.fields.associate { field ->
             field.name to when (field.type) {
                 "radio" -> field.options?.firstOrNull().orEmpty() // First option as default
+                "switch" -> "false"
                 else -> ""
             }
         }
@@ -129,7 +130,7 @@ class CalculatorDetailViewModel @Inject constructor(
                 Timber.e("Result is not finite: $result")
                 "Error in calculation"
             } else {
-                "%.2f ${calculatorDetail.resultUnit}".format(result)
+                "%.2f".format(result) + " ${calculatorDetail.resultUnit}"
             }
 
             val interpretation = getInterpretation(result)
@@ -151,14 +152,17 @@ class CalculatorDetailViewModel @Inject constructor(
 
     private fun convertInputs(state: CalculatorDetailUiState): Map<String, Any> {
         return state.inputs.mapNotNull { (key, value) ->
-            val sanitizedKey = key.trim().replace(" ", "_").lowercase()
+            val sanitizedKey = key.trim().replace(Regex("[^A-Za-z0-9_]"), "_").lowercase()
 
             val field = state.calculatorDetail?.fields?.find { it.name.equals(key, ignoreCase = true) }
                 ?: return@mapNotNull null
 
-            when {
-                field.type == "radio" || field.unit?.contains("no_unit") == true -> {
-                    sanitizedKey to value.lowercase() // Ensure lowercase for comparison
+            when (field.type) {
+                "radio" -> {
+                    sanitizedKey to value.lowercase()
+                }
+                "switch" -> {
+                    sanitizedKey to if (value.lowercase() == "true") 1 else 0
                 }
                 else -> {
                     val numericValue = value.toDoubleOrNull() ?: return@mapNotNull null
@@ -170,7 +174,6 @@ class CalculatorDetailViewModel @Inject constructor(
             }
         }.toMap()
     }
-
 
     private fun getInterpretation(result: Double): Interpretation? {
         return _uiState.value.calculatorDetail?.interpretations?.find { result >= it.min && result < it.max }

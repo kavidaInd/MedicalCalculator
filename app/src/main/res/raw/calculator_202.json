@@ -1,0 +1,60 @@
+{
+  "id": 202,
+  "title": "Epilepsy Seizure Risk Calculator",
+  "category": 1,
+  "description": "## Epilepsy Seizure Risk Calculator\n\nThis calculator estimates the risk of a seizure in patients with epilepsy based on clinical factors. It helps in assessing seizure control and potential risk factors.\n\n### Formula:\n\n\\[ \\text{Risk Score} = if(age > 60, 2, 0) + if(seizure_frequency > 5, 3, 0) + if(missed_medications, 2, 0) + if(sleep_deprivation, 1, 0) + if(alcohol_consumption, 2, 0) \\]\n\n### Risk Levels:\n- **Low Risk (0 - 2 points)**: Well-controlled epilepsy.\n- **Moderate Risk (3 - 5 points)**: Requires monitoring and lifestyle modifications.\n- **High Risk (6+ points)**: Increased risk of breakthrough seizures.\n\n### Note:\nThis tool is for informational purposes only. Always consult a neurologist for medical guidance.",
+  "formula": "if(age > 60, 2, 0) + if(seizure_frequency > 5, 3, 0) + if(missed_medications, 2, 0) + if(sleep_deprivation, 1, 0) + if(alcohol_consumption, 2, 0)",
+  "resultUnit": "points",
+  "fields": [
+    {
+      "name": "Age",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "type": "number"
+    },
+    {
+      "name": "Seizure Frequency",
+      "unit": ["per month"],
+      "baseUnit": "per month",
+      "type": "number"
+    },
+    {
+      "name": "Missed Medications",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    },
+    {
+      "name": "Sleep Deprivation",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    },
+    {
+      "name": "Alcohol Consumption",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk",
+      "min": 0,
+      "max": 2,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Moderate Risk",
+      "min": 3,
+      "max": 5,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Risk",
+      "min": 6,
+      "max": 10,
+      "color": "#FF6347"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": 121,
+  "title": "Headache Severity Calculator",
+  "category": 1,
+  "description": "## Headache Severity Calculator\n\nThe **Headache Severity Calculator** is used to assess the intensity of headache symptoms based on different factors such as pain level, frequency, and duration. This calculator helps in evaluating the severity of a headache to assist healthcare professionals in diagnosis and treatment planning.\n\n### Formula:\n\n\\[ \\text{Headache Severity} = \\text{if}(pain_level > 7, 3, 0) + \\text{if}(headache_duration > 4, 2, 0) + \\text{if}(nausea, 2, 0) + \\text{if}(light_sensitivity, 1, 0) + \\text{if}(sound_sensitivity, 1, 0) \\]\n\n### Note:\nThis calculator provides an estimate of headache severity. Consult with a healthcare provider for proper diagnosis and treatment.",
+  "formula": "if(pain_level__1_10_ > 7, 3, 0) + if(headache_duration__hours_ > 4, 2, 0) + if(nausea, 2, 0) + if(light_sensitivity, 1, 0) + if(sound_sensitivity, 1, 0)",
+  "resultUnit": "Severity Score",
+  "fields": [
+    {
+      "name": "Pain Level (1-10)",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "options": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+    },
+    {
+      "name": "Headache Duration (hours)",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "options": ["1", "2", "3", "4", "5", "6", "7", "8"]
+    },
+    {
+      "name": "Nausea",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    },
+    {
+      "name": "Light Sensitivity",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    },
+    {
+      "name": "Sound Sensitivity",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Mild Headache",
+      "min": 0,
+      "max": 4,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Moderate Headache",
+      "min": 5,
+      "max": 8,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Severe Headache",
+      "min": 9,
+      "max": 15,
+      "color": "#FF6347"
+    },
+    {
+      "label": "Very Severe Headache",
+      "min": 16,
+      "max": 25,
+      "color": "#8B0000"
+    }
+  ]
+}

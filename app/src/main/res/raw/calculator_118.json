@@ -1,0 +1,54 @@
+{
+  "id": 118,
+  "title": "Aortic Valve Area Calculator",
+  "category": 1,
+  "description": "## Aortic Valve Area Calculator\n\nAortic Valve Area (AVA) is used to assess the severity of aortic stenosis. It is calculated using the **Continuity Equation**, which relies on stroke volume, left ventricular outflow tract (LVOT) diameter, and velocity-time integrals (VTIs).\n\n### Formula:\n\n\\[ \\text{Aortic Valve Area} = \\frac{ \\text{LVOT Area} \\times \\text{LVOT VTI} }{ \\text{Aortic VTI} } \\]\n\nWhere:\n- **LVOT Area** = \\( \\pi \\times (\\text{LVOT Diameter} / 2)^2 \\)\n- **LVOT VTI** = Left Ventricular Outflow Tract Velocity Time Integral\n- **Aortic VTI** = Aortic Valve Velocity Time Integral\n\n### Normal Ranges:\n- **Normal AVA:** > 2.0 cm²\n- **Mild Aortic Stenosis:** 1.5 – 2.0 cm²\n- **Moderate Aortic Stenosis:** 1.0 – 1.5 cm²\n- **Severe Aortic Stenosis:** < 1.0 cm²\n\n### Note:\nAortic stenosis severity should be assessed in combination with clinical evaluation and echocardiographic findings.",
+  "formula": "(3.1416 * (lvot_diameter / 2)^2 * lvot_vti) / aortic_vti",
+  "resultUnit": "cm²",
+  "fields": [
+    {
+      "name": "LVOT Diameter",
+      "unit": ["cm"],
+      "baseUnit": "cm",
+      "type": "number"
+    },
+    {
+      "name": "LVOT VTI",
+      "unit": ["cm"],
+      "baseUnit": "cm",
+      "type": "number"
+    },
+    {
+      "name": "Aortic VTI",
+      "unit": ["cm"],
+      "baseUnit": "cm",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal Aortic Valve Area",
+      "min": 2.1,
+      "max": 10.0,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Mild Aortic Stenosis",
+      "min": 1.5,
+      "max": 2.0,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Moderate Aortic Stenosis",
+      "min": 1.0,
+      "max": 1.49,
+      "color": "#FFA500"
+    },
+    {
+      "label": "Severe Aortic Stenosis",
+      "min": 0,
+      "max": 0.99,
+      "color": "#FF4500"
+    }
+  ]
+}

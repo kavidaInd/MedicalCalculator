@@ -1,0 +1,48 @@
+{
+  "id": 115,
+  "title": "Ankle-Brachial Index (ABI) Calculator",
+  "category": 1,
+  "description": "## Ankle-Brachial Index (ABI) Calculator\n\nThe Ankle-Brachial Index (ABI) is a simple test used to measure the ratio of the blood pressure at the ankle to the blood pressure in the arm. It is used to assess the presence of peripheral artery disease (PAD).\n\n### Formula:\n\n\\[ \\text{ABI} = \\frac{\\text{Ankle Systolic Blood Pressure}}{\\text{Brachial Systolic Blood Pressure}} \\]\n\n### Normal Ranges:\n- **Normal ABI:** 1.0 to 1.4 (indicates no significant blockage)\n- **Borderline ABI:** 0.9 to 1.0 (indicates possible mild PAD)\n- **Abnormal ABI:** Less than 0.9 (indicates possible significant PAD)\n- **Critical ABI:** Less than 0.4 (indicates severe PAD)\n\n### Note:\nAlways consult with a healthcare provider for interpretation of results.",
+  "formula": "ankle_systolic_blood_pressure / brachial_systolic_blood_pressure",
+  "resultUnit": "",
+  "fields": [
+    {
+      "name": "Ankle Systolic Blood Pressure",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg",
+      "type": "number"
+    },
+    {
+      "name": "Brachial Systolic Blood Pressure",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal ABI",
+      "min": 1.0,
+      "max": 1.4,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Borderline ABI",
+      "min": 0.9,
+      "max": 1.0,
+      "color": "#FFDE00"
+    },
+    {
+      "label": "Abnormal ABI",
+      "min": 0.4,
+      "max": 0.9,
+      "color": "#FF6347"
+    },
+    {
+      "label": "Critical ABI",
+      "min": 0.0,
+      "max": 0.4,
+      "color": "#B22222"
+    }
+  ]
+}
