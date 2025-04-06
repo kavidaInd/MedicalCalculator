@@ -1,0 +1,54 @@
+{
+  "id": 165,
+  "title": "Liver Fibrosis Score (FIB-4 Index)",
+  "category": 4,
+  "description": "## Liver Fibrosis Score (FIB-4 Index)\n\nThe FIB-4 Index is a non-invasive scoring system to estimate liver fibrosis using routine laboratory tests.\n\n### **Formula:**\n\\[ \\text{FIB-4} = \\frac{\\text{Age} \\times \\text{AST}}{\\text{Platelets} \\times \\sqrt{\\text{ALT}}} \\]\n\n### **Interpretation:**\n- **< 1.45**: Low likelihood of significant fibrosis\n- **1.45 – 3.25**: Indeterminate zone\n- **> 3.25**: High likelihood of advanced fibrosis\n\n> This score is most useful in patients with Hepatitis C, NAFLD, or other chronic liver diseases.",
+  "formula": "(age * ast) / (platelet_count * sqrt(alt))",
+  "resultUnit": "FIB-4 Score",
+  "fields": [
+    {
+      "name": "Age",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "type": "number"
+    },
+    {
+      "name": "AST",
+      "unit": ["U/L"],
+      "baseUnit": "U/L",
+      "type": "number"
+    },
+    {
+      "name": "ALT",
+      "unit": ["U/L"],
+      "baseUnit": "U/L",
+      "type": "number"
+    },
+    {
+      "name": "Platelet Count",
+      "unit": ["×10⁹/L"],
+      "baseUnit": "×10⁹/L",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low risk of significant fibrosis",
+      "min": 0,
+      "max": 1.45,
+      "color": "#32CD32"
+    },
+    {
+      "label": "Indeterminate zone",
+      "min": 1.45,
+      "max": 3.25,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High risk of advanced fibrosis",
+      "min": 3.25,
+      "max": 100,
+      "color": "#FF4500"
+    }
+  ]
+}

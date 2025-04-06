@@ -24,7 +24,7 @@ fun CalculatorDetailScreen(
 ) {
     LaunchedEffect(calculatorId) {
         viewModel.fetchCalculatorDetails(calculatorId)
-        viewModel.observeBookmarkStatus(calculatorId)
+//        viewModel.observeBookmarkStatus(calculatorId)
     }
 
     val uiState by viewModel.uiState.collectAsState()
@@ -64,12 +64,12 @@ fun CalculatorDetailTabLayout(uiState: CalculatorDetailUiState, viewModel: Calcu
             }
 
             // Bookmark Toggle Button
-            IconButton(onClick = { viewModel.toggleBookmark() }) {
-                Icon(
-                    imageVector = if (uiState.isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
-                    contentDescription = if (uiState.isBookmarked) "Remove Bookmark" else "Add Bookmark"
-                )
-            }
+//            IconButton(onClick = { viewModel.toggleBookmark() }) {
+//                Icon(
+//                    imageVector = if (uiState.isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+//                    contentDescription = if (uiState.isBookmarked) "Remove Bookmark" else "Add Bookmark"
+//                )
+//            }
         }
 
         when (selectedTabIndex) {
@@ -108,13 +108,17 @@ fun CalculatorDetailContent(uiState: CalculatorDetailUiState, viewModel: Calcula
     ) {
         Text(text = calculator.title, style = MaterialTheme.typography.headlineMedium)
 
-        calculator.fields.forEach { field ->
-            when (field.type) {
-                "text" -> TextInputField(field, uiState, viewModel)
-                "number" -> NumberInputField(field, uiState, viewModel)
-                "select" -> DropdownField(field, uiState, viewModel)
-                "switch" -> SwitchField(field, uiState, viewModel)
-                "radio" -> RadioField(field, uiState, viewModel)
+        if (calculator.fields.isEmpty()) {
+            Text("No input fields available.", modifier = Modifier.padding(16.dp))
+        } else {
+            calculator.fields.forEach { field ->
+                when (field.type) {
+                    "text" -> TextInputField(field, uiState, viewModel)
+                    "number" -> NumberInputField(field, uiState, viewModel)
+                    "select" -> DropdownField(field, uiState, viewModel)
+                    "switch" -> SwitchField(field, uiState, viewModel)
+                    "radio" -> RadioField(field, uiState, viewModel)
+                }
             }
         }
 

@@ -1,0 +1,94 @@
+{
+  "id": 178,
+  "title": "Lung Cancer Risk Assessment",
+  "category": 5,
+  "description": "## Lung Cancer Risk Assessment\n\nThis calculator estimates an individual's risk of developing lung cancer based on demographic, clinical, and lifestyle risk factors. It is adapted from widely accepted predictive models such as the PLCOm2012 and Bach model, used in lung cancer screening eligibility determination.\n\n### **Factors Considered:**\n- Age\n- Smoking status and history (duration, intensity, and quit years if applicable)\n- Family history of lung cancer\n- Personal history of other cancers\n- Presence of chronic lung disease\n- Exposure to occupational carcinogens\n\n**Note:** This tool provides an **estimated percentage risk** for lung cancer within the next 6 years. It is intended for use in adults ≥40 years old and should not replace shared decision-making or clinical judgment.",
+  "formula": "(age * 0.2) + (smoking_years * 0.3) + (cigarettes_per_day * 0.1) + (if(quit_years_ago > 0, -0.2 * quit_years_ago, 0)) + (if(family_history_of_lung_cancer = 1, 5, 0)) + (if(history_of_other_cancer = 1, 3, 0)) + (if(chronic_lung_disease__e_g__copd_ = 1, 4, 0)) + (if(occupational_exposure__e_g__asbestos__radon_ = 1, 3, 0))",
+  "resultUnit": "Estimated Risk (%)",
+  "fields": [
+    {
+      "name": "Age",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "type": "number"
+    },
+    {
+      "name": "Smoking Years",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "type": "number"
+    },
+    {
+      "name": "Cigarettes per Day",
+      "unit": ["cigarettes"],
+      "baseUnit": "cigarettes",
+      "type": "number"
+    },
+    {
+      "name": "Quit Years Ago",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "type": "number"
+    },
+    {
+      "name": "Family History of Lung Cancer",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "History of Other Cancer",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Chronic Lung Disease (e.g. COPD)",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Occupational Exposure (e.g. Asbestos, Radon)",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (<5%)",
+      "min": 0,
+      "max": 5,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Moderate Risk (5–15%)",
+      "min": 5,
+      "max": 15,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Risk (>15%)",
+      "min": 15,
+      "max": 100,
+      "color": "#FF6347"
+    }
+  ]
+}

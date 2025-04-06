@@ -1,0 +1,52 @@
+{
+  "id": 131,
+  "title": "Lean Body Weight (LBW) Calculator",
+  "category": 1,
+  "description": "## Lean Body Weight (LBW) Calculator\n\nThis calculator estimates Lean Body Weight (LBW) using the Boer formula. LBW is useful for medication dosing, nutritional assessments, and body composition analysis.\n\n### **Formula:**\nThe Boer formula is used:\n\n- **For males:**\n  \\[ LBW = 0.407 \times Weight (kg) + 0.267 \times Height (cm) - 19.2 \\]\n- **For females:**\n  \\[ LBW = 0.252 \times Weight (kg) + 0.473 \times Height (cm) - 48.3 \\]\n\n### **Interpretation:**\nThe result provides an estimate of lean mass in kilograms, with color-coded classifications based on percentile ranges.",
+  "formula": "if(gender == 1.0, (0.407  * weight) + (height * 0.267) - 19.2 , (0.252  * weight) + (height * 0.473) - 48.3 )",
+  "resultUnit": "kg",
+  "fields": [
+    {
+      "name": "Weight",
+      "unit": ["kg", "lb"],
+      "baseUnit": "kg",
+      "type": "number"
+    },
+    {
+      "name": "Height",
+      "unit": ["cm", "in", "ft"],
+      "baseUnit": "cm",
+      "type": "number"
+    },
+    {
+      "name": "Gender",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Male":1 ,
+        "Female": 2
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Lean Body Weight",
+      "min": 0,
+      "max": 40,
+      "color": "#FF6347"
+    },
+    {
+      "label": "Normal Lean Body Weight",
+      "min": 40,
+      "max": 70,
+      "color": "#90EE90"
+    },
+    {
+      "label": "High Lean Body Weight",
+      "min": 70,
+      "max": 150,
+      "color": "#FFD700"
+    }
+  ]
+}

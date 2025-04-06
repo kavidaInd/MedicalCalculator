@@ -1,11 +1,5 @@
 [
   {
-    "id": "301",
-    "name": "Blood Sugar Conversion Calculator",
-    "description": "Converts glucose levels between mmol/L and mg/dL.",
-    "categoryId": "3"
-  },
-  {
     "id": "302",
     "name": "A1C Calculator",
     "description": "Estimates long-term blood sugar levels based on glycated hemoglobin assessments.",
@@ -84,18 +78,6 @@
     "categoryId": "3"
   },
   {
-    "id": "315",
-    "name": "Body Mass Index (BMI) Calculator",
-    "description": "Calculates BMI to assess body weight status.",
-    "categoryId": "3"
-  },
-  {
-    "id": "316",
-    "name": "Basal Metabolic Rate (BMR) Calculator",
-    "description": "Estimates the number of calories required to keep your body functioning at rest.",
-    "categoryId": "3"
-  },
-  {
     "id": "317",
     "name": "Lean Body Weight (LBW) Calculator",
     "description": "Determines lean body mass based on height, weight, gender, and age.",
@@ -111,12 +93,6 @@
     "id": "319",
     "name": "Thyroid Imaging Reporting and Data System (TI-RADS) Calculator",
     "description": "Assists in evaluating thyroid nodules and determining the need for fine-needle aspiration.",
-    "categoryId": "3"
-  },
-  {
-    "id": "320",
-    "name": "Mean Arterial Pressure (MAP) Calculator",
-    "description": "Calculates the average arterial pressure during a single cardiac cycle.",
     "categoryId": "3"
   }
 ]

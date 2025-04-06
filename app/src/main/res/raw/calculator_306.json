@@ -1,0 +1,42 @@
+{
+  "id": 127,
+  "title": "Corrected Calcium Calculator",
+  "category": 1,
+  "description": "## Corrected Calcium Calculator\n\nThe Corrected Calcium Calculator adjusts the serum calcium concentration based on albumin levels. This correction is necessary because albumin binds calcium, and low albumin levels may lead to an underestimation of true calcium levels.\n\n### **Formula:**\n\n\\[ Corrected Calcium (mg/dL) = Measured Calcium + 0.8 × (4.0 - Albumin) \\]\n\nWhere:\n- **Measured Calcium** is the total serum calcium level.\n- **Albumin** is the serum albumin level.\n- **4.0 g/dL** is the standard albumin reference level.\n\n### **Interpretation:**\n- **Normal Range:** 8.5 - 10.5 mg/dL (or equivalent in mmol/L).\n- **Hypocalcemia (<8.5 mg/dL):** May indicate vitamin D deficiency, renal failure, or hypoparathyroidism.\n- **Hypercalcemia (>10.5 mg/dL):** May be associated with hyperparathyroidism, malignancy, or excess vitamin D intake.\n\n### **Note:**\nThis calculator provides an estimate only. Always consult a healthcare provider for clinical interpretation.",
+  "formula": "measured_calcium + (0.8 * (4.0 - albumin))",
+  "resultUnit": "mg/dL",
+  "fields": [
+    {
+      "name": "Measured Calcium",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "Albumin",
+      "unit": ["g/dL"],
+      "baseUnit": "g/dL",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Hypocalcemia",
+      "min": 0,
+      "max": 8.4,
+      "color": "#FF6347"
+    },
+    {
+      "label": "Normal Calcium Level",
+      "min": 8.5,
+      "max": 10.5,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Hypercalcemia",
+      "min": 10.6,
+      "max": 20,
+      "color": "#FFD700"
+    }
+  ]
+}

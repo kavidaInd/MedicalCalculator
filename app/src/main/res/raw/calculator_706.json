@@ -1,0 +1,42 @@
+{
+  "id": 173,
+  "title": "Mean Corpuscular Volume (MCV) Calculator",
+  "category": 4,
+  "description": "## Mean Corpuscular Volume (MCV) Calculator\n\nThis calculator determines the average volume of red blood cells (RBCs), known as the Mean Corpuscular Volume (MCV). It helps in the classification of anemia into microcytic, normocytic, or macrocytic types based on the size of red blood cells.\n\n### **Formula:**\n\\[ \\text{MCV (fL)} = \\frac{\\text{Hematocrit (\\%) × 10}}{\\text{RBC count (million/μL)}} \\]\n\n### **Interpretation:**\n- **Microcytic (< 80 fL)** – Common in iron deficiency anemia or thalassemia.\n- **Normocytic (80–100 fL)** – May indicate anemia of chronic disease, early iron deficiency, or mixed disorders.\n- **Macrocytic (> 100 fL)** – Seen in vitamin B12/folate deficiency, liver disease, or alcohol use.\n\n### **Inputs Required:**\n- Hematocrit (%)\n- RBC count (million/μL)",
+  "formula": "(hematocrit * 10) / rbc_count",
+  "resultUnit": "fL",
+  "fields": [
+    {
+      "name": "Hematocrit",
+      "unit": ["%"],
+      "baseUnit": "%",
+      "type": "number"
+    },
+    {
+      "name": "RBC Count",
+      "unit": ["million/μL"],
+      "baseUnit": "million/μL",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Microcytic (< 80 fL)",
+      "min": 0,
+      "max": 80,
+      "color": "#87CEEB"
+    },
+    {
+      "label": "Normocytic (80–100 fL)",
+      "min": 80,
+      "max": 100,
+      "color": "#32CD32"
+    },
+    {
+      "label": "Macrocytic (> 100 fL)",
+      "min": 100,
+      "max": 1000,
+      "color": "#FF7F50"
+    }
+  ]
+}

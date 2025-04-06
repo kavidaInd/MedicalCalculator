@@ -1,0 +1,54 @@
+{
+  "id": 158,
+  "title": "Fractional Excretion of Sodium (FENa) Calculator",
+  "category": 4,
+  "description": "## Fractional Excretion of Sodium (FENa) Calculator\n\nThis calculator helps evaluate whether acute kidney injury is due to **prerenal**, **intrinsic renal**, or **postrenal** causes.\n\n### **Formula:**\n\\[ \\text{FENa} (\\%) = \\frac{\\text{Urine Na} \\times \\text{Plasma Cr}}{\\text{Plasma Na} \\times \\text{Urine Cr}} \\times 100 \\]\n\n### **Interpretation:**\n- **FENa < 1%**: Suggests **prerenal** cause (e.g., hypovolemia)\n- **FENa > 2%**: Suggests **intrinsic renal** cause (e.g., ATN)\n- Values between 1–2% may be indeterminate.",
+  "formula": "(urine_sodium__na__ * plasma_creatinine) / (plasma_sodium__na__ * urine_creatinine) * 100",
+  "resultUnit": "%",
+  "fields": [
+    {
+      "name": "Urine Sodium (Na⁺)",
+      "unit": ["mEq/L"],
+      "baseUnit": "mEq/L",
+      "type": "number"
+    },
+    {
+      "name": "Urine Creatinine",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "Plasma Sodium (Na⁺)",
+      "unit": ["mEq/L"],
+      "baseUnit": "mEq/L",
+      "type": "number"
+    },
+    {
+      "name": "Plasma Creatinine",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Prerenal AKI (FENa < 1%)",
+      "min": 0,
+      "max": 1,
+      "color": "#32CD32"
+    },
+    {
+      "label": "Indeterminate (FENa 1–2%)",
+      "min": 1,
+      "max": 2,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Intrinsic Renal AKI (FENa > 2%)",
+      "min": 2,
+      "max": 100,
+      "color": "#FF6347"
+    }
+  ]
+}

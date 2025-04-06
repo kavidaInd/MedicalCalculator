@@ -1,0 +1,70 @@
+{
+  "id": 164,
+  "title": "Child-Pugh Score Calculator",
+  "category": 4,
+  "description": "## Child-Pugh Score Calculator\n\nThe Child-Pugh score assesses the prognosis of chronic liver disease, primarily cirrhosis. It is based on five clinical measures of liver disease.\n\n### **Parameters:**\n- **Total Bilirubin** (mg/dL)\n- **Serum Albumin** (g/dL)\n- **INR (International Normalized Ratio)**\n- **Ascites** (None, Mild, Moderate/Severe)\n- **Hepatic Encephalopathy** (None, Grade I–II, Grade III–IV)\n\n### **Scoring:**\nEach parameter is scored from 1 to 3.\n\n### **Child-Pugh Classes:**\n- **Class A:** 5–6 points (well-compensated)\n- **Class B:** 7–9 points (significant functional compromise)\n- **Class C:** 10–15 points (decompensated disease)",
+  "formula": "if(total_bilirubin < 2, 1, if(total_bilirubin <= 3, 2, 3)) + if(serum_albumin > 3.5, 1, if(serum_albumin >= 2.8, 2, 3)) + if(inr < 1.7, 1, if(inr <= 2.2, 2, 3)) + ascites + hepatic_encephalopathy",
+  "resultUnit": "Child-Pugh Points",
+  "fields": [
+    {
+      "name": "Total Bilirubin",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "Serum Albumin",
+      "unit": ["g/dL"],
+      "baseUnit": "g/dL",
+      "type": "number"
+    },
+    {
+      "name": "INR",
+      "unit": ["inr"],
+      "baseUnit": "inr",
+      "type": "number"
+    },
+    {
+      "name": "Ascites",
+      "unit": ["None", "Mild", "Moderate/Severe"],
+      "baseUnit": "None",
+      "type": "select",
+      "optionsValue": {
+        "None": 1,
+        "Mild": 2,
+        "Moderate/Severe": 3
+      }
+    },
+    {
+      "name": "Hepatic Encephalopathy",
+      "unit": ["None", "Grade I–II", "Grade III–IV"],
+      "baseUnit": "None",
+      "type": "select",
+      "optionsValue": {
+        "None": 1,
+        "Grade I–II": 2,
+        "Grade III–IV": 3
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Child-Pugh Class A (Well-compensated)",
+      "min": 5,
+      "max": 6,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Child-Pugh Class B (Significant compromise)",
+      "min": 7,
+      "max": 9,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Child-Pugh Class C (Decompensated disease)",
+      "min": 10,
+      "max": 15,
+      "color": "#FF6347"
+    }
+  ]
+}

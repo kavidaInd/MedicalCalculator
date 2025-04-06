@@ -1,0 +1,54 @@
+{
+  "id": 133,
+  "title": "Coagulopathy Risk Estimator",
+  "category": 1,
+  "description": "## Coagulopathy Risk Estimator\n\nThis calculator estimates the risk of coagulopathy based on Prothrombin Time (PT), Activated Partial Thromboplastin Time (aPTT), Platelet Count, and Fibrinogen level. It aids in assessing bleeding risk in clinical settings such as trauma or liver disease.\n\n### **Formula:**\n\\[ \\text{Risk Score} = (PT > 15 ? 1 : 0) + (aPTT > 40 ? 1 : 0) + (Platelet < 100 ? 1 : 0) + (Fibrinogen < 150 ? 1 : 0) \\]\n\n### **Interpretation:**\nThe higher the score, the greater the risk of bleeding due to coagulopathy.",
+  "formula": "if(pt > 15, 1, 0) + if(aptt > 40, 1, 0) + if(platelet_count < 100, 1, 0) + if(fibrinogen < 150, 1, 0)",
+  "resultUnit": "score",
+  "fields": [
+    {
+      "name": "PT",
+      "unit": ["sec"],
+      "baseUnit": "sec",
+      "type": "number"
+    },
+    {
+      "name": "APTT",
+      "unit": ["sec"],
+      "baseUnit": "sec",
+      "type": "number"
+    },
+    {
+      "name": "Platelet Count",
+      "unit": ["×10^3/µL"],
+      "baseUnit": "×10^3/µL",
+      "type": "number"
+    },
+    {
+      "name": "Fibrinogen",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk",
+      "min": 0,
+      "max": 1,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Moderate Risk",
+      "min": 2,
+      "max": 2,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Risk",
+      "min": 3,
+      "max": 4,
+      "color": "#FF6347"
+    }
+  ]
+}

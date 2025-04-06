@@ -1,0 +1,36 @@
+{
+  "id": 149,
+  "title": "Lung Age Calculator",
+  "category": 4,
+  "description": "## Lung Age Calculator\n\nThis calculator estimates **lung age** based on FEV₁ (Forced Expiratory Volume in 1 second), height, and sex. It's useful for showing the functional age of the lungs compared to chronological age.\n\n### **Formulas (from Morris et al.):**\n- **Male:** Lung Age = (27.63 - 0.112 × height + 0.105 × FEV₁) / 0.00465\n- **Female:** Lung Age = (21.78 - 0.101 × height + 0.115 × FEV₁) / 0.00361\n\n*Height is in cm, FEV₁ in Liters, and Lung Age in years.*",
+  "formula": "if(male = 1, (27.63 - (0.112 * height) + (0.105 * fev1__l_)) / 0.00465, (21.78 - (0.101 * height) + (0.115 * fev1__l_)) / 0.00361)",
+  "resultUnit": "years",
+  "fields": [
+    {
+      "name": "FEV1 (L)",
+      "unit": ["L"],
+      "baseUnit": "L",
+      "type": "number"
+    },
+    {
+      "name": "Height",
+      "unit": ["cm"],
+      "baseUnit": "cm",
+      "type": "number"
+    },
+    {
+      "name": "Male",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Lung Age Estimated",
+      "min": 0,
+      "max": 150,
+      "color": "#4682B4"
+    }
+  ]
+}

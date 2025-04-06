@@ -1,0 +1,82 @@
+{
+  "id": 153,
+  "title": "Pulmonary Nodule Risk Calculator",
+  "category": 4,
+  "description": "## Pulmonary Nodule Risk Calculator (Mayo Clinic Model)\n\nThis tool estimates the probability that a solitary pulmonary nodule is malignant based on the **Mayo Clinic Model**.\n\n### **Required Inputs:**\n- **Age (years)**\n- **Smoking history**\n- **History of cancer**\n- **Nodule diameter (mm)**\n- **Spiculation**\n- **Location in upper lobe**\n\n### **Formula (Logistic Regression):**\nUses a validated model to estimate malignancy:\n\n\\[\\text{p} = \\frac{e^x}{1 + e^x}\\]\n\nWhere:\n\n\\[x = -6.8272 + (0.0391 \\times \\text{Age}) + (0.7917 \\times \\text{Smoking}) + (1.3388 \\times \\text{Cancer History}) + (0.1274 \\times \\text{Diameter}) + (1.0407 \\times \\text{Spiculation}) + (0.7838 \\times \\text{Upper Lobe})\\]\n\n### **Note:** Output is the percentage risk of malignancy.",
+  "formula": "let(x, -6.8272 + (0.0391 * age__years_) + (0.7917 * smoking_history) + (1.3388 * history_of_cancer) + (0.1274 * nodule_diameter__mm_) + (1.0407 * spiculation_present) + (0.7838 * located_in_upper_lobe), 100 * (exp(x) / (1 + exp(x))))",
+  "resultUnit": "% risk of malignancy",
+  "fields": [
+    {
+      "name": "Age (years)",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "type": "number"
+    },
+    {
+      "name": "Smoking History",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "History of Cancer",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Nodule Diameter (mm)",
+      "unit": ["mm"],
+      "baseUnit": "mm",
+      "type": "number"
+    },
+    {
+      "name": "Spiculation Present",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Located in Upper Lobe",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (<5%)",
+      "min": 0,
+      "max": 5,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Intermediate Risk (5–65%)",
+      "min": 5,
+      "max": 65,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Risk (>65%)",
+      "min": 65,
+      "max": 100,
+      "color": "#FF6347"
+    }
+  ]
+}

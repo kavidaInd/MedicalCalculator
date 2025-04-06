@@ -24,8 +24,14 @@ import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.Calcul
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DropdownField(field: Field, uiState: CalculatorDetailUiState, viewModel: CalculatorDetailViewModel) {
-    val options = field.options ?: emptyList()
-    val selectedOption = uiState.inputs[field.name] ?: options.firstOrNull()
+    val optionsValue = field.optionsValue ?: emptyMap()
+    val options = optionsValue.keys.toList()  // Extract option texts
+    val storedValue = uiState.inputs[field.name]?.toString()
+
+    // Find corresponding text label for stored numeric value
+    val selectedOption = optionsValue.entries.find { it.value.toString() == storedValue }?.key
+        ?: storedValue ?: options.firstOrNull().orEmpty()
+
     var expanded by remember { mutableStateOf(false) }
 
     ExposedDropdownMenuBox(
@@ -33,13 +39,13 @@ fun DropdownField(field: Field, uiState: CalculatorDetailUiState, viewModel: Cal
         onExpandedChange = { expanded = it }
     ) {
         OutlinedTextField(
-            value = selectedOption.orEmpty(),
+            value = selectedOption,
             onValueChange = {},
             label = { Text(field.name) },
             readOnly = true,
             modifier = Modifier
                 .fillMaxWidth()
-                .menuAnchor(MenuAnchorType.PrimaryEditable, enabled = true), // Fix applied here
+                .menuAnchor(MenuAnchorType.PrimaryEditable, enabled = true),
             trailingIcon = {
                 IconButton(onClick = { expanded = !expanded }) {
                     Icon(Icons.Default.ArrowDropDown, contentDescription = "Dropdown")
@@ -55,7 +61,8 @@ fun DropdownField(field: Field, uiState: CalculatorDetailUiState, viewModel: Cal
                 DropdownMenuItem(
                     text = { Text(option) },
                     onClick = {
-                        viewModel.updateInput(field.name, option)
+                        val value = optionsValue[option] ?: 0
+                        viewModel.updateInput(field.name, value.toString()) // Store value
                         expanded = false
                     }
                 )

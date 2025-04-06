@@ -1,0 +1,111 @@
+{
+  "id": 128,
+  "title": "Burch-Wartofsky Point Scale (BWPS) Calculator",
+  "category": 1,
+  "description": "## Burch-Wartofsky Point Scale (BWPS) Calculator\n\nThe Burch-Wartofsky Point Scale (BWPS) helps assess the likelihood of thyroid storm, a life-threatening condition associated with excessive thyroid hormone activity.\n\n### **Scoring Criteria:**\nThe total score is calculated based on the presence and severity of the following clinical signs:\n\n- **Temperature:**\n  - 99°F - 99.9°F (37.2°C - 37.7°C) → 5 points\n  - 100°F - 100.9°F (37.8°C - 38.2°C) → 10 points\n  - 101°F - 101.9°F (38.3°C - 38.8°C) → 15 points\n  - 102°F - 102.9°F (38.9°C - 39.3°C) → 20 points\n  - ≥103°F (≥39.4°C) → 25 points\n\n- **Tachycardia (Heart Rate):**\n  - 90-109 bpm → 5 points\n  - 110-119 bpm → 10 points\n  - 120-129 bpm → 15 points\n  - 130-139 bpm → 20 points\n  - ≥140 bpm → 25 points\n\n- **Heart Failure:**\n  - Mild (pedal edema) → 5 points\n  - Moderate (bibasilar rales) → 10 points\n  - Severe (pulmonary edema) → 15 points\n\n- **Atrial Fibrillation:** Present → 10 points\n\n- **Central Nervous System Effects:**\n  - Agitation → 10 points\n  - Delirium/Psychosis/Extreme Lethargy → 20 points\n  - Seizure/Coma → 30 points\n\n- **Gastrointestinal Symptoms:**\n  - Mild (diarrhea, nausea/vomiting) → 10 points\n  - Severe (jaundice) → 20 points\n\n- **Precipitating Event:** Present → 10 points\n\n### **Interpretation:**\n- **<25 points:** Unlikely thyroid storm.\n- **25-44 points:** Impending thyroid storm.\n- **≥45 points:** Likely thyroid storm, immediate intervention needed.\n\n### **Note:**\nThis calculator provides an estimate only. Clinical judgment and additional testing are required for diagnosis.",
+  "formula": "temperature + heart_rate + heart_failure + atrial_fibrillation + cns_effects + gastrointestinal_symptoms + precipitating_event",
+  "resultUnit": "points",
+  "fields": [
+    {
+      "name": "Temperature",
+      "unit": ["°F"],
+      "baseUnit": "°F",
+      "type": "select",
+      "optionsValue": {
+        "99-99.9°F (37.2-37.7°C)": 5,
+        "100-100.9°F (37.8-38.2°C)": 10,
+        "101-101.9°F (38.3-38.8°C)": 15,
+        "102-102.9°F (38.9-39.3°C)": 20,
+        "≥103°F (≥39.4°C)": 25
+      }
+    },
+    {
+      "name": "Heart Rate",
+      "unit": ["bpm"],
+      "baseUnit": "bpm",
+      "type": "select",
+      "optionsValue": {
+        "90-109 bpm": 5,
+        "110-119 bpm": 10,
+        "120-129 bpm": 15,
+        "130-139 bpm": 20,
+        "≥140 bpm": 25
+      }
+    },
+    {
+      "name": "Heart Failure",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "None": 0,
+        "Mild (pedal edema)": 5,
+        "Moderate (bibasilar rales)": 10,
+        "Severe (pulmonary edema)": 15
+      }
+    },
+    {
+      "name": "Atrial Fibrillation",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch",
+      "optionsValue": {
+        "true": 10,
+        "false": 0
+      }
+    },
+    {
+      "name": "CNS Effects",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "None": 0,
+        "Agitation": 10,
+        "Delirium/Psychosis/Extreme Lethargy": 20,
+        "Seizure/Coma": 30
+      }
+    },
+    {
+      "name": "Gastrointestinal Symptoms",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "None": 0,
+        "Mild (diarrhea, nausea, vomiting)": 10,
+        "Severe (jaundice)": 20
+      }
+    },
+    {
+      "name": "Precipitating Event",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "switch",
+      "optionsValue": {
+        "true": 5,
+        "false": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Unlikely Thyroid Storm",
+      "min": 0,
+      "max": 24,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Impending Thyroid Storm",
+      "min": 25,
+      "max": 44,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Likely Thyroid Storm",
+      "min": 45,
+      "max": 100,
+      "color": "#FF6347"
+    }
+  ]
+}

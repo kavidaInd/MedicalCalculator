@@ -1,0 +1,72 @@
+{
+  "id": 172,
+  "title": "Transfusion Threshold Calculator",
+  "category": 4,
+  "description": "## Transfusion Threshold Calculator\n\nThis calculator helps clinicians decide whether a red blood cell transfusion is appropriate based on hemoglobin level, clinical context, and comorbid conditions, following evidence-based guidelines.\n\n### **Transfusion Threshold Guidelines:**\n\n- **Hemoglobin < 7 g/dL**: Transfusion generally indicated in **hemodynamically stable, non-bleeding patients**.\n- **Hemoglobin < 8 g/dL**: Consider transfusion in patients with:\n  - **Symptomatic anemia** (e.g., fatigue, dizziness, chest pain)\n  - **Pre-existing cardiovascular disease** (e.g., ischemic heart disease)\n  - **Perioperative period** or recent major surgery\n- **Hemoglobin ≥ 8 g/dL**: Transfusion usually **not required** unless ongoing bleeding or symptoms are present.\n\n### **Note:**\n- Decisions should also account for symptoms, patient age, hemodynamic stability, and rate of Hb decline.\n- A restrictive transfusion strategy is generally preferred unless otherwise clinically justified.\n\n### **Inputs:**\n- Hemoglobin level (g/dL)\n- Presence of symptoms\n- History of cardiovascular disease\n- Perioperative status",
+  "formula": "if(hemoglobin < 7, 3, if(hemoglobin < 8 and (symptoms_of_anemia == 1 || cardiovascular_disease == 1 || perioperative_period = 1), 2, if(hemoglobin < 8, 1, 0)))",
+  "resultUnit": "Transfusion Recommendation",
+  "fields": [
+    {
+      "name": "Hemoglobin",
+      "unit": ["g/dL"],
+      "baseUnit": "g/dL",
+      "type": "number"
+    },
+    {
+      "name": "Symptoms of Anemia",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Cardiovascular Disease",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Perioperative Period",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "No Transfusion Needed",
+      "min": 0,
+      "max": 1,
+      "color": "#32CD32"
+    },
+    {
+      "label": "Consider Transfusion (Individualized Decision)",
+      "min": 1,
+      "max": 2,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Likely Transfusion Indicated",
+      "min": 2,
+      "max": 3,
+      "color": "#FFA07A"
+    },
+    {
+      "label": "Transfusion Recommended",
+      "min": 3,
+      "max": 4,
+      "color": "#FF4500"
+    }
+  ]
+}

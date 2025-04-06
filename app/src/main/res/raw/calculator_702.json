@@ -1,0 +1,60 @@
+{
+  "id": 169,
+  "title": "ANC Calculator",
+  "category": 4,
+  "description": "## Absolute Neutrophil Count (ANC) Calculator\n\nThis calculator estimates the absolute neutrophil count (ANC), which is a key indicator in assessing infection risk in immunocompromised patients.\n\n**Formula:**\nANC = WBC × (Neutrophils% + Bands%) / 100\n\nWhere:\n- **WBC** is the total white blood cell count (×10⁹/L)\n- **Neutrophils%** and **Bands%** are the percentage values from differential count",
+  "formula": "wbc * (neutrophils + bands) / 100",
+  "resultUnit": "×10⁹/L",
+  "fields": [
+    {
+      "name": "WBC",
+      "unit": ["×10⁹/L"],
+      "baseUnit": "×10⁹/L",
+      "type": "number"
+    },
+    {
+      "name": "Neutrophils",
+      "unit": ["%"],
+      "baseUnit": "%",
+      "type": "number"
+    },
+    {
+      "name": "Bands",
+      "unit": ["%"],
+      "baseUnit": "%",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Severe Neutropenia",
+      "min": 0,
+      "max": 0.5,
+      "color": "#FF4500"
+    },
+    {
+      "label": "Moderate Neutropenia",
+      "min": 0.5,
+      "max": 1.0,
+      "color": "#FFA500"
+    },
+    {
+      "label": "Mild Neutropenia",
+      "min": 1.0,
+      "max": 1.5,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Normal",
+      "min": 1.5,
+      "max": 8.0,
+      "color": "#32CD32"
+    },
+    {
+      "label": "Elevated",
+      "min": 8.0,
+      "max": 100,
+      "color": "#87CEFA"
+    }
+  ]
+}

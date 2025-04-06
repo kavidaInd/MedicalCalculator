@@ -1,0 +1,68 @@
+{
+  "id": 171,
+  "title": "Iron Deficiency Anemia Risk Tool",
+  "category": 4,
+  "description": "## Iron Deficiency Anemia Risk Tool\n\nThis tool helps assess the risk of iron deficiency anemia based on clinical and laboratory parameters.\n\n**Risk Factors Considered:**\n- Sex (Females have higher risk)\n- Hemoglobin level\n- Mean Corpuscular Volume (MCV)\n- Serum Ferritin\n- Fatigue or pallor symptoms",
+  "formula": "if(sex = 0, 1, 0) + if(hemoglobin < 12, 2, 0) + if(mcv < 80, 2, 0) + if(ferritin < 30, 3, 0) + if(fatigue_or_pallor = 1, 1, 0)",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Sex",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Male": 1,
+        "Female": 0
+      }
+    },
+    {
+      "name": "Hemoglobin",
+      "unit": ["g/dL"],
+      "baseUnit": "g/dL",
+      "type": "number"
+    },
+    {
+      "name": "MCV",
+      "unit": ["fL"],
+      "baseUnit": "fL",
+      "type": "number"
+    },
+    {
+      "name": "Ferritin",
+      "unit": ["ng/mL"],
+      "baseUnit": "ng/mL",
+      "type": "number"
+    },
+    {
+      "name": "Fatigue or Pallor",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (0–2)",
+      "min": 0,
+      "max": 3,
+      "color": "#32CD32"
+    },
+    {
+      "label": "Moderate Risk (3–5)",
+      "min": 3,
+      "max": 6,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Risk (6+)",
+      "min": 6,
+      "max": 100,
+      "color": "#FF6347"
+    }
+  ]
+}

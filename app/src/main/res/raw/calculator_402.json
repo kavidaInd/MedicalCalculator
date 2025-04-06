@@ -1,0 +1,148 @@
+{
+  "id": 143,
+  "title": "COPD Assessment Test (CAT)",
+  "category": 4,
+  "description": "## COPD Assessment Test (CAT)\n\nThe **COPD Assessment Test (CAT)** is a questionnaire designed to assess the impact of chronic obstructive pulmonary disease (COPD) on a patient's life.\n\n### **Scoring Criteria:**\nEach question is scored from **0 (least severe) to 5 (most severe)**, with a total score range of **0 to 40**.\n\n### **Formula:**\n- **CAT Score = Sum of all question scores**\n\n### **Interpretation:**\n- **0 - 9:** Low impact of COPD\n- **10 - 20:** Medium impact of COPD\n- **21 - 30:** High impact of COPD\n- **31 - 40:** Very high impact of COPD\n\n### **Note:**\n- This tool does not diagnose COPD but helps measure its impact on daily life.",
+  "formula": "(coughing_status + phlegm__mucus_ + chest_feeling + breathing_status + activity_at_home + confident_in_going_out + sleep + energy_level)",
+  "resultUnit": "CAT Score",
+  "fields": [
+    {
+      "name": "Coughing Status",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "I never cough": 0,
+        "I cough a little": 1,
+        "I cough sometimes": 2,
+        "I cough often": 3,
+        "I cough most of the time": 4,
+        "I cough all the time": 5
+      }
+    },
+    {
+      "name": "Phlegm (mucus)",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "No phlegm": 0,
+        "Very little phlegm": 1,
+        "Some phlegm": 2,
+        "Moderate phlegm": 3,
+        "A lot of phlegm": 4,
+        "My chest is full of phlegm": 5
+      }
+    },
+    {
+      "name": "Chest Feeling",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "No chest tightness": 0,
+        "Very little tightness": 1,
+        "Some tightness": 2,
+        "Moderate tightness": 3,
+        "Severe tightness": 4,
+        "My chest feels very tight": 5
+      }
+    },
+    {
+      "name": "Breathing Status",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Not breathless": 0,
+        "Slightly breathless": 1,
+        "Somewhat breathless": 2,
+        "Moderately breathless": 3,
+        "Severely breathless": 4,
+        "Very breathless": 5
+      }
+    },
+    {
+      "name": "Activity At Home",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Not limited": 0,
+        "Slightly limited": 1,
+        "Somewhat limited": 2,
+        "Moderately limited": 3,
+        "Severely limited": 4,
+        "Very limited": 5
+      }
+    },
+    {
+      "name": "Confident in going out",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Very confident": 0,
+        "Mostly confident": 1,
+        "Somewhat confident": 2,
+        "Not very confident": 3,
+        "Not confident at all": 4,
+        "I am not at all confident leaving my home": 5
+      }
+    },
+    {
+      "name": "Sleep",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "I sleep soundly": 0,
+        "I sleep well most nights": 1,
+        "I sometimes have trouble sleeping": 2,
+        "I often have trouble sleeping": 3,
+        "I rarely sleep well": 4,
+        "I do not sleep soundly": 5
+      }
+    },
+    {
+      "name": "Energy Level",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Lots of energy": 0,
+        "Mostly energetic": 1,
+        "Moderate energy": 2,
+        "Low energy": 3,
+        "Very little energy": 4,
+        "I have no energy at all": 5
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low impact of COPD",
+      "min": 0,
+      "max": 9,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Medium impact of COPD",
+      "min": 10,
+      "max": 20,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High impact of COPD",
+      "min": 21,
+      "max": 30,
+      "color": "#FFA500"
+    },
+    {
+      "label": "Very high impact of COPD",
+      "min": 31,
+      "max": 40,
+      "color": "#FF6347"
+    }
+  ]
+}

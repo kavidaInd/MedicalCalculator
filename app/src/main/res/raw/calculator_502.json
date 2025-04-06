@@ -1,0 +1,70 @@
+{
+  "id": 155,
+  "title": "Creatinine Clearance Calculator (Cockcroft-Gault)",
+  "category": 4,
+  "description": "## Creatinine Clearance Calculator (Cockcroft-Gault)\n\nThis calculator estimates **Creatinine Clearance (CrCl)** using the Cockcroft-Gault formula.\n\n### **Required Inputs:**\n- Age (years)\n- Weight (kg)\n- Serum Creatinine (mg/dL)\n- Sex (Male/Female)\n\n### **Formula:**\n\\[\\text{CrCl} = \\frac{(140 - \\text{Age}) \\times \\text{Weight (kg)} \\times (0.85 \\text{ if Female})}{72 \\times \\text{Serum Creatinine}}\\]\n\n- The formula gives estimated creatinine clearance in mL/min.\n- Adjustments are made for females by multiplying by 0.85.",
+  "formula": "((140 - age__years_) * weight__kg_ * if(sex = 0, 0.85, 1)) / (72 * serum_creatinine__mg_dl_)",
+  "resultUnit": "mL/min",
+  "fields": [
+    {
+      "name": "Age (years)",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "type": "number"
+    },
+    {
+      "name": "Weight (kg)",
+      "unit": ["kg"],
+      "baseUnit": "kg",
+      "type": "number"
+    },
+    {
+      "name": "Serum Creatinine (mg/dL)",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "Sex",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Male": 1,
+        "Female": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal Clearance",
+      "min": 90,
+      "max": 200,
+      "color": "#32CD32"
+    },
+    {
+      "label": "Mild Impairment",
+      "min": 60,
+      "max": 90,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Moderate Impairment",
+      "min": 30,
+      "max": 60,
+      "color": "#FFA500"
+    },
+    {
+      "label": "Severe Impairment",
+      "min": 15,
+      "max": 30,
+      "color": "#FF6347"
+    },
+    {
+      "label": "Kidney Failure",
+      "min": 0,
+      "max": 15,
+      "color": "#8B0000"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": 161,
+  "title": "Fluid Deficit Calculator",
+  "category": 4,
+  "description": "## Fluid Deficit Calculator\n\nThis calculator estimates the total fluid deficit in patients based on body weight and estimated percentage of dehydration.\n\n### **Formula:**\n\\[ \\text{Fluid Deficit (L)} = \\text{Weight (kg)} \\times \\left( \\frac{\\text{Dehydration \\\\%}}{100} \\right) \\]\n\n### **Usage:**\n- Used commonly in pediatric and critical care settings to assess rehydration needs.\n- Mild dehydration: 3–5%, Moderate: 6–9%, Severe: ≥10%",
+  "formula": "weight * (dehydration____ / 100)",
+  "resultUnit": "L",
+  "fields": [
+    {
+      "name": "Weight",
+      "unit": [
+        "kg"
+      ],
+      "baseUnit": "kg",
+      "type": "number"
+    },
+    {
+      "name": "Dehydration (%)",
+      "unit": [
+        "%"
+      ],
+      "baseUnit": "%",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Fluid Deficit Estimate",
+      "min": 0,
+      "max": 100,
+      "color": "#1E90FF"
+    }
+  ]
+}

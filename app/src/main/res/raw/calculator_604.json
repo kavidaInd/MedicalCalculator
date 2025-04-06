@@ -1,0 +1,68 @@
+{
+  "id": 162,
+  "title": "Pancreatitis Severity Calculator (BISAP Score)",
+  "category": 4,
+  "description": "## Pancreatitis Severity Calculator (BISAP Score)\n\nThe **BISAP Score** is a bedside scoring system used to identify the risk of mortality and severity in acute pancreatitis.\n\n### **Scoring Criteria:**\nAssign 1 point for each of the following present within 24 hours of admission:\n- **BUN > 25 mg/dL**\n- **Impaired mental status (GCS < 15)**\n- **SIRS present**\n- **Age > 60 years**\n- **Pleural effusion on imaging**\n\n### **Score Range:**\n- **0–1:** Low risk\n- **2–3:** Moderate risk\n- **4–5:** High risk\n\n### **Note:**\nThe BISAP score helps early identification of patients at risk for increased complications and mortality.",
+  "formula": "if(bun > 25, 1, 0) + if(gcs__glasgow_coma_scale_ < 15, 1, 0) + if(sirs_present = 1, 1, 0) + if(age__years_ > 60, 1, 0) + if(pleural_effusion = 1, 1, 0)",
+  "resultUnit": "BISAP Score",
+  "fields": [
+    {
+      "name": "BUN",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "GCS (Glasgow Coma Scale)",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "number"
+    },
+    {
+      "name": "SIRS Present",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Age (years)",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "type": "number"
+    },
+    {
+      "name": "Pleural Effusion",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Absent": 0,
+        "Present": 1
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk",
+      "min": 0,
+      "max": 1,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Moderate Risk",
+      "min": 2,
+      "max": 3,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Risk",
+      "min": 4,
+      "max": 5,
+      "color": "#FF6347"
+    }
+  ]
+}

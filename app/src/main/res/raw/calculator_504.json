@@ -1,0 +1,42 @@
+{
+  "id": 157,
+  "title": "Urine Anion Gap Calculator",
+  "category": 4,
+  "description": "## Urine Anion Gap (UAG) Calculator\n\nThe **Urine Anion Gap (UAG)** helps evaluate the cause of **normal anion gap metabolic acidosis**, especially in distinguishing between **renal and non-renal causes**.\n\n### **Formula:**\n\\[ \\text{UAG} = \\text{Urine Na} + \\text{Urine K} - \\text{Urine Cl} \\]\n\n- A **positive UAG** suggests impaired ammonium excretion (e.g., renal tubular acidosis).\n- A **negative UAG** suggests normal renal acidification (e.g., diarrhea-induced acidosis).",
+  "formula": "urine_sodium__na__ + urine_potassium__k__ - urine_chloride__cl__",
+  "resultUnit": "mEq/L",
+  "fields": [
+    {
+      "name": "Urine Sodium (Na⁺)",
+      "unit": ["mEq/L"],
+      "baseUnit": "mEq/L",
+      "type": "number"
+    },
+    {
+      "name": "Urine Potassium (K⁺)",
+      "unit": ["mEq/L"],
+      "baseUnit": "mEq/L",
+      "type": "number"
+    },
+    {
+      "name": "Urine Chloride (Cl⁻)",
+      "unit": ["mEq/L"],
+      "baseUnit": "mEq/L",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Negative UAG (Likely Non-Renal Cause)",
+      "min": -100,
+      "max": -1,
+      "color": "#32CD32"
+    },
+    {
+      "label": "Positive UAG (Possible Renal Tubular Acidosis)",
+      "min": 0,
+      "max": 100,
+      "color": "#FF6347"
+    }
+  ]
+}

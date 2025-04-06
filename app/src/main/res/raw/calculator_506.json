@@ -1,0 +1,48 @@
+{
+  "id": 159,
+  "title": "Serum Osmolality Calculator",
+  "category": 4,
+  "description": "## Serum Osmolality Calculator\n\nThis calculator estimates the **serum osmolality** using the following laboratory values:\n\n### **Formula:**\n\\[ \\text{Serum Osmolality (mOsm/kg)} = 2 \\times \\text{[Na⁺]} + \\frac{\\text{Glucose}}{18} + \\frac{\\text{BUN}}{2.8} \\]\n\nThis formula provides an estimated serum osmolality, commonly used to assess electrolyte and fluid balance, and to evaluate potential toxic alcohol ingestion.\n\n### **Inputs:**\n- Sodium (Na⁺) in **mEq/L**\n- Glucose in **mg/dL**\n- Blood Urea Nitrogen (BUN) in **mg/dL**\n\n### **Normal Range:**\n- 275 to 295 mOsm/kg",
+  "formula": "2 * sodium__na__ + glucose / 18 + blood_urea_nitrogen / 2.8",
+  "resultUnit": "mOsm/kg",
+  "fields": [
+    {
+      "name": "Sodium (Na⁺)",
+      "unit": ["mEq/L"],
+      "baseUnit": "mEq/L",
+      "type": "number"
+    },
+    {
+      "name": "Glucose",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "Blood Urea Nitrogen",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Below Normal",
+      "min": 0,
+      "max": 275,
+      "color": "#1E90FF"
+    },
+    {
+      "label": "Normal Range",
+      "min": 275,
+      "max": 295,
+      "color": "#32CD32"
+    },
+    {
+      "label": "Above Normal",
+      "min": 295,
+      "max": 1000,
+      "color": "#FF6347"
+    }
+  ]
+}

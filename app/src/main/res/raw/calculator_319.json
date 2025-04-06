@@ -1,0 +1,103 @@
+{
+  "id": 141,
+  "title": "Thyroid Imaging Reporting and Data System (TI-RADS) Calculator",
+  "category": 3,
+  "description": "## Thyroid Imaging Reporting and Data System (TI-RADS) Calculator\n\nThis calculator helps classify thyroid nodules based on ultrasound characteristics using the **ACR TI-RADS** scoring system.\n\n### **Scoring Criteria:**\n- **Composition:** Cystic (0), Spongiform (0), Mixed (1), Solid (2)\n- **Echogenicity:** Anechoic (0), Hyperechoic (1), Isoechoic (1), Hypoechoic (2), Very Hypoechoic (3)\n- **Shape:** Wider-than-Tall (0), Taller-than-Wide (3)\n- **Margin:** Smooth (0), Ill-defined (0), Lobulated (2), Irregular (2), Extrathyroidal (3)\n- **Echogenic Foci:** None (0), Large Comet-tail (0), Macrocalcifications (1), Peripheral Calcifications (2), Punctate Echogenic Foci (3)\n\n### **Formula:**\n- **TI-RADS Score = Sum of category points**\n\n### **Interpretation:**\n- **TR1 (Benign):** 0 points\n- **TR2 (Not Suspicious):** 2 points\n- **TR3 (Mildly Suspicious):** 3 points\n- **TR4 (Moderately Suspicious):** 4-6 points\n- **TR5 (Highly Suspicious):** ≥7 points\n\n### **Note:**\n- The TI-RADS score is used to determine biopsy recommendations and follow-up imaging.",
+  "formula": "(composition + echogenicity + shape + margin + echogenic_foci)",
+  "resultUnit": "TI-RADS Score",
+  "fields": [
+    {
+      "name": "Composition",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Cystic": 0,
+        "Spongiform": 0,
+        "Mixed": 1,
+        "Solid": 2
+      }
+    },
+    {
+      "name": "Echogenicity",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Anechoic": 0,
+        "Hyperechoic": 1,
+        "Isoechoic": 1,
+        "Hypoechoic": 2,
+        "Very Hypoechoic": 3
+      }
+    },
+    {
+      "name": "Shape",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Wider-than-Tall": 0,
+        "Taller-than-Wide": 3
+      }
+    },
+    {
+      "name": "Margin",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Smooth": 0,
+        "Ill-defined": 0,
+        "Lobulated": 2,
+        "Irregular": 2,
+        "Extrathyroidal": 3
+      }
+    },
+    {
+      "name": "Echogenic Foci",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "None": 0,
+        "Large Comet-tail": 0,
+        "Macrocalcifications": 1,
+        "Peripheral Calcifications": 2,
+        "Punctate Echogenic Foci": 3
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "TR1 (Benign)",
+      "min": 0,
+      "max": 1,
+      "color": "#90EE90"
+    },
+    {
+      "label": "TR2 (Not Suspicious)",
+      "min": 2,
+      "max": 2,
+      "color": "#ADD8E6"
+    },
+    {
+      "label": "TR3 (Mildly Suspicious)",
+      "min": 3,
+      "max": 3,
+      "color": "#FFD700"
+    },
+    {
+      "label": "TR4 (Moderately Suspicious)",
+      "min": 4,
+      "max": 6,
+      "color": "#FFA500"
+    },
+    {
+      "label": "TR5 (Highly Suspicious)",
+      "min": 7,
+      "max": 100,
+      "color": "#FF6347"
+    }
+  ]
+}

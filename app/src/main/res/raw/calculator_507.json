@@ -1,0 +1,48 @@
+{
+  "id": 160,
+  "title": "Anion Gap Calculator",
+  "category": 4,
+  "description": "## Anion Gap Calculator\n\nThe **anion gap** helps identify the cause of metabolic acidosis by estimating unmeasured anions in the blood.\n\n### **Formula:**\n\\[ \\text{Anion Gap} = [\\text{Na⁺}] - ([\\text{Cl⁻}] + [\\text{HCO₃⁻}]) \\]\n\n### **Inputs:**\n- Sodium (Na⁺) in **mEq/L**\n- Chloride (Cl⁻) in **mEq/L**\n- Bicarbonate (HCO₃⁻) in **mEq/L**\n\n### **Normal Range:**\n- 8 to 16 mEq/L (without potassium)",
+  "formula": "sodium__na__ - (chloride__cl__ + bicarbonate__hco___)",
+  "resultUnit": "mEq/L",
+  "fields": [
+    {
+      "name": "Sodium (Na⁺)",
+      "unit": ["mEq/L"],
+      "baseUnit": "mEq/L",
+      "type": "number"
+    },
+    {
+      "name": "Chloride (Cl⁻)",
+      "unit": ["mEq/L"],
+      "baseUnit": "mEq/L",
+      "type": "number"
+    },
+    {
+      "name": "Bicarbonate (HCO₃⁻)",
+      "unit": ["mEq/L"],
+      "baseUnit": "mEq/L",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Anion Gap",
+      "min": 0,
+      "max": 8,
+      "color": "#1E90FF"
+    },
+    {
+      "label": "Normal Anion Gap",
+      "min": 8,
+      "max": 16,
+      "color": "#32CD32"
+    },
+    {
+      "label": "High Anion Gap",
+      "min": 16,
+      "max": 40,
+      "color": "#FF6347"
+    }
+  ]
+}

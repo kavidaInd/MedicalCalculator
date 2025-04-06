@@ -26,10 +26,17 @@ class CalculatorDetailViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(CalculatorDetailUiState())
     val uiState = _uiState.asStateFlow()
 
-    fun updateInput(fieldName: String, value: String) {
+    fun updateInput(fieldName: String, value: String, optionsValue: Map<String, Int>? = null) {
         Timber.d("Updating input - Field: $fieldName, Value: $value")
+
+        val numericValue = when {
+            optionsValue != null -> optionsValue[value] ?: value // Convert from optionsValue
+            value.toIntOrNull() != null -> value.toInt() // Direct numeric input
+            else -> value // Default to string
+        }
+
         _uiState.update { state ->
-            state.copy(inputs = state.inputs.toMutableMap().apply { put(fieldName, value) })
+            state.copy(inputs = state.inputs.toMutableMap().apply { put(fieldName, numericValue.toString()) })
         }
     }
 
@@ -47,7 +54,6 @@ class CalculatorDetailViewModel @Inject constructor(
         }
         Timber.d("Unit updated. FieldName: $fieldName, Unit: $unit")
     }
-
 
     fun fetchCalculatorDetails(id: String) {
         _uiState.update { it.copy(isLoading = true) }
@@ -67,11 +73,12 @@ class CalculatorDetailViewModel @Inject constructor(
         val baseUnits = calculatorDetail.fields.associate { it.name to it.baseUnit }.toMutableMap()
         baseUnits["result"] = calculatorDetail.resultUnit
 
-        // Initialize inputs with first radio option if available
+        // Initialize inputs with first radio/select option if available, and fetch numeric value from optionsValue
         val defaultInputs = calculatorDetail.fields.associate { field ->
             field.name to when (field.type) {
-                "radio" -> field.options?.firstOrNull().orEmpty() // First option as default
-                "switch" -> "false"
+                "radio" -> field.options?.firstOrNull().orEmpty()
+                "select" -> field.optionsValue?.entries?.firstOrNull()?.value?.toString().orEmpty()
+                "switch" -> field.optionsValue?.get("false")?.toString() ?: "0" // Default to false value
                 else -> ""
             }
         }
@@ -101,14 +108,12 @@ class CalculatorDetailViewModel @Inject constructor(
     fun calculateResult() {
         val state = _uiState.value
 
-        // Check if inputs are valid
         if (!validateInputs(state.inputs)) {
             Timber.e("Some inputs are blank: ${state.inputs}")
             return
         }
 
         try {
-            // Ensure calculatorDetail is not null
             val calculatorDetail = state.calculatorDetail
             if (calculatorDetail == null) {
                 Timber.e("Calculator details are missing!")
@@ -116,7 +121,6 @@ class CalculatorDetailViewModel @Inject constructor(
                 return
             }
 
-            // Log before input conversion
             Timber.d("Inputs before conversion: ${state.inputs}")
             val convertedInputs = convertInputs(state)
             Timber.d("Converted inputs: $convertedInputs")
@@ -135,7 +139,6 @@ class CalculatorDetailViewModel @Inject constructor(
 
             val interpretation = getInterpretation(result)
 
-            // Log final result
             Timber.d("Final result: $finalResult, Interpretation: $interpretation")
 
             _uiState.update { it.copy(result = finalResult, interpretation = interpretation) }
@@ -158,18 +161,34 @@ class CalculatorDetailViewModel @Inject constructor(
                 ?: return@mapNotNull null
 
             when (field.type) {
-                "radio" -> {
-                    sanitizedKey to value.lowercase()
-                }
+                "radio" -> sanitizedKey to value.lowercase()
+                "select" -> sanitizedKey to value.toDouble()
                 "switch" -> {
-                    sanitizedKey to if (value.lowercase() == "true") 1 else 0
+                    val switchValue = field.optionsValue?.get(value)?.toDouble() ?: if (value.lowercase() == "true") 1 else 0
+                    sanitizedKey to switchValue
                 }
                 else -> {
-                    val numericValue = value.toDoubleOrNull() ?: return@mapNotNull null
-                    val unit = state.selectedUnits[key] ?: return@mapNotNull null
-                    val baseUnit = state.baseUnits[key] ?: return@mapNotNull null
-                    val convertedValue = convertToBaseUnit(numericValue, unit, baseUnit)
-                    sanitizedKey to convertedValue
+                    val numericValue = value.toDoubleOrNull()
+                    if (numericValue == null) {
+                        Timber.e("Invalid numeric input for field: $key, value: $value")
+                        return@mapNotNull null
+                    }
+
+                    val unit = state.selectedUnits[key]
+                    val baseUnit = state.baseUnits[key]
+                    val conversionFactor = field.conversionFactor
+                    if (unit.isNullOrBlank() || baseUnit.isNullOrBlank()) {
+                        Timber.w("Missing unit or base unit for field: $key, using default value.")
+                        return@mapNotNull sanitizedKey to numericValue
+                    }
+
+                    try {
+                        val convertedValue = convertToBaseUnit(numericValue, unit, baseUnit, conversionFactor)
+                        sanitizedKey to convertedValue
+                    } catch (e: Exception) {
+                        Timber.e(e, "Failed to convert value for field: $key from $unit to $baseUnit")
+                        sanitizedKey to numericValue
+                    }
                 }
             }
         }.toMap()
@@ -177,22 +196,5 @@ class CalculatorDetailViewModel @Inject constructor(
 
     private fun getInterpretation(result: Double): Interpretation? {
         return _uiState.value.calculatorDetail?.interpretations?.find { result >= it.min && result < it.max }
-    }
-
-    fun observeBookmarkStatus(calculatorId: String) {
-        viewModelScope.launch {
-            bookmarkRepository.isBookmarkedFlow(calculatorId).collect { isBookmarked ->
-                _uiState.update { it.copy(isBookmarked = isBookmarked) }
-            }
-        }
-    }
-
-    fun toggleBookmark() {
-        val calculator = _uiState.value.calculatorDetail ?: return
-        viewModelScope.launch {
-            if (_uiState.value.isBookmarked) bookmarkRepository.removeBookmark(calculator.id)
-            else bookmarkRepository.addBookmark(calculator)
-            _uiState.update { it.copy(isBookmarked = !_uiState.value.isBookmarked) }
-        }
     }
 }

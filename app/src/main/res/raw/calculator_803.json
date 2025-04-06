@@ -1,0 +1,82 @@
+{
+  "id": 177,
+  "title": "Prostate Cancer Risk Calculator",
+  "category": 5,
+  "description": "## Prostate Cancer Risk Calculator\n\nThis tool estimates a man's risk of having prostate cancer based on clinical variables. It is primarily intended for use in men undergoing evaluation for possible prostate cancer, such as those with elevated PSA levels or abnormal digital rectal exams (DRE).\n\n### **Key Risk Factors:**\n- Age\n- Prostate-Specific Antigen (PSA) level\n- Digital Rectal Exam (DRE) result\n- African American ethnicity\n- Family history of prostate cancer\n- Prior prostate biopsy history\n\n### **Interpretation:**\nThe calculated risk is a percentage likelihood of detecting prostate cancer on biopsy.\n\n**Note:** This tool provides an estimate and should be interpreted in conjunction with other clinical findings and shared decision-making.",
+  "formula": "5 + (age * 0.2) + (psa_level * 1.5) + (if(abnormal_dre = 1, 15, 0)) + (if(african_american_ethnicity = 1, 10, 0)) + (if(family_history_of_prostate_cancer = 1, 5, 0)) + (if(previous_negative_biopsy = 1, -5, 0))",
+  "resultUnit": "Estimated Risk (%)",
+  "fields": [
+    {
+      "name": "Age",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "type": "number"
+    },
+    {
+      "name": "PSA Level",
+      "unit": ["ng/mL"],
+      "baseUnit": "ng/mL",
+      "type": "number"
+    },
+    {
+      "name": "Abnormal DRE",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "African American Ethnicity",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Family History of Prostate Cancer",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Previous Negative Biopsy",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (<10%)",
+      "min": 0,
+      "max": 10,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Moderate Risk (10–20%)",
+      "min": 10,
+      "max": 20,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Risk (>20%)",
+      "min": 20,
+      "max": 100,
+      "color": "#FF6347"
+    }
+  ]
+}

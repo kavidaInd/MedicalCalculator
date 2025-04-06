@@ -1,0 +1,48 @@
+{
+  "id": 150,
+  "title": "ARDS Severity Calculator",
+  "category": 4,
+  "description": "## ARDS Severity Calculator\n\nThis calculator helps determine the severity of Acute Respiratory Distress Syndrome (ARDS) using the PaO₂/FiO₂ (P/F) ratio according to the **Berlin Definition**.\n\n### **Required Inputs:**\n- **PaO₂ (mmHg)** – Partial pressure of arterial oxygen\n- **FiO₂ (fraction)** – Fraction of inspired oxygen (e.g., 0.21 for room air)\n\n### **Formula:**\nARDS Severity = PaO₂ / FiO₂\n\n### **Interpretation (Berlin Definition):**\n- **Mild ARDS:** 200 < P/F ≤ 300\n- **Moderate ARDS:** 100 < P/F ≤ 200\n- **Severe ARDS:** P/F ≤ 100\n\n*Note: PEEP ≥ 5 cm H₂O is required for diagnosis of ARDS.*",
+  "formula": "pao___mmhg_ / fio___fraction_",
+  "resultUnit": "P/F Ratio",
+  "fields": [
+    {
+      "name": "PaO₂ (mmHg)",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg",
+      "type": "number"
+    },
+    {
+      "name": "FiO₂ (fraction)",
+      "unit": ["fraction"],
+      "baseUnit": "fraction",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Severe ARDS",
+      "min": 0,
+      "max": 100,
+      "color": "#FF6347"
+    },
+    {
+      "label": "Moderate ARDS",
+      "min": 101,
+      "max": 200,
+      "color": "#FFA500"
+    },
+    {
+      "label": "Mild ARDS",
+      "min": 201,
+      "max": 300,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Normal or No ARDS",
+      "min": 301,
+      "max": 1000,
+      "color": "#90EE90"
+    }
+  ]
+}

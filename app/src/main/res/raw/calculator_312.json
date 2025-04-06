@@ -1,0 +1,64 @@
+{
+  "id": 133,
+  "title": "Corticosteroid Conversion Calculator",
+  "category": 2,
+  "description": "## Corticosteroid Conversion Calculator\n\nThis calculator converts the dose of one corticosteroid to an equivalent dose of another based on standard potency ratios.\n\n### **Conversion Table (Approximate Equivalents):**\n- **Hydrocortisone 20 mg** = Prednisone 5 mg = Methylprednisolone 4 mg = Dexamethasone 0.75 mg\n- **Cortisone 25 mg** = Hydrocortisone 20 mg\n- **Triamcinolone 4 mg** = Methylprednisolone 4 mg\n\n### **Formula:**\n- **Equivalent Dose = (Current Dose × (Current Steroid Factor / Target Steroid Factor))**\n\n### **Instructions:**\n1. Select the corticosteroid being used.\n2. Enter the current dose.\n3. Select the target corticosteroid for conversion.\n4. The equivalent dose will be calculated based on standard conversion factors.\n\n### **Note:**\nThis calculator provides an estimate. Clinical judgment is necessary when making dose adjustments.",
+  "formula": "(current_dose * (current_corticosteroid / target_corticosteroid))",
+  "resultUnit": "mg",
+  "fields": [
+    {
+      "name": "Current Corticosteroid",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Hydrocortisone": 20,
+        "Cortisone": 25,
+        "Prednisone": 5,
+        "Methylprednisolone": 4,
+        "Dexamethasone": 0.75,
+        "Triamcinolone": 4
+      }
+    },
+    {
+      "name": "Current Dose",
+      "unit": ["mg"],
+      "baseUnit": "mg",
+      "type": "number"
+    },
+    {
+      "name": "Target Corticosteroid",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Hydrocortisone": 20,
+        "Cortisone": 25,
+        "Prednisone": 5,
+        "Methylprednisolone": 4,
+        "Dexamethasone": 0.75,
+        "Triamcinolone": 4
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Standard Dose",
+      "min": 0,
+      "max": 20,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Moderate Dose",
+      "min": 20,
+      "max": 50,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Dose",
+      "min": 50,
+      "max": 100,
+      "color": "#FF6347"
+    }
+  ]
+}

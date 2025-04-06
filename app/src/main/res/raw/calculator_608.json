@@ -1,0 +1,100 @@
+{
+  "id": 167,
+  "title": "Gastroesophageal Reflux Score",
+  "category": 4,
+  "description": "## Gastroesophageal Reflux Score\n\nThis tool helps assess the severity of gastroesophageal reflux disease (GERD) based on frequency and intensity of typical symptoms.\n\n### **Required Inputs:**\n- Frequency and severity of heartburn, acid regurgitation, and related symptoms over the past week.\n\n> Based on a modified GERD questionnaire. A score ≥ 8 suggests probable GERD.",
+  "formula": "heartburn_frequency + heartburn_severity + regurgitation_frequency + regurgitation_severity + sleep_disturbance_from_reflux + antacid_use",
+  "resultUnit": "Score",
+  "fields": [
+    {
+      "name": "Heartburn Frequency",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Never": 0,
+        "Occasionally": 1,
+        "Frequently": 2,
+        "Daily": 3
+      }
+    },
+    {
+      "name": "Heartburn Severity",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Regurgitation Frequency",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Never": 0,
+        "Occasionally": 1,
+        "Frequently": 2,
+        "Daily": 3
+      }
+    },
+    {
+      "name": "Regurgitation Severity",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Sleep Disturbance from Reflux",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "None": 0,
+        "Some Nights": 1,
+        "Most Nights": 2
+      }
+    },
+    {
+      "name": "Antacid Use",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "None": 0,
+        "Occasionally": 1,
+        "Daily": 2
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Minimal or No GERD Symptoms",
+      "min": 0,
+      "max": 8,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Likely GERD – Consider Evaluation",
+      "min": 8,
+      "max": 12,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Severe GERD Symptoms – Diagnostic Workup Recommended",
+      "min": 12,
+      "max": 18,
+      "color": "#FF6347"
+    }
+  ]
+}

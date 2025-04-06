@@ -1,0 +1,60 @@
+{
+  "id": 144,
+  "title": "Spirometry Interpretation Calculator",
+  "category": 4,
+  "description": "## Spirometry Interpretation Calculator\n\nThis calculator helps interpret spirometry results based on key pulmonary function parameters.\n\n### **Required Inputs:**\n- **FEV1 (% predicted)** – Forced Expiratory Volume in 1 second\n- **FVC (% predicted)** – Forced Vital Capacity\n- **FEV1/FVC ratio (%)** – Ratio of FEV1 to FVC\n\n### **Interpretation Rules:**\n- **Obstructive Pattern:** FEV1/FVC < 70%\n  - Mild: FEV1 ≥ 80%\n  - Moderate: FEV1 50–79%\n  - Severe: FEV1 < 50%\n- **Restrictive Pattern:** FEV1/FVC ≥ 70% and FVC < 80%\n- **Normal Pattern:** FEV1/FVC ≥ 70% and FVC ≥ 80%\n\n### **Note:**\n- Interpretation depends on pre-bronchodilator or post-bronchodilator values.\n- Confirm restrictive patterns with lung volume testing.",
+  "formula": "if(fev1_fvc_ratio____ < 70, if(fev1____predicted_ >= 80, 1, if(fev1____predicted_ >= 50, 2, 3)), if(fvc____predicted_ < 80, 4, 5))",
+  "resultUnit": "Pattern",
+  "fields": [
+    {
+      "name": "FEV1 (% predicted)",
+      "unit": ["%"],
+      "baseUnit": "%",
+      "type": "number"
+    },
+    {
+      "name": "FVC (% predicted)",
+      "unit": ["%"],
+      "baseUnit": "%",
+      "type": "number"
+    },
+    {
+      "name": "FEV1/FVC Ratio (%)",
+      "unit": ["%"],
+      "baseUnit": "%",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Mild Obstructive",
+      "min": 0,
+      "max": 1,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Moderate Obstructive",
+      "min": 1,
+      "max": 2,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Severe Obstructive",
+      "min": 2,
+      "max": 3,
+      "color": "#FF6347"
+    },
+    {
+      "label": "Restrictive Pattern",
+      "min": 3,
+      "max": 4,
+      "color": "#00CED1"
+    },
+    {
+      "label": "Normal Spirometry",
+      "min": 4,
+      "max": 5,
+      "color": "#32CD32"
+    }
+  ]
+}

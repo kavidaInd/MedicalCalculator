@@ -77,7 +77,7 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
     }
 
     val titleMap = mapOf(
-        Screens.Categories.route to "Calculator Categories",
+        Screens.Categories.route to "Medical Calculator",
         Screens.CalculatorList.route to "Calculators",
         Screens.CalculatorDetail.route to "Calculator Detail",
         Screens.Account.route to "Account",
@@ -214,7 +214,7 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                     category = category,
                     onCalculatorClicked = { calculatorId ->
                         navController.navigate(Screens.CalculatorDetail.createRoute(calculatorId))
-                    }
+                    },
                 )
             }
 

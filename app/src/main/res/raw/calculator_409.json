@@ -1,0 +1,98 @@
+{
+  "id": 152,
+  "title": "Sleep Apnea Risk Assessment",
+  "category": 4,
+  "description": "## Sleep Apnea Risk Assessment\n\nThis tool assesses the risk of **Obstructive Sleep Apnea (OSA)** using the STOP-BANG questionnaire.\n\n### **STOP-BANG Components:**\n1. **Snoring** – Do you snore loudly?\n2. **Tiredness** – Do you often feel tired, fatigued, or sleepy during daytime?\n3. **Observed Apnea** – Has anyone observed you stop breathing during your sleep?\n4. **High Blood Pressure** – Do you have or are you being treated for high blood pressure?\n5. **BMI > 35 kg/m²**\n6. **Age > 50 years**\n7. **Neck circumference > 40 cm**\n8. **Gender (Male)**\n\n### **Scoring:**\nEach 'Yes' = 1 point. Total score range: **0 to 8**\n\n### **Risk Interpretation:**\n- **0–2:** Low risk\n- **3–4:** Intermediate risk\n- **5–8:** High risk",
+  "formula": "snoring + tired_during_day + observed_apnea + high_blood_pressure + if(bmi__kg_m__ > 35, 1, 0) + if(age__years_ > 50, 1, 0) + if(neck_circumference__cm_ > 40, 1, 0) + gender",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Snoring",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Tired During Day",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Observed Apnea",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "High Blood Pressure",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "BMI (kg/m²)",
+      "unit": ["kg/m²"],
+      "baseUnit": "kg/m²",
+      "type": "number"
+    },
+    {
+      "name": "Age (years)",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "type": "number"
+    },
+    {
+      "name": "Neck Circumference (cm)",
+      "unit": ["cm"],
+      "baseUnit": "cm",
+      "type": "number"
+    },
+    {
+      "name": "Gender",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Male": 1,
+        "Female": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk of OSA",
+      "min": 0,
+      "max": 2,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Intermediate Risk of OSA",
+      "min": 3,
+      "max": 4,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Risk of OSA",
+      "min": 5,
+      "max": 8,
+      "color": "#FF6347"
+    }
+  ]
+}

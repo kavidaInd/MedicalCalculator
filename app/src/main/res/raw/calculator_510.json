@@ -1,0 +1,56 @@
+{
+  "id": 163,
+  "title": "Proteinuria Evaluation Tool",
+  "category": 4,
+  "description": "## Proteinuria Evaluation Tool\n\nThis tool assists in evaluating the severity of proteinuria based on the **urine protein-to-creatinine ratio (UPCR)** and presence of hematuria or other clinical signs.\n\n### **Inputs:**\n- **Urine Protein-to-Creatinine Ratio (mg/g)**\n- **Hematuria Present** (Yes/No)\n- **Diabetes Mellitus Present** (Yes/No)\n\n### **Interpretation Guide:**\n- **Normal:** UPCR < 150 mg/g\n- **Microalbuminuria:** 150–300 mg/g\n- **Overt Proteinuria:** >300 mg/g\n\n### **Clinical Considerations:**\n- Hematuria with proteinuria may indicate glomerular pathology.\n- Diabetic patients with elevated UPCR may require ACE inhibitors or ARBs.",
+  "formula": "if(urine_protein_to_creatinine_ratio < 150, 0, if(urine_protein_to_creatinine_ratio <= 300, 1, 2)) + if(hematuria_present = 1, 1, 0) + if(diabetes_mellitus_present = 1, 1, 0)",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Urine Protein-to-Creatinine Ratio",
+      "unit": ["mg/g"],
+      "baseUnit": "mg/g",
+      "type": "number"
+    },
+    {
+      "name": "Hematuria Present",
+      "unit": ["yes/no"],
+      "baseUnit": "yes/no",
+      "type": "select",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Diabetes Mellitus Present",
+      "unit": ["yes/no"],
+      "baseUnit": "yes/no",
+      "type": "select",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal",
+      "min": 0,
+      "max": 1,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Microalbuminuria",
+      "min": 2,
+      "max": 3,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Overt Proteinuria or Glomerular Disease Risk",
+      "min": 4,
+      "max": 10,
+      "color": "#FF6347"
+    }
+  ]
+}

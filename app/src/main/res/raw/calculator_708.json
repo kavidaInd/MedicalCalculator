@@ -1,0 +1,54 @@
+{
+  "id": 175,
+  "title": "INR Calculator",
+  "category": 4,
+  "description": "## International Normalized Ratio (INR) Calculator\n\nThe INR is used to monitor patients on warfarin therapy and to assess the extrinsic pathway of coagulation. It standardizes the prothrombin time (PT) regardless of testing methods.\n\n### **Formula:**\nINR = (Patient PT / Mean Normal PT)^ISI\n\n- **PT (Prothrombin Time):** Time it takes plasma to clot.\n- **ISI (International Sensitivity Index):** Specific to the thromboplastin reagent used.\n\n### **Use Cases:**\n- Monitoring warfarin therapy.\n- Evaluation of coagulation status in liver disease or vitamin K deficiency.\n\n### **Normal INR Range:**\n- **Normal (without anticoagulation):** 0.8 – 1.2\n- **Therapeutic range:** 2.0 – 3.0 (most indications)\n- **High-risk patients (e.g., mechanical valves):** 2.5 – 3.5\n\n**Note:** Always consider clinical context while interpreting INR values.",
+  "formula": "(prothrombin_time / normal_pt) ^ isi__international_sensitivity_index_",
+  "resultUnit": "INR",
+  "fields": [
+    {
+      "name": "Prothrombin Time",
+      "unit": ["sec"],
+      "baseUnit": "sec",
+      "type": "number"
+    },
+    {
+      "name": "Normal PT",
+      "unit": ["sec"],
+      "baseUnit": "sec",
+      "type": "number"
+    },
+    {
+      "name": "ISI (International Sensitivity Index)",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Below Normal (<0.8)",
+      "min": 0,
+      "max": 0.8,
+      "color": "#87CEFA"
+    },
+    {
+      "label": "Normal (0.8–1.2)",
+      "min": 0.8,
+      "max": 1.3,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Therapeutic (2.0–3.0)",
+      "min": 2.0,
+      "max": 3.1,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Risk (>3.0)",
+      "min": 3.1,
+      "max": 10,
+      "color": "#FF6347"
+    }
+  ]
+}

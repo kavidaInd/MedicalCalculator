@@ -1,0 +1,60 @@
+{
+  "id": 126,
+  "title": "Insulin Dosage Calculator",
+  "category": 1,
+  "description": "## Insulin Dosage Calculator\n\nThe Insulin Dosage Calculator helps determine the appropriate insulin dose based on blood glucose levels, carbohydrate intake, and insulin sensitivity. It is commonly used by individuals with diabetes for managing blood sugar levels effectively.\n\n### **Formula:**\n\n\\[ Insulin Dose = \\frac{(Current Blood Glucose - Target Blood Glucose)}{Insulin Sensitivity Factor} + \\frac{Carbohydrates (g)}{Insulin to Carb Ratio} \\]\n\n### **Interpretation:**\n- **Calculated insulin dose** represents the number of insulin units to be administered.\n- **Always round to the nearest whole number** or follow healthcare provider instructions.\n- **Consider other factors** such as physical activity, recent meals, and medical history when adjusting insulin dosage.\n\n### **Note:**\nThis calculator provides an estimate only. Insulin dosing should always be determined in consultation with a healthcare provider.",
+  "formula": "((current_bg - target_bg) / insulin_sensitivity) + (carbs / insulin_to_carb_ratio)",
+  "resultUnit": "units",
+  "fields": [
+    {
+      "name": "Current Blood Glucose",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "Target Blood Glucose",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "Insulin Sensitivity Factor",
+      "unit": ["mg/dL per unit"],
+      "baseUnit": "mg/dL per unit",
+      "type": "number"
+    },
+    {
+      "name": "Carbohydrates",
+      "unit": ["g"],
+      "baseUnit": "g",
+      "type": "number"
+    },
+    {
+      "name": "Insulin to Carb Ratio",
+      "unit": ["g/unit"],
+      "baseUnit": "g/unit",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Dose",
+      "min": 0,
+      "max": 2,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Moderate Dose",
+      "min": 3,
+      "max": 10,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Dose",
+      "min": 11,
+      "max": 50,
+      "color": "#FF6347"
+    }
+  ]
+}

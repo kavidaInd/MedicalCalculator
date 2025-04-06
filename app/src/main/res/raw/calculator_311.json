@@ -1,0 +1,42 @@
+{
+  "id": 132,
+  "title": "High Dose Insulin Euglycemia Therapy (HIET) Calculator",
+  "category": 2,
+  "description": "## High Dose Insulin Euglycemia Therapy (HIET) Calculator\n\nHigh Dose Insulin Euglycemia Therapy (HIET) is used to treat severe calcium channel blocker or beta-blocker overdose. It improves cardiac output and perfusion by providing high-dose insulin while maintaining euglycemia.\n\n### **Formula:**\n- **Insulin Dose (U/kg/hr) = (0.5 × Weight in kg) + (0.01 × MAP deficit)**\n- **Dextrose Infusion (g/hr) = (0.5 × Insulin Dose in U/hr)**\n\n### **Inputs:**\n- **Weight (kg):** Patient's weight in kilograms.\n- **Mean Arterial Pressure (MAP) Deficit:** Difference between target MAP (e.g., 65 mmHg) and current MAP.\n\n### **Outputs:**\n- **Insulin Infusion Rate (U/kg/hr)**\n- **Dextrose Infusion Rate (g/hr)**\n\n### **Note:**\nThis calculator is for clinical guidance. Clinical judgment and patient monitoring are essential.",
+  "formula": "(0.5 * weight) + (0.01 * map_deficit)",
+  "resultUnit": "U/kg/hr",
+  "fields": [
+    {
+      "name": "Weight",
+      "unit": ["kg"],
+      "baseUnit": "kg",
+      "type": "number"
+    },
+    {
+      "name": "MAP Deficit",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Standard Insulin Dose",
+      "min": 0,
+      "max": 10,
+      "color": "#90EE90"
+    },
+    {
+      "label": "High Insulin Dose",
+      "min": 10,
+      "max": 20,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Very High Insulin Dose",
+      "min": 20,
+      "max": 50,
+      "color": "#FF6347"
+    }
+  ]
+}

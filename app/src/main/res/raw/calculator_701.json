@@ -1,0 +1,42 @@
+{
+  "id": 168,
+  "title": "Hemoglobin Estimator",
+  "category": 4,
+  "description": "## Hemoglobin Estimator\n\nThis calculator estimates Hemoglobin (Hb) concentration based on Hematocrit (Hct) value using the standard approximation:\n\n**Hemoglobin (g/dL) = Hematocrit (%) / 3**\n\n> Note: This is an estimate and may not be accurate in all clinical settings. Always confirm with direct Hb measurement when needed.",
+  "formula": "hematocrit / 3",
+  "resultUnit": "g/dL",
+  "fields": [
+    {
+      "name": "Hematocrit",
+      "unit": ["%"],
+      "baseUnit": "%",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Severely Low Hemoglobin",
+      "min": 0,
+      "max": 7,
+      "color": "#FF4500"
+    },
+    {
+      "label": "Low Hemoglobin",
+      "min": 7,
+      "max": 12,
+      "color": "#FFA500"
+    },
+    {
+      "label": "Normal Hemoglobin",
+      "min": 12,
+      "max": 17,
+      "color": "#32CD32"
+    },
+    {
+      "label": "High Hemoglobin",
+      "min": 17,
+      "max": 30,
+      "color": "#4682B4"
+    }
+  ]
+}
