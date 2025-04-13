@@ -1,0 +1,46 @@
+{
+  "id": 447,
+  "title": "Pelvic Fracture Classification Calculator",
+  "category": 14,
+  "description": "## Pelvic Fracture Classification Calculator\n\nThis calculator helps classify pelvic fractures based on the **Young-Burgess classification**, which categorizes injuries by the mechanism of force and instability pattern.\n\n### **Classification Types:**\n- **APC (Anteroposterior Compression)**\n- **LC (Lateral Compression)**\n- **VS (Vertical Shear)**\n- **CM (Combined Mechanism)**\n\nEach type has subtypes that reflect the severity of the fracture and associated ligamentous disruption.",
+  "formula": "pelvic_fracture_type",
+  "resultUnit": "Fracture Type",
+  "fields": [
+    {
+      "name": "Pelvic Fracture Type",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "APC I - Symphysis diastasis < 2.5 cm": 1,
+        "APC II - Diastasis > 2.5 cm with anterior SI joint involvement": 2,
+        "APC III - Complete disruption of anterior and posterior SI complex": 3,
+        "LC I - Sacral compression on side of impact": 4,
+        "LC II - Iliac wing fracture (crescent fracture)": 5,
+        "LC III - Contralateral APC (windswept pelvis)": 6,
+        "VS - Vertical shear injury": 7,
+        "CM - Combined mechanism injury": 8
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "APC I / LC I - Stable injury",
+      "min": 1,
+      "max": 1,
+      "color": "#32CD32"
+    },
+    {
+      "label": "APC II–III / LC II–III - Partially to completely unstable injury",
+      "min": 2,
+      "max": 6,
+      "color": "#FFA500"
+    },
+    {
+      "label": "VS / CM - Vertically unstable injury",
+      "min": 7,
+      "max": 8,
+      "color": "#FF4500"
+    }
+  ]
+}

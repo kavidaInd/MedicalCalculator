@@ -1,0 +1,80 @@
+{
+  "id": 533,
+  "title": "Airway Assessment Score Calculator",
+  "category": 23,
+  "description": "## Airway Assessment Score (LEMON)\n\nThis calculator assesses potential difficulty in airway management using the LEMON method:\n\n- **Look externally** (e.g., facial trauma, large incisors, beard, large tongue)\n- **Evaluate 3-3-2 rule**\n- **Mallampati score ≥ 3**\n- **Obstruction** (e.g., epiglottitis, abscess, tumor)\n- **Neck mobility limited**\n\nEach criterion receives 1 point if present. Higher scores suggest more difficult airways.\n\n> 🧾 **Total Score Range**: 0–5",
+  "formula": "look_externally + evaluate_3_3_2_rule + mallampati_score___3 + obstruction + limited_neck_mobility",
+  "resultUnit": "Airway Score",
+  "fields": [
+    {
+      "name": "Look externally",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Normal": 0,
+        "Abnormal (e.g., facial trauma, large tongue, beard)": 1
+      }
+    },
+    {
+      "name": "Evaluate 3-3-2 rule",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Passes 3-3-2 rule": 0,
+        "Fails 3-3-2 rule": 1
+      }
+    },
+    {
+      "name": "Mallampati score ≥ 3",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Class I or II": 0,
+        "Class III or IV": 1
+      }
+    },
+    {
+      "name": "Obstruction",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No obstruction": 0,
+        "Present (e.g., epiglottitis, abscess)": 1
+      }
+    },
+    {
+      "name": "Limited neck mobility",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Normal mobility": 0,
+        "Limited mobility": 1
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (0–1)",
+      "min": 0,
+      "max": 1,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Risk (2–3)",
+      "min": 2,
+      "max": 3,
+      "color": "#FFC107"
+    },
+    {
+      "label": "High Risk (4–5)",
+      "min": 4,
+      "max": 5,
+      "color": "#F44336"
+    }
+  ]
+}

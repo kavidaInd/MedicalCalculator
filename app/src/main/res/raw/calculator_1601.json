@@ -1,0 +1,42 @@
+{
+  "id": 450,
+  "title": "IOP Correction Calculator",
+  "category": 15,
+  "description": "## IOP Correction Calculator\n\nThis tool corrects the measured intraocular pressure (IOP) based on **central corneal thickness (CCT)**. Thinner or thicker corneas can lead to under- or overestimation of true IOP.\n\n> **Note:** There are multiple correction formulas. This calculator uses a simplified method:\n\n- For every 10 µm deviation from 545 µm, adjust IOP by 0.7 mmHg (add if CCT < 545, subtract if CCT > 545).",
+  "formula": "measured_iop + ((545 - central_corneal_thickness__cct_ / 10) * 0.7",
+  "resultUnit": "mmHg (Corrected IOP)",
+  "fields": [
+    {
+      "name": "Measured IOP",
+      "type": "number",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg"
+    },
+    {
+      "name": "Central Corneal Thickness (CCT)",
+      "type": "number",
+      "unit": ["µm"],
+      "baseUnit": "µm"
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 21,
+      "label": "Normal IOP",
+      "color": "#32CD32"
+    },
+    {
+      "min": 22,
+      "max": 30,
+      "label": "Elevated IOP",
+      "color": "#FFA500"
+    },
+    {
+      "min": 31,
+      "max": 100,
+      "label": "Severely Elevated IOP",
+      "color": "#FF4500"
+    }
+  ]
+}

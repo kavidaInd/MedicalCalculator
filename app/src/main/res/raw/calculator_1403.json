@@ -1,0 +1,68 @@
+{
+  "id": 433,
+  "title": "Creatinine Clearance Calculator (Cockcroft-Gault)",
+  "category": 5,
+  "description": "## Creatinine Clearance (CrCl) Calculator\n\nThis calculator estimates the **Creatinine Clearance (CrCl)** using the **Cockcroft-Gault equation**:\n\n### **For males:**\nCrCl = ((140 - age) × weight) / (72 × serum_creatinine)\n\n### **For females:**\nCrCl = (((140 - age) × weight) / (72 × serum_creatinine)) × 0.85\n\n> ⚠️ CrCl is used to approximate renal function and guide medication dosing.\n> Weight in kg, age in years, serum creatinine in mg/dL.",
+  "formula": "if(sex == 1, ((140 - age) * weight) / (72 * serum_creatinine), (((140 - age) * weight) / (72 * serum_creatinine)) * 0.85)",
+  "resultUnit": "mL/min",
+  "fields": [
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Sex",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Male": 1,
+        "Female": 2
+      }
+    },
+    {
+      "name": "Weight",
+      "type": "number",
+      "unit": ["kg", "lb"],
+      "baseUnit": "kg",
+      "conversionFactor": {
+        "kg": 1,
+        "lb": 0.453592
+      }
+    },
+    {
+      "name": "Serum Creatinine",
+      "type": "number",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal (≥90 mL/min)",
+      "min": 90,
+      "max": 200,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Mild Impairment (60–89 mL/min)",
+      "min": 60,
+      "max": 89,
+      "color": "#FFEB3B"
+    },
+    {
+      "label": "Moderate Impairment (30–59 mL/min)",
+      "min": 30,
+      "max": 59,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Severe Impairment (<30 mL/min)",
+      "min": 0,
+      "max": 29,
+      "color": "#F44336"
+    }
+  ]
+}

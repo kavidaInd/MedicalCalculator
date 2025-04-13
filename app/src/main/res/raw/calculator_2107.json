@@ -1,0 +1,48 @@
+{
+  "id": 710,
+  "title": "Ultrasound Biometry Calculator",
+  "category": 32,
+  "description": "## Ultrasound Biometry Calculator\n\nThis tool is used to calculate fetal biometric measurements, such as Estimated Fetal Weight (EFW) and other important ultrasound measurements, based on ultrasound data. These measurements are used to assess fetal growth and development during pregnancy.\n\n> 🧑‍⚕️ It is crucial to combine ultrasound results with clinical evaluation and patient history for accurate interpretation.",
+  "formula": "0.000363 * biparietal_diameter__bpd_^3 + 0.000278 * femur_length__fl_^3 + 0.002013 * abdominal_circumference__ac_^3",
+  "resultUnit": "Estimated Fetal Weight (grams)",
+  "fields": [
+    {
+      "name": "Biparietal Diameter (BPD)",
+      "type": "number",
+      "unit": ["cm"],
+      "baseUnit": "cm"
+    },
+    {
+      "name": "Femur Length (FL)",
+      "type": "number",
+      "unit": ["cm"],
+      "baseUnit": "cm"
+    },
+    {
+      "name": "Abdominal Circumference (AC)",
+      "type": "number",
+      "unit": ["cm"],
+      "baseUnit": "cm"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Below Average (EFW < 10th percentile)",
+      "min": 0,
+      "max": 10,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Normal Growth (EFW 10th–90th percentile)",
+      "min": 10,
+      "max": 90,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Above Average (EFW > 90th percentile)",
+      "min": 90,
+      "max": 100,
+      "color": "#FF5722"
+    }
+  ]
+}

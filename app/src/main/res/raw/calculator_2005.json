@@ -1,0 +1,89 @@
+{
+  "id": 537,
+  "title": "Calorie and Protein Requirement Calculator",
+  "category": 22,
+  "description": "## Calorie and Protein Requirement Calculator\n\nThis calculator estimates the daily calorie and protein requirements based on a patient's weight, age, and activity level.",
+  "formula": "weight * (if(age < 18, 50, if(age <= 30, 45, if(age <= 50, 40, 35)))) * activity_level + protein_requirement * weight",
+  "resultUnit": "Calories and Protein (g)",
+  "fields": [
+    {
+      "name": "Weight",
+      "type": "number",
+      "unit": ["kg"],
+      "baseUnit": "kg",
+      "value": "weight"
+    },
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "value": "age"
+    },
+    {
+      "name": "Activity Level",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "value": "activity_level",
+      "optionsValue": {
+        "Sedentary": 1.2,
+        "Lightly Active": 1.375,
+        "Moderately Active": 1.55,
+        "Very Active": 1.725,
+        "Super Active": 1.9
+      }
+    },
+    {
+      "name": "Protein Requirement",
+      "type": "number",
+      "unit": ["g/kg"],
+      "baseUnit": "g/kg",
+      "value": "protein_per_kg"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal Calorie Requirement",
+      "min": 1500,
+      "max": 2500,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "High Calorie Requirement",
+      "min": 2501,
+      "max": 3500,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Very High Calorie Requirement",
+      "min": 3501,
+      "max": 5000,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Very Low Calorie Requirement",
+      "min": 0,
+      "max": 1499,
+      "color": "#F44336"
+    },
+    {
+      "label": "Normal Protein Requirement",
+      "min": 0.8,
+      "max": 1.2,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "High Protein Requirement",
+      "min": 1.2,
+      "max": 2.0,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Very High Protein Requirement",
+      "min": 2.0,
+      "max": 3.0,
+      "color": "#FF9800"
+    }
+  ]
+}

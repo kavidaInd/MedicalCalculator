@@ -1,0 +1,62 @@
+{
+  "id": 523,
+  "title": "ASA Physical Status Classification",
+  "category": 21,
+  "description": "## ASA Physical Status Classification\n\nThe ASA classification system is used to assess the physical fitness of a patient before undergoing surgery. The classification ranges from healthy patients to those with severe, life-threatening conditions.\n\n> ⚠️ This tool should be used in conjunction with clinical judgment.",
+  "formula": "physical_status",
+  "resultUnit": "ASA Classification",
+  "fields": [
+    {
+      "name": "Physical Status",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Normal healthy patient (Class I)": 1,
+        "Mild systemic disease (Class II)": 2,
+        "Severe systemic disease, not incapacitating (Class III)": 3,
+        "Severe systemic disease, constant threat to life (Class IV)": 4,
+        "Moribund patient, not expected to survive without surgery (Class V)": 5,
+        "Brain-dead patient for organ donation (Class VI)": 6
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Class I: Normal healthy patient",
+      "min": 1,
+      "max": 1,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Class II: Mild systemic disease",
+      "min": 2,
+      "max": 2,
+      "color": "#8BC34A"
+    },
+    {
+      "label": "Class III: Severe systemic disease, not incapacitating",
+      "min": 3,
+      "max": 3,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Class IV: Severe systemic disease, constant threat to life",
+      "min": 4,
+      "max": 4,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Class V: Moribund patient, not expected to survive without surgery",
+      "min": 5,
+      "max": 5,
+      "color": "#F44336"
+    },
+    {
+      "label": "Class VI: Brain-dead patient for organ donation",
+      "min": 6,
+      "max": 6,
+      "color": "#9E9E9E"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": 214,
+  "title": "Pediatric Dosage Calculator",
+  "category": 7,
+  "description": "## Pediatric Dosage Calculator\n\nThis calculator estimates the appropriate medication dosage for pediatric patients based on either **body weight (mg/kg/day)** or **body surface area (mg/m²/day)**. It also accounts for dosing frequency to calculate the dose per administration.\n\n### **Inputs Considered:**\n- **Dosing Method** (Weight-based or BSA-based)\n- **Weight**\n- **Height**\n- **BSA** (Optional, calculated if not provided)\n- **Dose per kg or per m²**\n- **Dosing Frequency**\n\n> ⚠️ Always verify medication-specific dosing guidelines. This tool provides a general estimation only.",
+  "formula": "if(dosing_method == 1, weight * dose_per_kg, body_surface_area__bsa_ * dose_per_m_) / number_of_doses_per_day",
+  "resultUnit": "mg/dose",
+  "fields": [
+    {
+      "name": "Dosing Method",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Weight-based (mg/kg/day)": 1,
+        "BSA-based (mg/m²/day)": 2
+      }
+    },
+    {
+      "name": "Weight",
+      "unit": ["kg", "lb"],
+      "baseUnit": "kg",
+      "conversionFactor": {
+        "kg": 1,
+        "lb": 0.453592
+      },
+      "type": "number"
+    },
+    {
+      "name": "Height",
+      "unit": ["cm", "inch"],
+      "baseUnit": "cm",
+      "conversionFactor": {
+        "cm": 1,
+        "inch": 2.54
+      },
+      "type": "number"
+    },
+    {
+      "name": "Body Surface Area (BSA)",
+      "unit": ["m²"],
+      "baseUnit": "m²",
+      "type": "number"
+    },
+    {
+      "name": "Dose per kg",
+      "unit": ["mg/kg/day"],
+      "baseUnit": "mg/kg/day",
+      "type": "number"
+    },
+    {
+      "name": "Dose per m²",
+      "unit": ["mg/m²/day"],
+      "baseUnit": "mg/m²/day",
+      "type": "number"
+    },
+    {
+      "name": "Number of Doses per Day",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "1 (Once Daily)": 1,
+        "2 (Twice Daily)": 2,
+        "3 (Three Times Daily)": 3,
+        "4 (Four Times Daily)": 4
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Calculated Dose per Administration",
+      "min": 0,
+      "max": 100000,
+      "color": "#4CAF50"
+    }
+  ]
+}

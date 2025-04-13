@@ -1,0 +1,69 @@
+{
+  "id": 501,
+  "title": "Tinnitus Handicap Inventory",
+  "category": 15,
+  "description": "## Tinnitus Handicap Inventory\n\nThe Tinnitus Handicap Inventory is used to assess the impact of tinnitus on a person's life. It includes questions that evaluate the emotional, functional, and catastrophic effects of tinnitus. The inventory helps gauge the severity of tinnitus and its effect on daily living.\n\n### **Scale Criteria:**\n- The inventory consists of 25 items, scored on a scale of 0 (no handicap) to 4 (severe handicap).",
+  "formula": "emotional_handicap__0_4_ + functional_handicap__0_4_ + catastrophic_handicap__0_4_",
+  "resultUnit": "Total Tinnitus Handicap Score",
+  "fields": [
+    {
+      "name": "Emotional Handicap (0-4)",
+      "type": "select",
+      "optionsValue": {
+        "0 (No handicap)": 0,
+        "1 (Mild handicap)": 1,
+        "2 (Moderate handicap)": 2,
+        "3 (Severe handicap)": 3,
+        "4 (Very severe handicap)": 4
+      }
+    },
+    {
+      "name": "Functional Handicap (0-4)",
+      "type": "select",
+      "optionsValue": {
+        "0 (No handicap)": 0,
+        "1 (Mild handicap)": 1,
+        "2 (Moderate handicap)": 2,
+        "3 (Severe handicap)": 3,
+        "4 (Very severe handicap)": 4
+      }
+    },
+    {
+      "name": "Catastrophic Handicap (0-4)",
+      "type": "select",
+      "optionsValue": {
+        "0 (No handicap)": 0,
+        "1 (Mild handicap)": 1,
+        "2 (Moderate handicap)": 2,
+        "3 (Severe handicap)": 3,
+        "4 (Very severe handicap)": 4
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 10,
+      "label": "No Significant Handicap",
+      "color": "#32CD32"
+    },
+    {
+      "min": 11,
+      "max": 20,
+      "label": "Mild Handicap",
+      "color": "#FFD700"
+    },
+    {
+      "min": 21,
+      "max": 30,
+      "label": "Moderate Handicap",
+      "color": "#FF6347"
+    },
+    {
+      "min": 31,
+      "max": 40,
+      "label": "Severe Handicap",
+      "color": "#FF0000"
+    }
+  ]
+}

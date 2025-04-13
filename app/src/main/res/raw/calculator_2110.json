@@ -1,0 +1,78 @@
+{
+  "id": 813,
+  "title": "Radiographic Fracture Risk Assessment",
+  "category": 45,
+  "description": "## Radiographic Fracture Risk Assessment\n\nThis tool calculates the risk of fracture based on radiographic findings such as bone density, previous fractures, age, and other clinical parameters. It is used to estimate the risk of future fractures, aiding in clinical decision-making and determining the need for interventions.",
+  "formula": "(0.05 * bone_density) + (0.12 * age) - (0.18 * previous_fracture) + (0.25 * glucocorticoid_use) + (0.20 * falls_history)",
+  "resultUnit": "Risk Percentage",
+  "fields": [
+    {
+      "name": "Bone Density",
+      "type": "number",
+      "unit": ["T-score"],
+      "baseUnit": "T-score"
+    },
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Previous Fracture",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Glucocorticoid Use",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Falls History",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (0–10%)",
+      "min": 0,
+      "max": 10,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Risk (11–30%)",
+      "min": 11,
+      "max": 30,
+      "color": "#FFEB3B"
+    },
+    {
+      "label": "High Risk (31–60%)",
+      "min": 31,
+      "max": 60,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Very High Risk (61–100%)",
+      "min": 61,
+      "max": 100,
+      "color": "#F44336"
+    }
+  ]
+}

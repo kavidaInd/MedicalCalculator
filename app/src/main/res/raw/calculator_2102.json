@@ -1,0 +1,58 @@
+{
+  "id": 595,
+  "title": "Radiation Risk Assessment Tool",
+  "category": 27,
+  "description": "## Radiation Risk Assessment Tool\n\nThis tool estimates the potential radiation risk based on parameters like age, gender, radiation dose, and type of exposure. It is used to assess the likelihood of radiation-induced health effects such as cancer or other long-term health conditions.\n\n> ⚠️ This tool provides an estimation and should be used alongside professional medical judgment.",
+  "formula": "if(age < 18, (radiation_dose * 1.5) * radiation_risk_factor, radiation_dose * radiation_risk_factor)",
+  "resultUnit": "Relative Risk",
+  "fields": [
+    {
+      "name": "Radiation Dose",
+      "type": "number",
+      "unit": ["mSv"],
+      "baseUnit": "mSv"
+    },
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Gender",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Male": 1,
+        "Female": 2
+      }
+    },
+    {
+      "name": "Radiation Risk Factor",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (0–1)",
+      "min": 0,
+      "max": 1,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Risk (1–3)",
+      "min": 1,
+      "max": 3,
+      "color": "#FFC107"
+    },
+    {
+      "label": "High Risk (3+)",
+      "min": 3,
+      "max": 1000,
+      "color": "#F44336"
+    }
+  ]
+}

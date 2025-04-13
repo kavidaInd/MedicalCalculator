@@ -1,20 +1,27 @@
 package com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.CalculatorDetail
+import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Field
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Interpretation
 import com.vikasbhardwaj.medicalcalculator.data.repository.BookmarkRepository
 import com.vikasbhardwaj.medicalcalculator.data.repository.MedicalCalculatorRepositoryImpl
 import com.vikasbhardwaj.medicalcalculator.domain.util.DataError
 import com.vikasbhardwaj.medicalcalculator.domain.util.Result
 import com.vikasbhardwaj.medicalcalculator.presentation.util.convertToBaseUnit
+import com.vikasbhardwaj.medicalcalculator.presentation.util.sanitize
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
+import java.time.LocalDate
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 
 @HiltViewModel
@@ -27,33 +34,76 @@ class CalculatorDetailViewModel @Inject constructor(
     val uiState = _uiState.asStateFlow()
 
     fun updateInput(fieldName: String, value: String, optionsValue: Map<String, Int>? = null) {
-        Timber.d("Updating input - Field: $fieldName, Value: $value")
+        val sanitized = sanitize(fieldName)
+        Timber.d("Updating input - Field: $fieldName -> sanitized: $sanitized, Value: $value")
 
         val numericValue = when {
-            optionsValue != null -> optionsValue[value] ?: value // Convert from optionsValue
-            value.toIntOrNull() != null -> value.toInt() // Direct numeric input
-            else -> value // Default to string
+            optionsValue != null -> optionsValue[value] ?: value
+            value.toIntOrNull() != null -> value.toInt()
+            else -> value
         }
 
         _uiState.update { state ->
-            state.copy(inputs = state.inputs.toMutableMap().apply { put(fieldName, numericValue.toString()) })
+            val updatedInputs = state.inputs.toMutableMap().apply {
+                put(sanitized, numericValue.toString())
+            }
+
+            state.copy(inputs = updatedInputs)
         }
     }
 
+
+    fun updateMultiSelectInput(fieldName: String, selectedOptions: List<String>) {
+        val sanitized = sanitize(fieldName)
+        Timber.d("Updating multi-select input - Field: $fieldName -> sanitized: $sanitized, Values: $selectedOptions")
+
+        _uiState.update { state ->
+            val updated = state.multiSelectInputs.toMutableMap().apply {
+                put(sanitized, selectedOptions)
+            }
+            state.copy(multiSelectInputs = updated)
+        }
+    }
+
+
+    fun updateRepeatableInput(fieldName: String, value: List<Map<String, String>>) {
+        val sanitized = sanitize(fieldName)
+        _uiState.update { state ->
+            val updated = state.repeatableInputs.toMutableMap().apply {
+                put(sanitized, value)
+            }
+            state.copy(repeatableInputs = updated)
+        }
+    }
+
+    fun updateRepeatableUnits(fieldName: String, unitList: List<Map<String, String>>) {
+        val sanitized = sanitize(fieldName)
+        _uiState.update { state ->
+            val updated = state.repeatableSelectedUnits.toMutableMap().apply {
+                put(sanitized, unitList)
+            }
+            state.copy(repeatableSelectedUnits = updated)
+        }
+    }
+
+
     fun updateSelectedUnit(fieldName: String, unit: String) {
-        if (fieldName.isBlank() || unit.isBlank()) {
+        val sanitized = sanitize(fieldName)
+        if (sanitized.isBlank() || unit.isBlank()) {
             Timber.e("Invalid fieldName or unit. FieldName: $fieldName, Unit: $unit")
             return
         }
 
+        Timber.d("Updating selected unit - Field: $fieldName -> sanitized: $sanitized, Unit: $unit")
+
         _uiState.update { state ->
             val updatedUnits = state.selectedUnits.toMutableMap().apply {
-                put(fieldName, unit)
+                put(sanitized, unit)
             }
             state.copy(selectedUnits = updatedUnits)
         }
-        Timber.d("Unit updated. FieldName: $fieldName, Unit: $unit")
     }
+
 
     fun fetchCalculatorDetails(id: String) {
         _uiState.update { it.copy(isLoading = true) }
@@ -69,16 +119,25 @@ class CalculatorDetailViewModel @Inject constructor(
     }
 
     private fun initializeCalculatorState(calculatorDetail: CalculatorDetail) {
-        val defaultUnits = calculatorDetail.fields.associate { it.name to it.unit.first() }
-        val baseUnits = calculatorDetail.fields.associate { it.name to it.baseUnit }.toMutableMap()
+        val defaultUnits = calculatorDetail.fields.associate { field ->
+            sanitize(field.name) to (field.unit?.firstOrNull() ?: "")
+        }
+
+        val baseUnits = calculatorDetail.fields
+            .associate { sanitize(it.name) to it.baseUnit }
+            .filterValues { it != null }
+            .mapValues { it.value!! }
+            .toMutableMap()
+
+        // Sanitize result key
         baseUnits["result"] = calculatorDetail.resultUnit
 
-        // Initialize inputs with first radio/select option if available, and fetch numeric value from optionsValue
         val defaultInputs = calculatorDetail.fields.associate { field ->
-            field.name to when (field.type) {
+            val sanitizedName = sanitize(field.name)
+            sanitizedName to when (field.type) {
                 "radio" -> field.options?.firstOrNull().orEmpty()
                 "select" -> field.optionsValue?.entries?.firstOrNull()?.value?.toString().orEmpty()
-                "switch" -> field.optionsValue?.get("false")?.toString() ?: "0" // Default to false value
+                "switch" -> field.optionsValue?.get("false")?.toString() ?: "0"
                 else -> ""
             }
         }
@@ -96,6 +155,7 @@ class CalculatorDetailViewModel @Inject constructor(
         Timber.d("Calculator state initialized with default inputs: $defaultInputs")
     }
 
+
     private fun handleError(error: DataError) {
         _uiState.update {
             it.copy(
@@ -105,13 +165,15 @@ class CalculatorDetailViewModel @Inject constructor(
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     fun calculateResult() {
         val state = _uiState.value
 
-        if (!validateInputs(state.inputs)) {
-            Timber.e("Some inputs are blank: ${state.inputs}")
+        if (!validateInputs(state.inputs, state.calculatorDetail?.fields ?: emptyList())) {
+            Timber.e("Some inputs are blank or invalid: ${state.inputs}")
             return
         }
+
 
         try {
             val calculatorDetail = state.calculatorDetail
@@ -149,23 +211,64 @@ class CalculatorDetailViewModel @Inject constructor(
         }
     }
 
-    private fun validateInputs(inputs: Map<String, String>): Boolean {
-        return inputs.values.none { it.isBlank() }
+    private fun validateInputs(
+        inputs: Map<String, Any?>,
+        fields: List<Field>
+    ): Boolean {
+        return fields.all { field ->
+            val key = sanitize(field.name)
+
+            // If field is conditionally hidden, skip validation
+            if (!field.isVisibleBasedOn(inputs)) return@all true
+
+            when (val value = inputs[key]) {
+                null -> false
+                is String -> value.isNotBlank()
+                is List<*> -> value.isNotEmpty() && value.all { it.toString().isNotBlank() }
+                else -> true
+            }
+        }
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun convertInputs(state: CalculatorDetailUiState): Map<String, Any> {
-        return state.inputs.mapNotNull { (key, value) ->
-            val sanitizedKey = key.trim().replace(Regex("[^A-Za-z0-9_]"), "_").lowercase()
+        val convertedInputs = state.inputs.mapNotNull { (key, value) ->
+            val sanitizedKey = sanitize(key)
 
-            val field = state.calculatorDetail?.fields?.find { it.name.equals(key, ignoreCase = true) }
+            val field = state.calculatorDetail?.fields?.find { sanitize(it.name) == sanitizedKey }
                 ?: return@mapNotNull null
+
+            if (field.type == "label") return@mapNotNull null
 
             when (field.type) {
                 "radio" -> sanitizedKey to value.lowercase()
                 "select" -> sanitizedKey to value.toDouble()
                 "switch" -> {
-                    val switchValue = field.optionsValue?.get(value)?.toDouble() ?: if (value.lowercase() == "true") 1 else 0
+                    val stringValue = value.toString()
+                    val mappedOption = field.optionsValue?.get(stringValue)
+                    val switchValue = mappedOption?.toString()?.toDoubleOrNull()
+                        ?: when (stringValue.lowercase()) {
+                            "true" -> 1.0
+                            else -> 0.0
+                        }
+
+                    Timber.d(
+                        "Processing switch field: $key | Raw value: $value | String value: $stringValue | " +
+                                "Mapped option: $mappedOption | Final switchValue: $switchValue"
+                    )
+
                     sanitizedKey to switchValue
+                }
+                "date" -> {
+                    try {
+                        val formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy")
+                        val parsedDate = LocalDate.parse(value, formatter)
+                        val epochMillis = parsedDate.atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()
+                        sanitizedKey to epochMillis.toDouble()
+                    } catch (e: Exception) {
+                        Timber.e(e, "Invalid date format for field: $key, value: $value")
+                        return@mapNotNull null
+                    }
                 }
                 else -> {
                     val numericValue = value.toDoubleOrNull()
@@ -177,22 +280,44 @@ class CalculatorDetailViewModel @Inject constructor(
                     val unit = state.selectedUnits[key]
                     val baseUnit = state.baseUnits[key]
                     val conversionFactor = field.conversionFactor
-                    if (unit.isNullOrBlank() || baseUnit.isNullOrBlank()) {
-                        Timber.w("Missing unit or base unit for field: $key, using default value.")
-                        return@mapNotNull sanitizedKey to numericValue
-                    }
 
-                    try {
-                        val convertedValue = convertToBaseUnit(numericValue, unit, baseUnit, conversionFactor)
-                        sanitizedKey to convertedValue
-                    } catch (e: Exception) {
-                        Timber.e(e, "Failed to convert value for field: $key from $unit to $baseUnit")
+                    if (unit.isNullOrBlank() || baseUnit.isNullOrBlank()) {
+                        Timber.w("Missing unit or base unit for field: $key, using raw value.")
                         sanitizedKey to numericValue
+                    } else {
+                        try {
+                            val convertedValue = convertToBaseUnit(numericValue, unit, baseUnit, conversionFactor)
+                            sanitizedKey to convertedValue
+                        } catch (e: Exception) {
+                            Timber.e(e, "Failed to convert value for field: $key from $unit to $baseUnit")
+                            sanitizedKey to numericValue
+                        }
                     }
                 }
             }
-        }.toMap()
+        }.toMap().toMutableMap()
+
+        state.multiSelectInputs.forEach { (key, selectedList) ->
+            val sanitizedKey = sanitize(key)
+            convertedInputs[sanitizedKey] = selectedList.joinToString(",")
+        }
+
+        state.repeatableInputs.forEach { (groupName, groupEntries) ->
+            groupEntries.forEachIndexed { index, entry ->
+                entry.forEach { (fieldName, value) ->
+                    val fullKey = "${groupName}_${index}_$fieldName"
+                    val sanitizedKey = sanitize(fullKey)
+                    val numericValue = value.toDoubleOrNull()
+                    if (numericValue != null) {
+                        convertedInputs[sanitizedKey] = numericValue
+                    }
+                }
+            }
+        }
+
+        return convertedInputs
     }
+
 
     private fun getInterpretation(result: Double): Interpretation? {
         return _uiState.value.calculatorDetail?.interpretations?.find { result >= it.min && result < it.max }

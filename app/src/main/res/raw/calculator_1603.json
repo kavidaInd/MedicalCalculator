@@ -1,0 +1,54 @@
+{
+  "id": 452,
+  "title": "Axial Length to IOL Power Calculator",
+  "category": 15,
+  "description": "## Axial Length to IOL Power Calculator\n\nThis tool estimates the required intraocular lens (IOL) power based on the axial length of the eye and the desired postoperative refraction. This calculator uses the **SRK/T formula**, which is widely used in cataract surgery.\n\n### **Formula Used:**\n**IOL Power = A - (B × Axial Length) - (C × Axial Length²)**\n\n> Where A, B, and C are constants that depend on the chosen IOL formula. Typically, these constants are provided by the lens manufacturer or ophthalmologist.",
+  "formula": "a_constant - (b_constant * axial_length) - (c_constant * (axial_length^2))",
+  "resultUnit": "Diopters (D)",
+  "fields": [
+    {
+      "name": "Axial Length",
+      "type": "number",
+      "unit": ["mm"],
+      "baseUnit": "mm"
+    },
+    {
+      "name": "A Constant",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    },
+    {
+      "name": "B Constant",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    },
+    {
+      "name": "C Constant",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 20,
+      "label": "Low Power IOL",
+      "color": "#FFD700"
+    },
+    {
+      "min": 20.1,
+      "max": 30,
+      "label": "Medium Power IOL",
+      "color": "#32CD32"
+    },
+    {
+      "min": 30.1,
+      "max": 50,
+      "label": "High Power IOL",
+      "color": "#FF6347"
+    }
+  ]
+}

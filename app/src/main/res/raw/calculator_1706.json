@@ -1,0 +1,90 @@
+{
+  "id": 505,
+  "title": "Sinusitis Severity Score",
+  "category": 18,
+  "description": "## Sinusitis Severity Score\n\nThe Sinusitis Severity Score (SSS) is a clinical tool used to evaluate the severity of sinusitis symptoms. It helps in assessing the intensity of symptoms such as nasal congestion, facial pain, and purulent nasal discharge, which are characteristic of sinusitis.",
+  "formula": "nasal_congestion + facial_pain + purulent_nasal_discharge + loss_of_sense_of_smell + fever",
+  "resultUnit": "Sinusitis Severity Score",
+  "fields": [
+    {
+      "name": "Nasal Congestion",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Facial Pain",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Purulent Nasal Discharge",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Loss of Sense of Smell",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Fever",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 5,
+      "label": "Mild Sinusitis",
+      "color": "#32CD32"
+    },
+    {
+      "min": 6,
+      "max": 10,
+      "label": "Moderate Sinusitis",
+      "color": "#FFD700"
+    },
+    {
+      "min": 11,
+      "max": 15,
+      "label": "Severe Sinusitis",
+      "color": "#FF6347"
+    }
+  ]
+}

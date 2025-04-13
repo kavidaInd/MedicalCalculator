@@ -1,0 +1,53 @@
+{
+  "id": 594,
+  "title": "CT Dose Index Calculator",
+  "category": 27,
+  "description": "## CT Dose Index Calculator\n\nEstimates the radiation dose delivered during a CT scan based on specific parameters. The CT dose index is a key factor in optimizing patient safety and minimizing radiation exposure.\n\n> ⚠️ Always follow local guidelines and consult with a radiologist for proper assessment and risk management.",
+  "formula": "ctdi_volume * scan_length * if(patient_size == 1, 1.5, if(patient_size == 2, 1, 0.8))",
+  "resultUnit": "mGy·cm",
+  "fields": [
+    {
+      "name": "CTDI Volume",
+      "type": "number",
+      "unit": ["mGy"],
+      "baseUnit": "mGy"
+    },
+    {
+      "name": "Scan Length",
+      "type": "number",
+      "unit": ["cm"],
+      "baseUnit": "cm"
+    },
+    {
+      "name": "Patient Size",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Large": 1,
+        "Medium": 2,
+        "Small": 3
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Dose (< 50 mGy·cm)",
+      "min": 0,
+      "max": 50,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Dose (50–100 mGy·cm)",
+      "min": 51,
+      "max": 100,
+      "color": "#FFC107"
+    },
+    {
+      "label": "High Dose (> 100 mGy·cm)",
+      "min": 101,
+      "max": 1000,
+      "color": "#F44336"
+    }
+  ]
+}

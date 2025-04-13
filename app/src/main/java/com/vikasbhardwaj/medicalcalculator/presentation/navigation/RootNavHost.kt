@@ -1,43 +1,30 @@
 package com.vikasbhardwaj.medicalcalculator.presentation.navigation
 
+import android.util.Log
 import android.widget.Toast
+import androidx.compose.animation.*
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
+import com.google.accompanist.navigation.animation.AnimatedNavHost
+import androidx.navigation.compose.composable
 import com.vikasbhardwaj.medicalcalculator.presentation.account.AccountScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.account.AccountViewModel
 import com.vikasbhardwaj.medicalcalculator.presentation.bookmark.BookmarkScreen
@@ -50,7 +37,7 @@ import com.vikasbhardwaj.medicalcalculator.presentation.util.findActivity
 import com.vikasbhardwaj.medicalcalculator.presentation.welcome.WelcomeScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.welcome.WelcomeViewModel
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalAnimationApi::class)
 @Composable
 fun RootNavHost(navController: NavHostController, startDestination: String) {
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
@@ -79,14 +66,19 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
     val titleMap = mapOf(
         Screens.Categories.route to "Medical Calculator",
         Screens.CalculatorList.route to "Calculators",
-        Screens.CalculatorDetail.route to "Calculator Detail",
         Screens.Account.route to "Account",
         Screens.Bookmark.route to "Bookmarks"
     )
 
-    // Ensure appBarTitle updates dynamically
     LaunchedEffect(currentRoute.value) {
-        appBarTitle = titleMap[currentRoute.value] ?: "Medical Calculator"
+        currentRoute.value?.let { route ->
+            Log.d("ScreenTracker", "Navigated to: $route")
+        }
+
+        if (!currentRoute.value.orEmpty().contains("calculator_detail_screen")) {
+            appBarTitle = titleMap[currentRoute.value] ?: "Medical Calculator"
+        }
+
         selectedItem = bottomNavItems.indexOfFirst { it.route == currentRoute.value }
             .takeIf { it != -1 } ?: 0
     }
@@ -102,7 +94,7 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                             }
                         } else {
-                            IconButton(onClick = { /* Handle menu or drawer */ }) {
+                            IconButton(onClick = { /* Menu action */ }) {
                                 Icon(Icons.Default.Menu, contentDescription = "Menu")
                             }
                         }
@@ -115,8 +107,13 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                 NavigationBar {
                     bottomNavItems.forEachIndexed { index, screen ->
                         NavigationBarItem(
-                            icon = { Icon(painter = painterResource(id = screen.icon), contentDescription = stringResource(id = screen.label)) },
-                            label = { Text(text = stringResource(id = screen.label)) },
+                            icon = {
+                                Icon(
+                                    painter = painterResource(id = screen.icon),
+                                    contentDescription = stringResource(id = screen.label)
+                                )
+                            },
+                            label = { Text(stringResource(id = screen.label)) },
                             selected = selectedItem == index,
                             onClick = {
                                 selectedItem = index
@@ -133,10 +130,14 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
         },
         contentWindowInsets = WindowInsets(0.dp)
     ) { innerPadding ->
-        NavHost(
+        AnimatedNavHost(
             navController = navController,
             startDestination = startDestination,
-            modifier = Modifier.padding(innerPadding)
+            modifier = Modifier.padding(innerPadding),
+            enterTransition = { fadeIn(tween(300)) + slideInHorizontally(tween(300)) },
+            exitTransition = { fadeOut(tween(300)) + slideOutHorizontally(tween(300)) },
+            popEnterTransition = { fadeIn(tween(300)) + slideInHorizontally(tween(300)) },
+            popExitTransition = { fadeOut(tween(300)) + slideOutHorizontally(tween(300)) }
         ) {
             composable(Screens.Welcome.route) {
                 val welcomeViewModel: WelcomeViewModel = hiltViewModel()

@@ -1,0 +1,52 @@
+{
+  "id": 597,
+  "title": "MRI Contrast Dosage Calculator",
+  "category": 29,
+  "description": "## MRI Contrast Dosage Calculator\n\nThis tool calculates the recommended dose of MRI contrast agent based on patient weight, age, and kidney function to optimize imaging while minimizing the risk of adverse reactions.\n\n> 🧑‍⚕️ Always consult with a healthcare provider to ensure safe and accurate dosing.",
+  "formula": "if(age < 18, weight * 0.1, if(renal_function == 1, weight * 0.2, weight * 0.15))",
+  "resultUnit": "Contrast Dose (mL)",
+  "fields": [
+    {
+      "name": "Patient Weight (kg)",
+      "type": "number",
+      "unit": ["kg"],
+      "baseUnit": "kg"
+    },
+    {
+      "name": "Patient Age (years)",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Renal Function",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Normal": 1,
+        "Impaired": 2
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Standard Dose (0.2 mL/kg)",
+      "min": 0,
+      "max": 1000,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Reduced Dose (0.15 mL/kg)",
+      "min": 1000,
+      "max": 1500,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Higher Dose (0.25 mL/kg)",
+      "min": 1500,
+      "max": 2000,
+      "color": "#F44336"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": 600,
+  "title": "Bone Age Assessment Tool",
+  "category": 30,
+  "description": "## Bone Age Assessment Tool\n\nThis tool estimates a patient's bone age based on X-ray images of the left hand and wrist, comparing skeletal maturity with standard reference data.\n\n> 🧑‍⚕️ This is a general estimation tool. Clinical assessment and comparison with standard reference data should be done for a more accurate diagnosis.",
+  "formula": "if(patient_sex == 1, bone_age_female_reference * 1.05, bone_age_male_reference * 1.05)",
+  "resultUnit": "Bone Age (years)",
+  "fields": [
+    {
+      "name": "Patient Sex",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Female": 1,
+        "Male": 2
+      }
+    },
+    {
+      "name": "Bone Age Reference (Female)",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Bone Age Reference (Male)",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal Bone Age (±1 year from chronological age)",
+      "min": 0,
+      "max": 1,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Advanced Bone Age (>1 year older than chronological age)",
+      "min": 1,
+      "max": 10,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Delayed Bone Age (>1 year younger than chronological age)",
+      "min": -10,
+      "max": -1,
+      "color": "#F44336"
+    }
+  ]
+}

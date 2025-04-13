@@ -1,0 +1,164 @@
+{
+  "id": 516,
+  "title": "MoCA Cognitive Assessment",
+  "category": 20,
+  "description": "## Montreal Cognitive Assessment (MoCA)\n\nThe MoCA is a brief screening tool for mild cognitive impairment. It assesses multiple cognitive domains including attention, memory, language, visuospatial skills, and executive functions.\n\n> 🧠 The maximum total score is 30. A score of 26 or above is considered normal.",
+  "formula": "alternating_trail_making + visuo_constructional_skills__cube_copy_ + visuo_constructional_skills__clock_drawing_ + naming + memory__immediate_recall_ + attention + sentence_repetition + verbal_fluency + abstraction + delayed_recall + orientation",
+  "resultUnit": "MoCA Score",
+  "fields": [
+    {
+      "name": "Alternating Trail Making",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "0 (Incorrect)": 0,
+        "1 (Correct)": 1
+      }
+    },
+    {
+      "name": "Visuo-Constructional Skills (Cube Copy)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "0": 0,
+        "1": 1
+      }
+    },
+    {
+      "name": "Visuo-Constructional Skills (Clock Drawing)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3
+      }
+    },
+    {
+      "name": "Naming",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3
+      }
+    },
+    {
+      "name": "Memory (Immediate Recall)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5
+      }
+    },
+    {
+      "name": "Attention",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6
+      }
+    },
+    {
+      "name": "Sentence Repetition",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "0": 0,
+        "1": 1,
+        "2": 2
+      }
+    },
+    {
+      "name": "Verbal Fluency",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "0": 0,
+        "1": 1
+      }
+    },
+    {
+      "name": "Abstraction",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "0": 0,
+        "1": 1,
+        "2": 2
+      }
+    },
+    {
+      "name": "Delayed Recall",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5
+      }
+    },
+    {
+      "name": "Orientation",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4,
+        "5": 5,
+        "6": 6
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 26,
+      "max": 30,
+      "label": "Normal Cognition",
+      "color": "#4CAF50"
+    },
+    {
+      "min": 18,
+      "max": 25,
+      "label": "Mild Cognitive Impairment",
+      "color": "#FFC107"
+    },
+    {
+      "min": 0,
+      "max": 17,
+      "label": "Possible Dementia",
+      "color": "#F44336"
+    }
+  ]
+}

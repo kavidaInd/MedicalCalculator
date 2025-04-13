@@ -1,0 +1,66 @@
+{
+  "id": 310,
+  "title": "Amniotic Fluid Index (AFI) Calculator",
+  "category": 18,
+  "description": "## Amniotic Fluid Index (AFI) Calculator\n\nThe AFI is calculated by summing the vertical depths (in cm) of the largest amniotic fluid pockets in all four uterine quadrants. It is used to assess amniotic fluid volume in pregnancy.\n\n### Interpretation Ranges:\n- **<5 cm**: Oligohydramnios (Low AFI)\n- **5–24 cm**: Normal\n- **>24 cm**: Polyhydramnios (High AFI)",
+  "formula": "quadrant_1 + quadrant_2 + quadrant_3 + quadrant_4",
+  "resultUnit": "AFI (cm)",
+  "fields": [
+    {
+      "name": "Quadrant 1",
+      "type": "number",
+      "unit": ["cm"],
+      "baseUnit": "cm",
+      "min": 0,
+      "max": 30,
+      "hint": "Vertical pocket depth in upper left quadrant"
+    },
+    {
+      "name": "Quadrant 2",
+      "type": "number",
+      "unit": ["cm"],
+      "baseUnit": "cm",
+      "min": 0,
+      "max": 30,
+      "hint": "Vertical pocket depth in upper right quadrant"
+    },
+    {
+      "name": "Quadrant 3",
+      "type": "number",
+      "unit": ["cm"],
+      "baseUnit": "cm",
+      "min": 0,
+      "max": 30,
+      "hint": "Vertical pocket depth in lower left quadrant"
+    },
+    {
+      "name": "Quadrant 4",
+      "type": "number",
+      "unit": ["cm"],
+      "baseUnit": "cm",
+      "min": 0,
+      "max": 30,
+      "hint": "Vertical pocket depth in lower right quadrant"
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 4.9,
+      "label": "Oligohydramnios",
+      "color": "#FF6347"
+    },
+    {
+      "min": 5,
+      "max": 24,
+      "label": "Normal AFI",
+      "color": "#32CD32"
+    },
+    {
+      "min": 24.1,
+      "max": 50,
+      "label": "Polyhydramnios",
+      "color": "#1E90FF"
+    }
+  ]
+}

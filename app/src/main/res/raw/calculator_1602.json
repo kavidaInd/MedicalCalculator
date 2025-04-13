@@ -1,0 +1,49 @@
+{
+  "id": 451,
+  "title": "Visual Acuity Conversion",
+  "category": 15,
+  "description": "## Visual Acuity Conversion\n\nThis tool allows conversion between common **visual acuity notations** including **Snellen (fractional), Decimal, and LogMAR**.\n\n> 🔁 Converts between: \n- **Snellen (e.g., 20/20)**\n- **Decimal (e.g., 1.0)**\n- **LogMAR (e.g., 0.0)**\n\nNote: Lower LogMAR values indicate better visual acuity.",
+  "formula": "1 / (10^log10(snellen_denominator / snellen_numerator))",
+  "resultUnit": "LogMAR & Decimal",
+  "fields": [
+    {
+      "name": "Snellen Numerator",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "default": 20
+    },
+    {
+      "name": "Snellen Denominator",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    }
+  ],
+  "interpretations": [
+    {
+      "min": -0.2,
+      "max": 0.1,
+      "label": "Excellent Vision",
+      "color": "#32CD32"
+    },
+    {
+      "min": 0.2,
+      "max": 0.5,
+      "label": "Good Vision",
+      "color": "#FFD700"
+    },
+    {
+      "min": 0.6,
+      "max": 1.0,
+      "label": "Moderate Visual Impairment",
+      "color": "#FFA500"
+    },
+    {
+      "min": 1.1,
+      "max": 2.0,
+      "label": "Severe Visual Impairment",
+      "color": "#FF6347"
+    }
+  ]
+}

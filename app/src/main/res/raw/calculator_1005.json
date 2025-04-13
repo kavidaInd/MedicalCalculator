@@ -1,0 +1,132 @@
+{
+  "id": 199,
+  "title": "FRAX Score Calculator",
+  "category": 9,
+  "description": "## FRAX Score Calculator\n\nThe FRAX tool estimates a patient's 10-year probability of fracture due to osteoporosis. It incorporates clinical risk factors and optionally femoral neck BMD to assess risk for:\n\n- Major osteoporotic fractures (hip, spine, forearm, shoulder)\n- Hip fractures\n\nThe FRAX algorithm is age- and sex-specific, and can be used with or without BMD.\n\n**Note**: The exact FRAX algorithm is complex and country-specific. This simplified version uses weighted scoring to approximate risk.\n\n### Interpretation (10-year probability):\n- **<10%**: Low risk\n- **10–20%**: Moderate risk\n- **>20%**: High risk",
+  "formula": "5 * prior_fracture + 4 * parental_hip_fracture + 6 * smoking + 4 * glucocorticoids + 5 * rheumatoid_arthritis + 4 * secondary_osteoporosis + 3 * alcohol__3__units_day_ + (age * 0.1) + (10 - bmi) + if(bmd_data_used == 1, -5, 0)",
+  "resultUnit": "Approximate Risk Score",
+  "fields": [
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Sex",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Male": 1,
+        "Female": 0
+      }
+    },
+    {
+      "name": "BMI",
+      "type": "number",
+      "unit": ["kg/m²"],
+      "baseUnit": "kg/m²"
+    },
+    {
+      "name": "Prior Fracture",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Parental Hip Fracture",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Smoking",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Glucocorticoids",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Rheumatoid Arthritis",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Secondary Osteoporosis",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Alcohol (3+ units/day)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "BMD Data Used",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes (with BMD)": 1,
+        "No (without BMD)": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk",
+      "min": 0,
+      "max": 10,
+      "color": "#90ee90"
+    },
+    {
+      "label": "Moderate Risk",
+      "min": 10.01,
+      "max": 20,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Risk",
+      "min": 20.01,
+      "max": 100,
+      "color": "#FF6347"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": 196,
+  "title": "SLEDAI Calculator",
+  "category": 9,
+  "description": "## SLEDAI (Systemic Lupus Erythematosus Disease Activity Index) Calculator\n\nThe SLEDAI is a validated scoring system for assessing disease activity in patients with SLE. It assigns weighted scores to 24 clinical and laboratory variables assessed over the past 10 days. Higher scores indicate greater disease activity.\n\n### Scoring System:\nEach item has a defined weight:\n- Seizure, Psychosis, Organic brain syndrome, Visual disturbance, Cranial nerve disorder, Lupus headache, CVA: **8 points each**\n- Vasculitis: **8 points**\n- Arthritis, Myositis: **4 points**\n- Urinary casts, Hematuria, Proteinuria, Pyuria: **4 points each**\n- Rash, Alopecia, Mucosal ulcers, Pleurisy, Pericarditis, Low complement, Increased DNA binding: **2 points each**\n- Fever, Thrombocytopenia, Leukopenia: **1 point each**\n\n### Interpretation:\n- **0**: No activity\n- **1–5**: Mild activity\n- **6–10**: Moderate activity\n- **11–19**: High activity\n- **≥20**: Very high activity",
+  "formula": "if(seizure == 1, 8, 0) + if(psychosis == 1, 8, 0) + if(organic_brain_syndrome == 1, 8, 0) + if(visual_disturbance == 1, 8, 0) + if(cranial_nerve_disorder == 1, 8, 0) + if(lupus_headache == 1, 8, 0) + if(cva == 1, 8, 0) + if(vasculitis == 1, 8, 0) + if(arthritis == 1, 4, 0) + if(myositis == 1, 4, 0) + if(urinary_casts == 1, 4, 0) + if(hematuria == 1, 4, 0) + if(proteinuria == 1, 4, 0) + if(pyuria == 1, 4, 0) + if(rash == 1, 2, 0) + if(alopecia == 1, 2, 0) + if(mucosal_ulcers == 1, 2, 0) + if(pleurisy == 1, 2, 0) + if(pericarditis == 1, 2, 0) + if(low_complement == 1, 2, 0) + if(increased_dna_binding == 1, 2, 0) + if(fever == 1, 1, 0) + if(thrombocytopenia == 1, 1, 0) + if(leukopenia == 1, 1, 0)",
+  "resultUnit": "SLEDAI Score",
+  "fields": [
+    { "name": "Seizure", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Psychosis", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Organic Brain Syndrome", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Visual Disturbance", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Cranial Nerve Disorder", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Lupus Headache", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "CVA", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Vasculitis", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Arthritis", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Myositis", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Urinary Casts", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Hematuria", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Proteinuria", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Pyuria", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Rash", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Alopecia", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Mucosal Ulcers", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Pleurisy", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Pericarditis", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Low Complement", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Increased DNA Binding", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Fever", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Thrombocytopenia", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } },
+    { "name": "Leukopenia", "type": "select", "unit": ["no_unit"], "baseUnit": "no_unit", "optionsValue": { "Yes": 1, "No": 0 } }
+  ],
+  "interpretations": [
+    { "label": "No Activity", "min": 0, "max": 0, "color": "#90EE90" },
+    { "label": "Mild Activity (1–5)", "min": 1, "max": 5, "color": "#FFFF99" },
+    { "label": "Moderate Activity (6–10)", "min": 6, "max": 10, "color": "#FFD700" },
+    { "label": "High Activity (11–19)", "min": 11, "max": 19, "color": "#FFA500" },
+    { "label": "Very High Activity (≥20)", "min": 20, "max": 1000, "color": "#FF6347" }
+  ]
+}

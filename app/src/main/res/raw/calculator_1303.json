@@ -1,0 +1,50 @@
+{
+  "id": 423,
+  "title": "Body Surface Area (BSA) Calculator",
+  "category": 7,
+  "description": "## Body Surface Area (BSA) Calculator\n\nThis calculator estimates **Body Surface Area (BSA)**, which is used in clinical dosing (e.g., chemotherapy, pediatric dosing). It uses the **Mosteller formula**:\n\n### **Formula:**\n**BSA (m²) = √[(Height(cm) × Weight(kg)) / 3600]**\n\n> 🧮 Widely used for simplicity and reasonable accuracy.",
+  "formula": "sqrt((height * weight) / 3600)",
+  "resultUnit": "m²",
+  "fields": [
+    {
+      "name": "Height",
+      "type": "number",
+      "unit": ["cm", "inch"],
+      "baseUnit": "cm",
+      "conversionFactor": {
+        "cm": 1,
+        "inch": 2.54
+      }
+    },
+    {
+      "name": "Weight",
+      "type": "number",
+      "unit": ["kg", "lb"],
+      "baseUnit": "kg",
+      "conversionFactor": {
+        "kg": 1,
+        "lb": 0.453592
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Typical Adult BSA (1.6 – 2.2 m²)",
+      "min": 1.6,
+      "max": 2.2,
+      "color": "#2196F3"
+    },
+    {
+      "label": "Low BSA (< 1.6 m²)",
+      "min": 0,
+      "max": 1.59,
+      "color": "#FFC107"
+    },
+    {
+      "label": "High BSA (> 2.2 m²)",
+      "min": 2.21,
+      "max": 3.5,
+      "color": "#F44336"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": 507,
+  "title": "Nasal Obstruction Symptom Evaluation (NOSE) Score",
+  "category": 18,
+  "description": "## Nasal Obstruction Symptom Evaluation (NOSE) Score\n\nThe NOSE score is a self-assessment tool used to evaluate the severity of nasal obstruction symptoms. It assesses the impact of nasal blockage on quality of life, based on five key symptoms.",
+  "formula": "nasal_congestion_or_blockage + nasal_discharge__mucus_ + sense_of_smell + cough_or_throat_clearing + difficulty_breathing_through_nose_during_physical_activity",
+  "resultUnit": "NOSE Score",
+  "fields": [
+    {
+      "name": "Nasal Congestion or Blockage",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Nasal Discharge (mucus)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Sense of Smell",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Normal": 0,
+        "Mildly Impaired": 1,
+        "Moderately Impaired": 2,
+        "Severely Impaired": 3
+      }
+    },
+    {
+      "name": "Cough or Throat Clearing",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Difficulty Breathing Through Nose During Physical Activity",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 4,
+      "label": "Minimal Nasal Obstruction",
+      "color": "#32CD32"
+    },
+    {
+      "min": 5,
+      "max": 9,
+      "label": "Mild Nasal Obstruction",
+      "color": "#FFD700"
+    },
+    {
+      "min": 10,
+      "max": 14,
+      "label": "Moderate Nasal Obstruction",
+      "color": "#FF6347"
+    },
+    {
+      "min": 15,
+      "max": 18,
+      "label": "Severe Nasal Obstruction",
+      "color": "#FF0000"
+    }
+  ]
+}

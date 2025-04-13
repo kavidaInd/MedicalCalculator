@@ -1,0 +1,70 @@
+{
+  "id": 437,
+  "title": "GFR Estimation Calculator",
+  "category": 5,
+  "description": "## GFR Estimation Calculator\n\nEstimate the Glomerular Filtration Rate (GFR) using the CKD-EPI 2021 Creatinine Equation. This is used to assess kidney function and stage chronic kidney disease (CKD).\n\n**Formula (CKD-EPI 2021 Creatinine):**\n\nGFR = 142 × min(Scr/κ, 1)^α × max(Scr/κ, 1)^–1.200 × 0.9938^Age × [1.012 if female]\n\nWhere:\n- Scr: Serum Creatinine (mg/dL)\n- κ = 0.7 for females, 0.9 for males\n- α = –0.241 for females, –0.302 for males",
+  "formula": "if(sex == 'female', 142 * pow(min(serum_creatinine / 0.7, 1), -0.241) * pow(max(serum_creatinine / 0.7, 1), -1.200) * pow(0.9938, age) * 1.012, 142 * pow(min(serum_creatinine / 0.9, 1), -0.302) * pow(max(serum_creatinine / 0.9, 1), -1.200) * pow(0.9938, age))",
+  "resultUnit": "mL/min/1.73 m²",
+  "fields": [
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Sex",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Male": "male",
+        "Female": "female"
+      }
+    },
+    {
+      "name": "Serum Creatinine",
+      "type": "number",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Stage 1 (Normal or High GFR)",
+      "min": 90,
+      "max": 200,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Stage 2 (Mild Decrease)",
+      "min": 60,
+      "max": 89,
+      "color": "#CDDC39"
+    },
+    {
+      "label": "Stage 3a (Mild-Moderate Decrease)",
+      "min": 45,
+      "max": 59,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Stage 3b (Moderate-Severe Decrease)",
+      "min": 30,
+      "max": 44,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Stage 4 (Severe Decrease)",
+      "min": 15,
+      "max": 29,
+      "color": "#FF5722"
+    },
+    {
+      "label": "Stage 5 (Kidney Failure)",
+      "min": 0,
+      "max": 14,
+      "color": "#F44336"
+    }
+  ]
+}

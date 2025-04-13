@@ -1,0 +1,90 @@
+{
+  "id": 192,
+  "title": "Malaria Diagnosis Support Tool",
+  "category": 7,
+  "description": "## Malaria Diagnosis Support Tool\n\nThis tool helps estimate the likelihood of malaria based on clinical presentation and recent travel or exposure history. It is designed to aid in decision-making for ordering diagnostic tests (e.g., thick/thin smear, RDT) and initiating treatment. This is not a diagnostic test.\n\n### Parameters Considered:\n- Fever\n- Travel to malaria-endemic areas\n- Chills and rigors\n- Headache and body aches\n- Nausea or vomiting\n- Splenomegaly\n\n> **Clinical Note:** A high score should prompt immediate malaria testing and empiric treatment depending on the local protocol.",
+  "formula": "if(fever == 1, 2, 0) + if(travel_to_endemic_area == 1, 3, 0) + if(chills == 1, 1, 0) + if(headache == 1, 1, 0) + if(nausea_vomiting == 1, 1, 0) + if(splenomegaly == 1, 2, 0)",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Fever",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Travel to Endemic Area",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Chills",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Headache",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Nausea/Vomiting",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Splenomegaly",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (0–2 points)",
+      "min": 0,
+      "max": 2,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Moderate Risk (3–5 points)",
+      "min": 3,
+      "max": 5,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Risk (6+ points)",
+      "min": 6,
+      "max": 100,
+      "color": "#FF6347"
+    }
+  ]
+}

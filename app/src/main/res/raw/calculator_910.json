@@ -1,0 +1,84 @@
+{
+  "id": 194,
+  "title": "Antibiotic Stewardship Guide",
+  "category": 7,
+  "description": "## Antibiotic Stewardship Guide\n\nThis clinical decision support tool assists in rational antibiotic prescribing by considering infection site, culture availability, clinical severity, and likelihood of bacterial infection. Designed to promote appropriate antibiotic use, reduce resistance, and improve patient outcomes.\n\n### Parameters Considered:\n- Presence of Fever\n- Site of Infection\n- Diagnostic Support (e.g., positive cultures)\n- Severity of Illness\n- History of Recent Antibiotic Use\n\n> Always consider local antibiogram and resistance patterns before initiating therapy.",
+  "formula": "if(fever == 1, 1, 0) + if(site_of_infection == 1 || site_of_infection == 2 || site_of_infection == 3, 1, 0) + if(culture_result == 1, 2, 0) + if(severity_of_illness == 2, 2, if(severity_of_illness == 1, 1, 0)) + if(recent_antibiotic_use__past_90_days_ == 1, -1, 0)",
+  "resultUnit": "Stewardship Score",
+  "fields": [
+    {
+      "name": "Fever",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Site of Infection",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Respiratory": 1,
+        "Urinary": 2,
+        "Skin/Soft Tissue": 3,
+        "Other/Unknown": 4,
+        "None": 0
+      }
+    },
+    {
+      "name": "Culture Result",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Positive": 1,
+        "Pending/Not Done": 0
+      }
+    },
+    {
+      "name": "Severity of Illness",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Mild": 0,
+        "Moderate": 1,
+        "Severe": 2
+      }
+    },
+    {
+      "name": "Recent Antibiotic Use (past 90 days)",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Antibiotics Likely Not Needed (Score ≤ 1)",
+      "min": -5,
+      "max": 1,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Consider Antibiotics (Score 2–3)",
+      "min": 2,
+      "max": 3,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Empirical Antibiotics Recommended (Score ≥ 4)",
+      "min": 4,
+      "max": 10,
+      "color": "#FF6347"
+    }
+  ]
+}

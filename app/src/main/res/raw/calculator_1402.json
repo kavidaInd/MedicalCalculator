@@ -1,0 +1,54 @@
+{
+  "id": 432,
+  "title": "Prostate Volume Calculator",
+  "category": 5,
+  "description": "## Prostate Volume Calculator\n\nThis calculator estimates the volume of the prostate using ultrasound dimensions with the ellipsoid formula:\n\n### **Volume = Width × Height × Length × 0.52**\n\nMeasurements should be taken in the transverse, anteroposterior, and longitudinal planes.\n\n> 🧠 Useful for assessing benign prostatic hyperplasia (BPH), guiding PSA density calculations, and determining treatment options.",
+  "formula": "width__transverse_ * height__anteroposterior_ * length__longitudinal_ * 0.52",
+  "resultUnit": "mL",
+  "fields": [
+    {
+      "name": "Width (Transverse)",
+      "type": "number",
+      "unit": ["cm"],
+      "baseUnit": "cm"
+    },
+    {
+      "name": "Height (Anteroposterior)",
+      "type": "number",
+      "unit": ["cm"],
+      "baseUnit": "cm"
+    },
+    {
+      "name": "Length (Longitudinal)",
+      "type": "number",
+      "unit": ["cm"],
+      "baseUnit": "cm"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal Prostate Volume (≤30 mL)",
+      "min": 0,
+      "max": 30,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Mild Enlargement (31–50 mL)",
+      "min": 31,
+      "max": 50,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Moderate Enlargement (51–80 mL)",
+      "min": 51,
+      "max": 80,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Severe Enlargement (>80 mL)",
+      "min": 81,
+      "max": 200,
+      "color": "#F44336"
+    }
+  ]
+}

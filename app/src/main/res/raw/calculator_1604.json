@@ -1,0 +1,55 @@
+{
+  "id": 453,
+  "title": "Retinal Detachment Risk Calculator",
+  "category": 15,
+  "description": "## Retinal Detachment Risk Calculator\n\nThis tool helps assess the risk of retinal detachment based on established risk factors such as **age**, **family history**, **previous eye injury**, and **myopia**. The calculation is based on clinical data and helps identify individuals at higher risk who may benefit from closer monitoring.",
+  "formula": "(age + myopia_severity + previous_eye_injury + family_history_of_retinal_detachment)",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Myopia Severity",
+      "type": "select",
+      "optionsValue": {
+        "Mild (-0.25 to -3.00 diopters)": 1,
+        "Moderate (-3.01 to -6.00 diopters)": 2,
+        "High (>-6.00 diopters)": 3
+      }
+    },
+    {
+      "name": "Previous Eye Injury",
+      "type": "switch",
+      "optionsValue": { "true": 2, "false": 0 }
+    },
+    {
+      "name": "Family History of Retinal Detachment",
+      "type": "switch",
+      "optionsValue": { "true": 3, "false": 0 }
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 4,
+      "label": "Low Risk",
+      "color": "#32CD32"
+    },
+    {
+      "min": 5,
+      "max": 7,
+      "label": "Moderate Risk",
+      "color": "#FFD700"
+    },
+    {
+      "min": 8,
+      "max": 12,
+      "label": "High Risk",
+      "color": "#FF6347"
+    }
+  ]
+}

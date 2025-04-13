@@ -1,0 +1,73 @@
+{
+  "id": 192,
+  "title": "Cancer Recurrence Risk Estimator",
+  "category": 9,
+  "description": "## Cancer Recurrence Risk Estimator\n\nThis tool provides an estimated risk of cancer recurrence based on commonly recognized prognostic factors used across various cancer types.\n\n### **Inputs Considered:**\n- Tumor size\n- Lymph node involvement\n- Tumor grade\n- Surgical margin status\n- Presence of lymphovascular invasion\n\nThe scoring system assigns weighted values to each factor based on their known contribution to recurrence risk. While simplified, this model helps clinicians and patients have an informed discussion on recurrence probability.\n\n> ⚠️ **Disclaimer:** This estimator is **not cancer-type-specific** and is intended for **educational purposes**. For clinical use, validated recurrence tools specific to cancer type (e.g., Oncotype DX for breast cancer) should be used.",
+  "formula": "if(tumor_size > 5, 2, if(tumor_size >= 2, 1, 0)) + if(positive_lymph_nodes >= 4, 2, if(positive_lymph_nodes >= 1, 1, 0)) + if(tumor_grade == 3, 2, if(tumor_grade == 2, 1, 0)) + if(surgical_margin_involved == 1, 2, 0) + if(lymphovascular_invasion == 1, 2, 0)",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Tumor Size",
+      "unit": ["cm"],
+      "baseUnit": "cm",
+      "type": "number"
+    },
+    {
+      "name": "Positive Lymph Nodes",
+      "unit": ["count"],
+      "baseUnit": "count",
+      "type": "number"
+    },
+    {
+      "name": "Tumor Grade",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Grade 1 (Well Differentiated)": 1,
+        "Grade 2 (Moderately Differentiated)": 2,
+        "Grade 3 (Poorly Differentiated)": 3
+      }
+    },
+    {
+      "name": "Surgical Margin Involved",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Lymphovascular Invasion",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Absent": 0,
+        "Present": 1
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (0–2 points)",
+      "min": 0,
+      "max": 3,
+      "color": "#32CD32"
+    },
+    {
+      "label": "Intermediate Risk (3–5 points)",
+      "min": 3,
+      "max": 6,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Risk (6–8 points)",
+      "min": 6,
+      "max": 8,
+      "color": "#FF4500"
+    }
+  ]
+}

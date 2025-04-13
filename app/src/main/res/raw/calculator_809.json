@@ -1,0 +1,83 @@
+{
+  "id": 191,
+  "title": "Lymphoma Prognosis Calculator",
+  "category": 9,
+  "description": "## Lymphoma Prognosis Calculator\n\nThis calculator estimates the prognosis of a patient diagnosed with **Non-Hodgkin or Hodgkin Lymphoma** based on known risk factors. The score is modeled after the **International Prognostic Index (IPI)** for aggressive Non-Hodgkin Lymphoma and considers key prognostic indicators:\n\n### **Inputs Considered:**\n- Age > 60 years\n- Serum LDH levels\n- ECOG performance status\n- Ann Arbor Stage\n- Extranodal involvement\n\nEach risk factor contributes 1 point. The total score stratifies patients into different risk categories, which correlate with estimated overall survival.\n\n> ⚠️ This tool is for **educational purposes** and should not replace clinical judgment or formal prognostic scoring systems.",
+  "formula": "if(age > 60, 1, 0) + if(ldh_elevated == 1, 1, 0) + if(ecog_performance_status >= 2, 1, 0) + if(ann_arbor_stage >= 3, 1, 0) + if(number_of_extranodal_sites >= 2, 1, 0)",
+  "resultUnit": "Prognostic Score",
+  "fields": [
+    {
+      "name": "Age",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "type": "number"
+    },
+    {
+      "name": "LDH Elevated",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "ECOG Performance Status",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3,
+        "4": 4
+      }
+    },
+    {
+      "name": "Ann Arbor Stage",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Stage I": 1,
+        "Stage II": 2,
+        "Stage III": 3,
+        "Stage IV": 4
+      }
+    },
+    {
+      "name": "Number of Extranodal Sites",
+      "unit": ["count"],
+      "baseUnit": "count",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (0–1 points)",
+      "min": 0,
+      "max": 2,
+      "color": "#32CD32"
+    },
+    {
+      "label": "Low-Intermediate Risk (2 points)",
+      "min": 2,
+      "max": 3,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High-Intermediate Risk (3 points)",
+      "min": 3,
+      "max": 4,
+      "color": "#FFA500"
+    },
+    {
+      "label": "High Risk (4–5 points)",
+      "min": 4,
+      "max": 6,
+      "color": "#FF4500"
+    }
+  ]
+}

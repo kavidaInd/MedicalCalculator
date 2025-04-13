@@ -1,0 +1,102 @@
+{
+  "id": 430,
+  "title": "Erythema Nodosum Severity Score",
+  "category": 17,
+  "description": "## Erythema Nodosum Severity Score\n\nThis tool helps clinicians assess the severity of **Erythema Nodosum (EN)** based on clinical parameters.\n\n### **Scoring Criteria (each parameter is scored 0–3):**\n- Number of Lesions\n- Size of Lesions\n- Pain Severity\n- Duration\n- Recurrence\n- Systemic Symptoms (e.g., fever, malaise)\n\n**Total Score = Sum of all component scores (0–18)**",
+  "formula": "number_of_lesions + size_of_lesions + pain_severity + duration + recurrence + systemic_symptoms",
+  "resultUnit": "Severity Score",
+  "fields": [
+    {
+      "name": "Number of Lesions",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "1–3": 1,
+        "4–6": 2,
+        ">6": 3
+      }
+    },
+    {
+      "name": "Size of Lesions",
+      "type": "select",
+      "unit": ["cm"],
+      "baseUnit": "cm",
+      "optionsValue": {
+        "<1 cm": 0,
+        "1–3 cm": 1,
+        "3–5 cm": 2,
+        ">5 cm": 3
+      }
+    },
+    {
+      "name": "Pain Severity",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Duration",
+      "type": "select",
+      "unit": ["days"],
+      "baseUnit": "days",
+      "optionsValue": {
+        "<3 days": 0,
+        "3–7 days": 1,
+        "8–14 days": 2,
+        ">14 days": 3
+      }
+    },
+    {
+      "name": "Recurrence",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "First episode": 0,
+        "1 prior episode": 1,
+        "2–3 prior episodes": 2,
+        ">3 episodes": 3
+      }
+    },
+    {
+      "name": "Systemic Symptoms",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild (e.g., fatigue)": 1,
+        "Moderate (e.g., fever <38°C)": 2,
+        "Severe (fever ≥38°C, malaise, arthralgia)": 3
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Mild Severity (0–5)",
+      "min": 0,
+      "max": 5,
+      "color": "#8BC34A"
+    },
+    {
+      "label": "Moderate Severity (6–11)",
+      "min": 6,
+      "max": 11,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Severe (12–18)",
+      "min": 12,
+      "max": 18,
+      "color": "#F44336"
+    }
+  ]
+}

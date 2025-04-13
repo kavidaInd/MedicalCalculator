@@ -1,0 +1,100 @@
+{
+  "id": 539,
+  "title": "Hernia Risk Assessment Calculator",
+  "category": 23,
+  "description": "## Hernia Risk Assessment Calculator\n\nEstimates the risk of developing a postoperative hernia based on clinical and surgical factors.\n\n> 🧮 Higher total scores indicate increased risk for hernia formation.",
+  "formula": "age___60_years + bmi___30__obese_ + smoker + diabetes + prior_abdominal_surgery + wound_infection + emergency_surgery",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Age > 60 years",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "BMI > 30 (Obese)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Smoker",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Diabetes",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Prior abdominal surgery",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Wound infection",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 2
+      }
+    },
+    {
+      "name": "Emergency surgery",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 2
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low risk (0–2)",
+      "min": 0,
+      "max": 2,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate risk (3–4)",
+      "min": 3,
+      "max": 4,
+      "color": "#FFC107"
+    },
+    {
+      "label": "High risk (5–8)",
+      "min": 5,
+      "max": 8,
+      "color": "#F44336"
+    }
+  ]
+}

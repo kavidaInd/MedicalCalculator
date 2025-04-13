@@ -1,0 +1,66 @@
+{
+  "id": 592,
+  "title": "Anastomotic Leak Risk Calculator",
+  "category": 26,
+  "description": "## Anastomotic Leak Risk Calculator\n\nEstimates the risk of postoperative anastomotic leak after gastrointestinal surgery based on clinical risk factors. This helps guide preoperative planning and monitoring.\n\n> ⚠️ This is an estimation tool and should be used alongside clinical judgment.",
+  "formula": "if(age > 65, 2, 0) + if(male, 1, 0) + if(serum_albumin < 3.5, 2, 0) + if(smoking, 1, 0) + if(emergency_surgery, 2, 0) + if(diabetes, 1, 0)",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Male",
+      "type": "switch",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    },
+    {
+      "name": "Serum Albumin",
+      "type": "number",
+      "unit": ["g/dL"],
+      "baseUnit": "g/dL"
+    },
+    {
+      "name": "Smoking",
+      "type": "switch",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    },
+    {
+      "name": "Emergency Surgery",
+      "type": "switch",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    },
+    {
+      "name": "Diabetes",
+      "type": "switch",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low risk (0–2)",
+      "min": 0,
+      "max": 2,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate risk (3–5)",
+      "min": 3,
+      "max": 5,
+      "color": "#FFC107"
+    },
+    {
+      "label": "High risk (6+)",
+      "min": 6,
+      "max": 99,
+      "color": "#F44336"
+    }
+  ]
+}

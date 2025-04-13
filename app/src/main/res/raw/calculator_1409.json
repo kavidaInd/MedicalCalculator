@@ -1,0 +1,71 @@
+{
+  "id": 439,
+  "title": "Bladder Cancer Risk Calculator",
+  "category": 5,
+  "description": "## Bladder Cancer Risk Calculator\n\nThis tool estimates the risk of developing bladder cancer based on common clinical risk factors. It is intended for **screening and risk stratification**, not for diagnostic purposes.\n\n### **Risk Factors Considered:**\n- Age\n- Smoking status\n- Occupational exposure\n- Family history of bladder cancer\n- History of hematuria (blood in urine)\n\nEach factor contributes to a cumulative risk score.",
+  "formula": "age + smoking_score + occupation_exposure + family_history + hematuria",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Smoking Status",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Never Smoked": 0,
+        "Former Smoker": 1,
+        "Current Smoker": 2
+      }
+    },
+    {
+      "name": "Occupational Exposure (Aromatic Amines, Dyes, etc.)",
+      "type": "switch",
+      "optionsValue": {
+        "true": 2,
+        "false": 0
+      }
+    },
+    {
+      "name": "Family History of Bladder Cancer",
+      "type": "switch",
+      "optionsValue": {
+        "true": 1,
+        "false": 0
+      }
+    },
+    {
+      "name": "History of Hematuria",
+      "type": "switch",
+      "optionsValue": {
+        "true": 2,
+        "false": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk",
+      "min": 0,
+      "max": 2,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Risk",
+      "min": 3,
+      "max": 5,
+      "color": "#FFC107"
+    },
+    {
+      "label": "High Risk",
+      "min": 6,
+      "max": 10,
+      "color": "#F44336"
+    }
+  ]
+}

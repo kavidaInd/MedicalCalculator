@@ -1,0 +1,88 @@
+{
+  "id": 193,
+  "title": "Bishop Score Calculator",
+  "category": 10,
+  "description": "## Bishop Score Calculator\n\nThe Bishop Score is used to assess the readiness of the cervix for labor and the likelihood of spontaneous labor or need for induction.\n\n### **Inputs Considered:**\n- **Cervical Dilation**\n- **Cervical Effacement**\n- **Fetal Station**\n- **Cervical Consistency**\n- **Cervical Position**\n\nEach parameter is scored from 0 to 2 or 3, and the total score determines cervical favorability.",
+  "formula": "cervical_dilation + cervical_effacement + fetal_station + cervical_consistency + cervical_position",
+  "resultUnit": "points",
+  "fields": [
+    {
+      "name": "Cervical Dilation",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Closed": 0,
+        "1-2 cm": 1,
+        "3-4 cm": 2,
+        "≥5 cm": 3
+      }
+    },
+    {
+      "name": "Cervical Effacement",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "0-30%": 0,
+        "40-50%": 1,
+        "60-70%": 2,
+        "≥80%": 3
+      }
+    },
+    {
+      "name": "Fetal Station",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "-3": 0,
+        "-2": 1,
+        "-1 or 0": 2,
+        "+1 or +2": 3
+      }
+    },
+    {
+      "name": "Cervical Consistency",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Firm": 0,
+        "Medium": 1,
+        "Soft": 2
+      }
+    },
+    {
+      "name": "Cervical Position",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Posterior": 0,
+        "Mid-position": 1,
+        "Anterior": 2
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Unfavorable (Score < 5)",
+      "min": 0,
+      "max": 4,
+      "color": "#FF6347"
+    },
+    {
+      "label": "Intermediate (Score 5–7)",
+      "min": 5,
+      "max": 7,
+      "color": "#FFA500"
+    },
+    {
+      "label": "Favorable (Score ≥ 8)",
+      "min": 8,
+      "max": 13,
+      "color": "#32CD32"
+    }
+  ]
+}

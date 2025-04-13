@@ -3,19 +3,23 @@ package com.vikasbhardwaj.medicalcalculator.presentation.categories
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.grid.*
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.vikasbhardwaj.medicalcalculator.R
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Calculator
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Category
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @Composable
 fun CategoriesScreen(
@@ -24,66 +28,56 @@ fun CategoriesScreen(
     viewModel: CategoriesViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsState()
-    val searchQuery = remember { mutableStateOf("") }
+    var searchQuery by remember { mutableStateOf(TextFieldValue("")) }
+    val coroutineScope = rememberCoroutineScope()
 
-    val displayedCalculators = if (searchQuery.value.isBlank()) {
-        emptyList()
-    } else {
-        uiState.searchedCalculators
+    // Debounced Search
+    LaunchedEffect(searchQuery.text) {
+        if (searchQuery.text.isBlank()) {
+            viewModel.clearSearch()
+        } else {
+            delay(300) // debounce
+            viewModel.searchCalculators(searchQuery.text)
+        }
     }
 
+    val displayedCalculators = if (searchQuery.text.isBlank()) emptyList() else uiState.searchedCalculators
+
     Column(modifier = Modifier.fillMaxSize()) {
-        TextField(
-            value = searchQuery.value,
-            onValueChange = {
-                searchQuery.value = it
-                if (it.isNotBlank()) {
-                    viewModel.searchCalculators(it)
-                } else {
-                    viewModel.clearSearch() // Clear results when search is empty
-                }
-            },
+        OutlinedTextField(
+            value = searchQuery,
+            onValueChange = { searchQuery = it },
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(12.dp),
-            placeholder = { Text(text = "Search calculators...") }
+            placeholder = { Text(stringResource(R.string.search_placeholder)) },
+            singleLine = true
         )
 
         when {
             uiState.isLoading -> {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
-                }
+                LoadingView()
             }
+
             uiState.errorMessage != null -> {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(text = stringResource(R.string.server_error))
-                }
+                ErrorView(message = stringResource(R.string.server_error))
             }
-            searchQuery.value.isNotBlank() && displayedCalculators.isEmpty() -> {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(text = "No results found")
-                }
+
+            searchQuery.text.isNotBlank() && displayedCalculators.isEmpty() -> {
+                ErrorView(message = stringResource(R.string.no_results))
             }
-            searchQuery.value.isNotBlank() -> {
-                LazyColumn {
+
+            searchQuery.text.isNotBlank() -> {
+                LazyColumn(modifier = Modifier.fillMaxSize()) {
                     items(displayedCalculators) { calculator ->
                         CalculatorItem(calculator, onCalculatorClicked)
                     }
                 }
             }
+
             else -> {
                 LazyVerticalGrid(
-                    columns = GridCells.Fixed(3), // 3 Columns
+                    columns = GridCells.Fixed(3),
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -104,20 +98,18 @@ fun CalculatorItem(calculator: Calculator, onCalculatorClicked: (Calculator) -> 
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onCalculatorClicked(calculator) }
-            .padding(8.dp),
-        elevation = CardDefaults.cardElevation(6.dp),
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        elevation = CardDefaults.cardElevation(4.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
     ) {
-        Column(
-            modifier = Modifier.padding(16.dp)
-        ) {
+        Column(modifier = Modifier.padding(16.dp)) {
             Text(
                 text = calculator.name,
                 style = MaterialTheme.typography.titleMedium
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = calculator.description ?: "No description available",
+                text = calculator.description ?: stringResource(R.string.no_description),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -144,5 +136,33 @@ fun CategoryItem(category: Category, onCategoryClicked: (Category) -> Unit) {
                 style = MaterialTheme.typography.titleMedium
             )
         }
+    }
+}
+
+@Composable
+fun LoadingView() {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        CircularProgressIndicator()
+    }
+}
+
+@Composable
+fun ErrorView(message: String) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(16.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = message,
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.error
+        )
     }
 }

@@ -1,11 +1,5 @@
 [
   {
-    "id": "2001",
-    "name": "Body Mass Index (BMI) Calculator",
-    "description": "Calculate the BMI to assess nutritional status.",
-    "categoryId": "20"
-  },
-  {
     "id": "2002",
     "name": "Fluid Resuscitation Calculator",
     "description": "Calculate fluid resuscitation for burn injuries using the Parkland formula.",

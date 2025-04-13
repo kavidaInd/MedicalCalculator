@@ -1,0 +1,37 @@
+{
+  "id": 443,
+  "title": "Parkland Formula Calculator",
+  "category": 8,
+  "description": "## Parkland Formula Calculator\n\nThe Parkland Formula is used to estimate the fluid requirement for burn patients within the first 24 hours post-injury.\n\n### **Formula Used:**\n**Total Fluid (mL) = 4 × Weight (kg) × %TBSA Burned**\n\n- Half of the fluid is given in the first 8 hours.\n- The remaining half is given over the next 16 hours.\n\n> ⚠️ TBSA: Total Body Surface Area burned\n> 🔄 Always monitor clinical response and adjust fluid accordingly.",
+  "formula": "4 * weight * total_body_surface_area_burned__tbsa_",
+  "resultUnit": "mL (Total for 24h)",
+  "fields": [
+    {
+      "name": "Weight",
+      "type": "number",
+      "unit": ["kg", "lb"],
+      "baseUnit": "kg",
+      "conversionFactor": {
+        "kg": 1,
+        "lb": 0.453592
+      }
+    },
+    {
+      "name": "Total Body Surface Area Burned (TBSA)",
+      "type": "slider",
+      "unit": ["%"],
+      "baseUnit": "%",
+      "min": 1,
+      "max": 100,
+      "step": 1
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Give 50% in first 8 hours, remaining 50% in next 16 hours",
+      "min": 0,
+      "max": 1000000,
+      "color": "#2196F3"
+    }
+  ]
+}

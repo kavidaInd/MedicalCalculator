@@ -1,0 +1,46 @@
+{
+  "id": 534,
+  "title": "Fluid Resuscitation Calculator",
+  "category": 23,
+  "description": "## Fluid Resuscitation Calculator\n\nThis tool estimates initial fluid resuscitation needs based on the clinical context:\n\n- **Parkland Formula** (for burn patients)\n- **Standard Shock Resuscitation** (e.g., 20 mL/kg bolus)\n\nYou can select the method to be used based on the patient's presentation.",
+  "formula": "if(method == 1, 4 * weight__kg_ * tbsa_percent, volume_per_kg * weight__kg_)",
+  "resultUnit": "mL",
+  "fields": [
+    {
+      "name": "Method",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Parkland (burns)": 1,
+        "Standard Shock (e.g., 20 mL/kg)": 2
+      }
+    },
+    {
+      "name": "Weight (kg)",
+      "type": "number",
+      "unit": ["kg"],
+      "baseUnit": "kg"
+    },
+    {
+      "name": "TBSA Percent",
+      "type": "number",
+      "unit": ["%"],
+      "baseUnit": "%"
+    },
+    {
+      "name": "Volume per kg",
+      "type": "number",
+      "unit": ["mL/kg"],
+      "baseUnit": "mL/kg"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Volume typically given over first 24 hours. For Parkland: 50% in first 8h.",
+      "min": 0,
+      "max": 9999999,
+      "color": "#2196F3"
+    }
+  ]
+}

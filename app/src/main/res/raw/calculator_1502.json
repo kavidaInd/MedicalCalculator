@@ -1,0 +1,42 @@
+{
+  "id": 441,
+  "title": "Calcium Correction Calculator",
+  "category": 6,
+  "description": "## Calcium Correction Calculator\n\nThis calculator adjusts the measured serum calcium level based on serum albumin to better reflect the true calcium status, particularly in patients with abnormal albumin levels.\n\n### **Formula Used:**\n**Corrected Calcium (mg/dL) = Measured Calcium + 0.8 × (4.0 − Serum Albumin)**\n\n> ✅ Use this correction when albumin is <4.0 g/dL. This is commonly used in non-critically ill patients.",
+  "formula": "measured_calcium + (0.8 * (4.0 - serum_albumin))",
+  "resultUnit": "mg/dL",
+  "fields": [
+    {
+      "name": "Measured Calcium",
+      "type": "number",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL"
+    },
+    {
+      "name": "Serum Albumin",
+      "type": "number",
+      "unit": ["g/dL"],
+      "baseUnit": "g/dL"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Calcium",
+      "min": 0,
+      "max": 8.4,
+      "color": "#2196F3"
+    },
+    {
+      "label": "Normal Calcium",
+      "min": 8.5,
+      "max": 10.2,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "High Calcium",
+      "min": 10.3,
+      "max": 20,
+      "color": "#F44336"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": 454,
+  "title": "Glaucoma Risk Assessment Calculator",
+  "category": 15,
+  "description": "## Glaucoma Risk Assessment Calculator\n\nThis tool helps assess the risk of developing glaucoma based on various clinical and demographic factors. The calculation is based on established risk factors such as **age**, **family history**, **ocular pressure**, **race**, and **other medical conditions**.\n\n### **Risk Factors:**\n- Age\n- Family History of Glaucoma\n- Elevated Intraocular Pressure (IOP)\n- Race/Ethnicity\n- Medical History (e.g., Diabetes, Hypertension)",
+  "formula": "(age + family_history_of_glaucoma + intraocular_pressure__iop_ + race + diabetes + hypertension)",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Intraocular Pressure (IOP)",
+      "type": "number",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg"
+    },
+    {
+      "name": "Family History of Glaucoma",
+      "type": "switch",
+      "optionsValue": { "true": 3, "false": 0 }
+    },
+    {
+      "name": "Race",
+      "type": "select",
+      "optionsValue": {
+        "Caucasian": 1,
+        "African American": 3,
+        "Hispanic": 2,
+        "Asian": 2
+      }
+    },
+    {
+      "name": "Diabetes",
+      "type": "switch",
+      "optionsValue": { "true": 2, "false": 0 }
+    },
+    {
+      "name": "Hypertension",
+      "type": "switch",
+      "optionsValue": { "true": 2, "false": 0 }
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 5,
+      "label": "Low Risk",
+      "color": "#32CD32"
+    },
+    {
+      "min": 6,
+      "max": 10,
+      "label": "Moderate Risk",
+      "color": "#FFD700"
+    },
+    {
+      "min": 11,
+      "max": 20,
+      "label": "High Risk",
+      "color": "#FF6347"
+    }
+  ]
+}

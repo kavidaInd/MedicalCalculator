@@ -1,0 +1,74 @@
+{
+  "id": 217,
+  "title": "Dehydration Severity Calculator",
+  "category": 7,
+  "description": "## Dehydration Severity Calculator\n\nEstimates the severity of dehydration in pediatric patients based on clinical signs such as general appearance, eyes, mucous membranes, and skin turgor.\n\n> ⚠️ This tool is meant for quick assessment. Clinical judgment and additional diagnostic tools are essential for accurate diagnosis.",
+  "formula": "general_appearance + eyes + mucous_membranes + skin_turgor",
+  "resultUnit": "Total Score",
+  "fields": [
+    {
+      "name": "General Appearance",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Normal": 0,
+        "Restless/Irritable": 1,
+        "Lethargic/Unconscious": 2
+      }
+    },
+    {
+      "name": "Eyes",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Normal": 0,
+        "Slightly Sunken": 1,
+        "Very Sunken": 2
+      }
+    },
+    {
+      "name": "Mucous Membranes",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Moist": 0,
+        "Dry": 1,
+        "Very Dry": 2
+      }
+    },
+    {
+      "name": "Skin Turgor",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Immediate recoil": 0,
+        "Slow recoil (<2 sec)": 1,
+        "Very slow recoil (>2 sec)": 2
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "No Dehydration",
+      "min": 0,
+      "max": 1,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Mild to Moderate Dehydration",
+      "min": 2,
+      "max": 4,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Severe Dehydration",
+      "min": 5,
+      "max": 8,
+      "color": "#F44336"
+    }
+  ]
+}

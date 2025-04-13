@@ -1,0 +1,120 @@
+{
+  "id": 536,
+  "title": "Surgical APACHE II Score Calculator",
+  "category": 21,
+  "description": "## Surgical APACHE II Score\n\nThe APACHE II (Acute Physiology and Chronic Health Evaluation II) score is used to assess the severity of disease in adult ICU patients and predict mortality.\n\n> It includes 12 physiological variables, age points, and chronic health status points.",
+  "formula": "temperature_score + mean_arterial_pressure_score + heart_rate_score + respiratory_rate_score + oxygenation_score + arterial_ph_score + serum_sodium_score + serum_potassium_score + serum_creatinine_score + hematocrit_score + white_blood_cell_count_score + gcs_score + age_score + chronic_health_score",
+  "resultUnit": "APACHE II Score",
+  "fields": [
+    {
+      "name": "Temperature Score",
+      "type": "number",
+      "unit": ["points"],
+      "baseUnit": "points"
+    },
+    {
+      "name": "Mean Arterial Pressure Score",
+      "type": "number",
+      "unit": ["points"],
+      "baseUnit": "points"
+    },
+    {
+      "name": "Heart Rate Score",
+      "type": "number",
+      "unit": ["points"],
+      "baseUnit": "points"
+    },
+    {
+      "name": "Respiratory Rate Score",
+      "type": "number",
+      "unit": ["points"],
+      "baseUnit": "points"
+    },
+    {
+      "name": "Oxygenation Score",
+      "type": "number",
+      "unit": ["points"],
+      "baseUnit": "points"
+    },
+    {
+      "name": "Arterial pH Score",
+      "type": "number",
+      "unit": ["points"],
+      "baseUnit": "points"
+    },
+    {
+      "name": "Serum Sodium Score",
+      "type": "number",
+      "unit": ["points"],
+      "baseUnit": "points"
+    },
+    {
+      "name": "Serum Potassium Score",
+      "type": "number",
+      "unit": ["points"],
+      "baseUnit": "points"
+    },
+    {
+      "name": "Serum Creatinine Score",
+      "type": "number",
+      "unit": ["points"],
+      "baseUnit": "points"
+    },
+    {
+      "name": "Hematocrit Score",
+      "type": "number",
+      "unit": ["points"],
+      "baseUnit": "points"
+    },
+    {
+      "name": "White Blood Cell Count Score",
+      "type": "number",
+      "unit": ["points"],
+      "baseUnit": "points"
+    },
+    {
+      "name": "GCS Score",
+      "type": "number",
+      "unit": ["points"],
+      "baseUnit": "points"
+    },
+    {
+      "name": "Age Score",
+      "type": "number",
+      "unit": ["points"],
+      "baseUnit": "points"
+    },
+    {
+      "name": "Chronic Health Score",
+      "type": "number",
+      "unit": ["points"],
+      "baseUnit": "points"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low risk (0–10)",
+      "min": 0,
+      "max": 10,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate risk (11–20)",
+      "min": 11,
+      "max": 20,
+      "color": "#FFC107"
+    },
+    {
+      "label": "High risk (21–30)",
+      "min": 21,
+      "max": 30,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Very high risk (31+)",
+      "min": 31,
+      "max": 1000,
+      "color": "#F44336"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": 309,
+  "title": "Beta-hCG Doubling Time Calculator",
+  "category": 18,
+  "description": "## Beta-hCG Doubling Time Calculator\n\nThis calculator estimates the doubling time of beta-hCG levels between two time points. It helps assess early pregnancy viability.\n\n### Formula\n- **Doubling Time (in hours)** = (t2 - t1) × ln(2) / ln(hcg2 / hcg1)\n\n### Interpretation\n- **Normal**: Doubling time of ~48–72 hours in early pregnancy\n- Values significantly outside this range may suggest abnormal pregnancy or require follow-up.",
+  "formula": "(time_between_tests * ln(2)) / ln(hcg_level_2 / hcg_level_1)",
+  "resultUnit": "Doubling Time (hours)",
+  "fields": [
+    {
+      "name": "hCG Level 1",
+      "type": "number",
+      "unit": ["mIU/mL"],
+      "baseUnit": "mIU/mL",
+      "min": 1,
+      "hint": "Enter the first beta-hCG value"
+    },
+    {
+      "name": "hCG Level 2",
+      "type": "number",
+      "unit": ["mIU/mL"],
+      "baseUnit": "mIU/mL",
+      "min": 1,
+      "hint": "Enter the second beta-hCG value"
+    },
+    {
+      "name": "Time Between Tests",
+      "type": "number",
+      "unit": ["hours"],
+      "baseUnit": "hours",
+      "min": 1,
+      "hint": "Time difference between measurements (in hours)"
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 47,
+      "label": "Very Fast Rise",
+      "color": "#1E90FF"
+    },
+    {
+      "min": 48,
+      "max": 72,
+      "label": "Normal Doubling Time",
+      "color": "#32CD32"
+    },
+    {
+      "min": 73,
+      "max": 96,
+      "label": "Slow Rise – Follow-Up Needed",
+      "color": "#FFD700"
+    },
+    {
+      "min": 97,
+      "max": 1000,
+      "label": "Abnormal Rise – Possible Concern",
+      "color": "#FF4500"
+    }
+  ]
+}

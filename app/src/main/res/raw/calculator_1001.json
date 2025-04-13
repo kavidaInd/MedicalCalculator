@@ -1,0 +1,63 @@
+{
+  "id": 195,
+  "title": "DAS28 Score Calculator",
+  "category": 9,
+  "description": "## DAS28 Score Calculator\n\nThe Disease Activity Score 28 (DAS28) is used to assess the activity of rheumatoid arthritis (RA) by evaluating 28 joints for swelling and tenderness, combined with patient-reported health assessment and an inflammatory marker (ESR or CRP).\n\n### DAS28 Formula (ESR-based):\nDAS28 = 0.56 * √(TJC28) + 0.28 * √(SJC28) + 0.70 * ln(ESR) + 0.014 * GH\n\n- TJC28: Tender Joint Count (out of 28 joints)\n- SJC28: Swollen Joint Count (out of 28 joints)\n- ESR: Erythrocyte Sedimentation Rate (mm/hr)\n- GH: General Health (0–100 visual analog scale by patient)\n\n> Note: Use CRP-based version if ESR is not available.\n\n### Interpretation:\n- **< 2.6**: Remission\n- **2.6 to ≤3.2**: Low disease activity\n- **3.2 to ≤5.1**: Moderate disease activity\n- **> 5.1**: High disease activity",
+  "formula": "0.56 * sqrt(tender_joint_count) + 0.28 * sqrt(swollen_joint_count) + 0.70 * ln(esr) + 0.014 * general_health_score",
+  "resultUnit": "DAS28 Score",
+  "fields": [
+    {
+      "name": "Tender Joint Count",
+      "unit": ["joints"],
+      "baseUnit": "joints",
+      "type": "number"
+    },
+    {
+      "name": "Swollen Joint Count",
+      "unit": ["joints"],
+      "baseUnit": "joints",
+      "type": "number"
+    },
+    {
+      "name": "ESR",
+      "unit": ["mm/hr"],
+      "baseUnit": "mm/hr",
+      "type": "number",
+      "conversionFactor": {
+        "mm/hr": 1
+      }
+    },
+    {
+      "name": "General Health Score",
+      "unit": ["VAS (0-100)"],
+      "baseUnit": "VAS (0-100)",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Remission (< 2.6)",
+      "min": 0,
+      "max": 2.59,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Low Disease Activity (2.6 – 3.2)",
+      "min": 2.6,
+      "max": 3.2,
+      "color": "#FFFF99"
+    },
+    {
+      "label": "Moderate Disease Activity (3.2 – 5.1)",
+      "min": 3.21,
+      "max": 5.1,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Disease Activity (> 5.1)",
+      "min": 5.11,
+      "max": 10,
+      "color": "#FF6347"
+    }
+  ]
+}

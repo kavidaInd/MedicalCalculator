@@ -1,0 +1,46 @@
+{
+  "id": 216,
+  "title": "Neonatal Bilirubin Calculator",
+  "category": 7,
+  "description": "## Neonatal Bilirubin Calculator\n\nEstimates risk of hyperbilirubinemia using Total Serum Bilirubin and age in hours. Based on simplified Bhutani nomogram logic.",
+  "formula": "if(age_in_hours < 24, if(total_serum_bilirubin >= 12, 3, if(total_serum_bilirubin >= 8, 2, 1)), if(age_in_hours < 48, if(total_serum_bilirubin >= 15, 3, if(total_serum_bilirubin >= 10, 2, 1)), if(total_serum_bilirubin >= 18, 3, if(total_serum_bilirubin >= 13, 2, 1))))",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Total Serum Bilirubin",
+      "unit": ["mg/dL", "µmol/L"],
+      "baseUnit": "mg/dL",
+      "conversionFactor": {
+        "mg/dL": 1,
+        "µmol/L": 0.0585
+      },
+      "type": "number"
+    },
+    {
+      "name": "Age in Hours",
+      "unit": ["hours"],
+      "baseUnit": "hours",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk",
+      "min": 1,
+      "max": 1,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Intermediate Risk",
+      "min": 2,
+      "max": 2,
+      "color": "#FFC107"
+    },
+    {
+      "label": "High Risk",
+      "min": 3,
+      "max": 3,
+      "color": "#F44336"
+    }
+  ]
+}

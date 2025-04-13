@@ -1,0 +1,71 @@
+{
+  "id": 428,
+  "title": "Hidradenitis Suppurativa Severity Score",
+  "category": 17,
+  "description": "## Hidradenitis Suppurativa Severity Score\n\nThis tool assesses the severity of Hidradenitis Suppurativa (HS) using lesion count and Hurley staging. It evaluates:\n- **Nodules**\n- **Abscesses**\n- **Draining Fistulas (Sinus Tracts)**\n\nAn optional Hurley Stage is included for classification.\n\n### **Lesion Scoring:**\n- Nodules: ×1\n- Abscesses: ×2\n- Draining Fistulas: ×4\n\n**Total Score = (Nodules × 1) + (Abscesses × 2) + (Fistulas × 4)**",
+  "formula": "(nodules * 1) + (abscesses * 2) + (draining_fistulas * 4)",
+  "resultUnit": "HS Severity Score",
+  "fields": [
+    {
+      "name": "Nodules",
+      "type": "slider",
+      "unit": ["count"],
+      "baseUnit": "count",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "name": "Abscesses",
+      "type": "slider",
+      "unit": ["count"],
+      "baseUnit": "count",
+      "min": 0,
+      "max": 50,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "name": "Draining Fistulas",
+      "type": "slider",
+      "unit": ["count"],
+      "baseUnit": "count",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "name": "Hurley Stage",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Stage I: Abscess formation without sinus tracts or scarring": 1,
+        "Stage II: Recurrent abscesses with tract formation and scarring": 2,
+        "Stage III: Diffuse involvement with multiple interconnected tracts and abscesses": 3
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Mild HS",
+      "min": 0,
+      "max": 5,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate HS",
+      "min": 6,
+      "max": 15,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Severe HS",
+      "min": 16,
+      "max": 1000,
+      "color": "#F44336"
+    }
+  ]
+}

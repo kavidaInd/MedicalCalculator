@@ -14,12 +14,18 @@ import androidx.compose.ui.unit.dp
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Field
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailUiState
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailViewModel
+import com.vikasbhardwaj.medicalcalculator.presentation.util.sanitize
 
 @Composable
-fun NumberInputField(field: Field, uiState: CalculatorDetailUiState, viewModel: CalculatorDetailViewModel) {
+fun NumberInputField(
+    field: Field,
+    uiState: CalculatorDetailUiState,
+    viewModel: CalculatorDetailViewModel
+) {
+    val key = sanitize(field.name)
     val hasUnits = !field.unit.isNullOrEmpty()
     val numberRegex = Regex("^[0-9]*\\.?[0-9]*$")
-    val input = uiState.inputs[field.name] ?: ""
+    val input = uiState.inputs[key] ?: ""
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -28,8 +34,34 @@ fun NumberInputField(field: Field, uiState: CalculatorDetailUiState, viewModel: 
     ) {
         OutlinedTextField(
             value = input,
-            onValueChange = { if (it.matches(numberRegex)) viewModel.updateInput(field.name, it) },
-            label = { Text(field.name) },
+            onValueChange = {
+                if (it.matches(numberRegex)) {
+                    val number = it.toFloatOrNull()
+
+                    val isValid = number != null && when {
+                        field.min != null && number < field.min -> false
+                        field.max != null && number > field.max -> false
+                        else -> true
+                    }
+
+                    if (isValid || number == null) {
+                        viewModel.updateInput(key, it)
+                    }
+                }
+            },
+            label = {
+                val labelText = buildString {
+                    append(field.name)
+                    if (field.min != null || field.max != null) {
+                        append(" (")
+                        if (field.min != null) append("min: ${field.min}")
+                        if (field.min != null && field.max != null) append(", ")
+                        if (field.max != null) append("max: ${field.max}")
+                        append(")")
+                    }
+                }
+                Text(labelText)
+            },
             keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Number),
             modifier = Modifier.weight(if (hasUnits) 0.7f else 1.0f)
         )

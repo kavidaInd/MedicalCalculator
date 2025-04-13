@@ -1,0 +1,72 @@
+{
+  "id": 197,
+  "title": "BASDAI Calculator",
+  "category": 9,
+  "description": "## BASDAI (Bath Ankylosing Spondylitis Disease Activity Index) Calculator\n\nThe BASDAI is a self-reported tool used to determine disease activity in patients with Ankylosing Spondylitis. It uses six questions on fatigue, spinal pain, joint pain/swelling, enthesitis, and morning stiffness.\n\nEach question is scored from 0 (none) to 10 (very severe). The average of questions 5 and 6 (morning stiffness duration and severity) is taken, and then all scores are averaged.\n\n### Formula:\n**BASDAI = (Q1 + Q2 + Q3 + Q4 + ((Q5 + Q6) / 2)) / 5**\n\n### Interpretation:\n- **< 4**: Low disease activity\n- **≥ 4**: Active disease (candidate for biologics)",
+  "formula": "(fatigue + spinal_pain + joint_pain + enthesitis + ((morning_stiffness_severity + morning_stiffness_duration) / 2)) / 5",
+  "resultUnit": "BASDAI Score",
+  "fields": [
+    {
+      "name": "Fatigue",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "name": "Spinal Pain",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "name": "Joint Pain",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "name": "Enthesitis",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "name": "Morning Stiffness Severity",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 10
+    },
+    {
+      "name": "Morning Stiffness Duration",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 10
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Disease Activity",
+      "min": 0,
+      "max": 3.9,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Active Disease",
+      "min": 4,
+      "max": 10,
+      "color": "#FF6347"
+    }
+  ]
+}

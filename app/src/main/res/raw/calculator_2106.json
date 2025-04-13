@@ -1,0 +1,74 @@
+{
+  "id": 700,
+  "title": "Mammography Risk Assessment",
+  "category": 31,
+  "description": "## Mammography Risk Assessment\n\nThis tool helps assess the risk of breast cancer based on mammography findings and patient factors such as age, family history, and personal history of breast conditions.\n\n> 🧑‍⚕️ This is a general estimation tool. Further clinical evaluation and diagnostic tests are required for a more accurate risk assessment.",
+  "formula": "if(family_history_of_breast_conditions == 1, 1.5, 1) * if(personal_history_of_breast_conditions == 1, 1.2, 1) * (age / 40) * mammographic_density",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Family History of Breast Cancer",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 2
+      }
+    },
+    {
+      "name": "Personal History of Breast Conditions",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 2
+      }
+    },
+    {
+      "name": "Mammographic Density",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Fatty": 1.0,
+        "Scattered Fibroglandular": 1.2,
+        "Heterogeneously Dense": 1.5,
+        "Extremely Dense": 1.8
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (0–1.5)",
+      "min": 0,
+      "max": 1.5,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Risk (1.6–2.5)",
+      "min": 1.6,
+      "max": 2.5,
+      "color": "#FFC107"
+    },
+    {
+      "label": "High Risk (2.6–5)",
+      "min": 2.6,
+      "max": 5,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Very High Risk (Above 5)",
+      "min": 5,
+      "max": 10,
+      "color": "#F44336"
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": 535,
+  "title": "Glasgow Coma Scale (GCS) Calculator",
+  "category": 21,
+  "description": "## Glasgow Coma Scale (GCS)\n\nThe GCS is used to assess consciousness in trauma or neurological patients. It evaluates **Eye Opening (E)**, **Verbal Response (V)**, and **Motor Response (M)**.\n\n**Total GCS Score = E + V + M**\n\n> 🔢 Ranges from 3 (deep coma) to 15 (fully awake).",
+  "formula": "eye_opening + verbal_response + motor_response",
+  "resultUnit": "GCS Score",
+  "fields": [
+    {
+      "name": "Eye Opening",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Spontaneous (4)": 4,
+        "To speech (3)": 3,
+        "To pain (2)": 2,
+        "None (1)": 1
+      }
+    },
+    {
+      "name": "Verbal Response",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Oriented (5)": 5,
+        "Confused (4)": 4,
+        "Inappropriate words (3)": 3,
+        "Incomprehensible sounds (2)": 2,
+        "None (1)": 1
+      }
+    },
+    {
+      "name": "Motor Response",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Obeys commands (6)": 6,
+        "Localizes pain (5)": 5,
+        "Withdraws from pain (4)": 4,
+        "Flexion to pain (decorticate) (3)": 3,
+        "Extension to pain (decerebrate) (2)": 2,
+        "None (1)": 1
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Severe (GCS ≤ 8)",
+      "min": 3,
+      "max": 8,
+      "color": "#F44336"
+    },
+    {
+      "label": "Moderate (GCS 9–12)",
+      "min": 9,
+      "max": 12,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Mild (GCS 13–15)",
+      "min": 13,
+      "max": 15,
+      "color": "#4CAF50"
+    }
+  ]
+}

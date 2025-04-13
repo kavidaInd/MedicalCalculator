@@ -46,13 +46,28 @@ class CustomPathParser {
     private fun evaluateCondition(condition: String, variables: Map<String, Any>): Boolean {
         var evaluatedCondition = condition
 
+        // Handle custom "value in variable" condition logic
+        val inRegex = Regex("""["']?(\w+)["']?\s+in\s+(\w+)""")
+        val inMatch = inRegex.find(condition)
+        if (inMatch != null) {
+            val valueToCheck = inMatch.groupValues[1]
+            val variableName = inMatch.groupValues[2]
+            val listValue = variables[variableName]
+            if (listValue is List<*>) {
+                val result = listValue.map { it.toString() }.contains(valueToCheck)
+                Timber.d("\"$valueToCheck\" in $variableName: $result")
+                return result
+            }
+        }
+
+        // Replace variables in the condition
         variables.forEach { (key, value) ->
             val sanitizedKey = sanitizeVariableName(key)
             val formattedValue = formatValueForSubstitution(value)
             evaluatedCondition = evaluatedCondition.replace("\\b$sanitizedKey\\b".toRegex(), formattedValue)
         }
 
-        Timber.d("Evaluated Condition: $evaluatedCondition")
+        Timber.d("Evaluated Condition String: $evaluatedCondition")
 
         // Handle string comparisons
         val stringCompareRegex = Regex("""(["']?)(\w+)\1\s*(==|!=)\s*(["']?)(\w+)\4""")
@@ -72,7 +87,7 @@ class CustomPathParser {
         // Handle boolean values
         evaluatedCondition = evaluatedCondition.replace("true", "1").replace("false", "0")
 
-        // Evaluate using mXparser
+        // Evaluate numeric expression with mXparser
         val conditionExpression = Expression(evaluatedCondition)
         val result = conditionExpression.calculate()
 
@@ -88,6 +103,13 @@ class CustomPathParser {
         return when (value) {
             is String -> "\"$value\""
             is Boolean -> if (value) "1" else "0"
+            is List<*> -> value.joinToString(prefix = "{", postfix = "}") {
+                when (it) {
+                    is String -> "\"$it\""
+                    is Number -> it.toString()
+                    else -> "\"$it\""
+                }
+            }
             else -> value.toString()
         }
     }

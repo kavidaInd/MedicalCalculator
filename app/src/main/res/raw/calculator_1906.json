@@ -1,0 +1,58 @@
+{
+  "id": 528,
+  "title": "Opioid Conversion Calculator",
+  "category": 23,
+  "description": "## Opioid Conversion Calculator\n\nUse this tool to calculate equianalgesic doses when switching from one opioid to another.\n\n> ⚠️ Always consider cross-tolerance reduction (typically reduce by 25–50%) and consult clinical guidelines when switching opioids.",
+  "formula": "(dose * from_opioid) / to_opioid",
+  "resultUnit": "Equivalent Dose (mg)",
+  "fields": [
+    {
+      "name": "From Opioid",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Morphine (oral)": 1,
+        "Morphine (IV)": 3,
+        "Hydromorphone (oral)": 4,
+        "Hydromorphone (IV)": 20,
+        "Oxycodone (oral)": 1.5,
+        "Fentanyl (IV mcg)": 0.01,
+        "Codeine (oral)": 0.15,
+        "Methadone (oral)": 3,
+        "Tramadol (oral)": 0.1
+      }
+    },
+    {
+      "name": "Dose",
+      "type": "number",
+      "unit": ["mg", "mcg"],
+      "baseUnit": "mg"
+    },
+    {
+      "name": "To Opioid",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Morphine (oral)": 1,
+        "Morphine (IV)": 3,
+        "Hydromorphone (oral)": 4,
+        "Hydromorphone (IV)": 20,
+        "Oxycodone (oral)": 1.5,
+        "Fentanyl (IV mcg)": 0.01,
+        "Codeine (oral)": 0.15,
+        "Methadone (oral)": 3,
+        "Tramadol (oral)": 0.1
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Adjust for cross-tolerance if switching opioids",
+      "min": 0,
+      "max": 10000,
+      "color": "#FFC107"
+    }
+  ]
+}

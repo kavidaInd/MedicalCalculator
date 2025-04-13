@@ -1,0 +1,143 @@
+{
+  "id": 435,
+  "title": "International Prostate Symptom Score (IPSS) Calculator",
+  "category": 5,
+  "description": "## International Prostate Symptom Score (IPSS) Calculator\n\nThe IPSS is used to assess the severity of lower urinary tract symptoms (LUTS) related to benign prostatic hyperplasia (BPH).\n\n### **Questions (each scored 0–5):**\n- Incomplete emptying\n- Frequency\n- Intermittency\n- Urgency\n- Weak stream\n- Straining\n- Nocturia\n\nThe total score ranges from 0 to 35 and classifies symptom severity. A separate question evaluates quality of life (QoL).",
+  "formula": "incomplete_emptying + frequency + intermittency + urgency + weak_stream + straining + nocturia",
+  "resultUnit": "IPSS Score",
+  "fields": [
+    {
+      "name": "Incomplete Emptying",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "Less than 1 in 5 times": 1,
+        "Less than half the time": 2,
+        "About half the time": 3,
+        "More than half the time": 4,
+        "Almost always": 5
+      }
+    },
+    {
+      "name": "Frequency",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "Less than 1 in 5 times": 1,
+        "Less than half the time": 2,
+        "About half the time": 3,
+        "More than half the time": 4,
+        "Almost always": 5
+      }
+    },
+    {
+      "name": "Intermittency",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "Less than 1 in 5 times": 1,
+        "Less than half the time": 2,
+        "About half the time": 3,
+        "More than half the time": 4,
+        "Almost always": 5
+      }
+    },
+    {
+      "name": "Urgency",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "Less than 1 in 5 times": 1,
+        "Less than half the time": 2,
+        "About half the time": 3,
+        "More than half the time": 4,
+        "Almost always": 5
+      }
+    },
+    {
+      "name": "Weak Stream",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "Less than 1 in 5 times": 1,
+        "Less than half the time": 2,
+        "About half the time": 3,
+        "More than half the time": 4,
+        "Almost always": 5
+      }
+    },
+    {
+      "name": "Straining",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "Less than 1 in 5 times": 1,
+        "Less than half the time": 2,
+        "About half the time": 3,
+        "More than half the time": 4,
+        "Almost always": 5
+      }
+    },
+    {
+      "name": "Nocturia",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "1 time": 1,
+        "2 times": 2,
+        "3 times": 3,
+        "4 times": 4,
+        "5 or more times": 5
+      }
+    },
+    {
+      "name": "Quality of Life (Bother Score)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Delighted": 0,
+        "Pleased": 1,
+        "Mostly satisfied": 2,
+        "Mixed (about equally satisfied and dissatisfied)": 3,
+        "Mostly dissatisfied": 4,
+        "Unhappy": 5,
+        "Terrible": 6
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Mild (0–7)",
+      "min": 0,
+      "max": 7,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate (8–19)",
+      "min": 8,
+      "max": 19,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Severe (20–35)",
+      "min": 20,
+      "max": 35,
+      "color": "#F44336"
+    }
+  ]
+}

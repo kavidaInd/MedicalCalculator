@@ -1,0 +1,86 @@
+{
+  "id": 191,
+  "title": "Tuberculosis Risk Assessment Tool",
+  "category": 7,
+  "description": "## Tuberculosis (TB) Risk Assessment Tool\n\nThis tool helps clinicians assess the risk of active tuberculosis in a patient based on clinical symptoms, history, and relevant exposure factors. It is intended to support decision-making regarding further testing (e.g., sputum smear, IGRA, chest X-ray).\n\n### Parameters Considered:\n- Clinical signs such as cough, night sweats, fever, and weight loss\n- History of TB contact or prior latent TB infection\n- Immune status\n\n> **Note:** This tool is not a diagnostic test. It supports risk stratification and the need for further evaluation.",
+  "formula": "if(cough_duration >= 21, 2, 0) + if(night_sweats == 1, 1, 0) + if(weight_loss == 1, 1, 0) + if(prior_tb_exposure == 1, 2, 0) + if(hiv_positive == 1, 2, 0) + if(fever == 1, 1, 0)",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Cough Duration",
+      "unit": ["days"],
+      "baseUnit": "days",
+      "type": "number"
+    },
+    {
+      "name": "Night Sweats",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Weight Loss",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Prior TB Exposure",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "HIV Positive",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Fever",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (0–2 points)",
+      "min": 0,
+      "max": 2,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Moderate Risk (3–4 points)",
+      "min": 3,
+      "max": 4,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Risk (5+ points)",
+      "min": 5,
+      "max": 100,
+      "color": "#FF6347"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 package com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail
 
+import android.os.Build
+import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -10,12 +12,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.elements.*
 import dev.jeziellago.compose.markdowntext.MarkdownText
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.hilt.navigation.compose.hiltViewModel
 import kotlinx.coroutines.launch
+import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Field
+import timber.log.Timber
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun CalculatorDetailScreen(
     calculatorId: String,
@@ -24,7 +26,6 @@ fun CalculatorDetailScreen(
 ) {
     LaunchedEffect(calculatorId) {
         viewModel.fetchCalculatorDetails(calculatorId)
-//        viewModel.observeBookmarkStatus(calculatorId)
     }
 
     val uiState by viewModel.uiState.collectAsState()
@@ -43,6 +44,7 @@ fun CalculatorDetailScreen(
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun CalculatorDetailTabLayout(uiState: CalculatorDetailUiState, viewModel: CalculatorDetailViewModel) {
     var selectedTabIndex by remember { mutableIntStateOf(0) }
@@ -62,14 +64,6 @@ fun CalculatorDetailTabLayout(uiState: CalculatorDetailUiState, viewModel: Calcu
                     Text("Information", modifier = Modifier.padding(16.dp))
                 }
             }
-
-            // Bookmark Toggle Button
-//            IconButton(onClick = { viewModel.toggleBookmark() }) {
-//                Icon(
-//                    imageVector = if (uiState.isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
-//                    contentDescription = if (uiState.isBookmarked) "Remove Bookmark" else "Add Bookmark"
-//                )
-//            }
         }
 
         when (selectedTabIndex) {
@@ -89,10 +83,13 @@ fun InformationContent(uiState: CalculatorDetailUiState) {
             .padding(16.dp)
             .verticalScroll(rememberScrollState())
     ) {
-        MarkdownText(markdown = description)
+        Surface(color = MaterialTheme.colorScheme.background) {
+            MarkdownText(markdown = description)
+        }
     }
 }
 
+@RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun CalculatorDetailContent(uiState: CalculatorDetailUiState, viewModel: CalculatorDetailViewModel) {
     val calculator = uiState.calculatorDetail ?: return
@@ -112,12 +109,20 @@ fun CalculatorDetailContent(uiState: CalculatorDetailUiState, viewModel: Calcula
             Text("No input fields available.", modifier = Modifier.padding(16.dp))
         } else {
             calculator.fields.forEach { field ->
-                when (field.type) {
-                    "text" -> TextInputField(field, uiState, viewModel)
-                    "number" -> NumberInputField(field, uiState, viewModel)
-                    "select" -> DropdownField(field, uiState, viewModel)
-                    "switch" -> SwitchField(field, uiState, viewModel)
-                    "radio" -> RadioField(field, uiState, viewModel)
+                if (uiState.isFieldVisible(field)) {
+                    when (field.type.lowercase()) {
+                        "text" -> TextInputField(field, uiState, viewModel)
+                        "number" -> NumberInputField(field, uiState, viewModel)
+                        "select" -> DropdownField(field, uiState, viewModel)
+                        "switch" -> SwitchField(field, uiState, viewModel)
+                        "radio" -> RadioField(field, uiState, viewModel)
+                        "slider" -> SliderField(field, uiState, viewModel)
+                        "label" -> LabelField(field)
+                        "date" -> DateField(field, uiState, viewModel)
+                        "multiselect" -> MultiSelectField(field, uiState, viewModel)
+                        "repeatable" -> RepeatableField(field, uiState, viewModel)
+                        else -> Text("Unsupported input type: ${field.type}", color = MaterialTheme.colorScheme.error)
+                    }
                 }
             }
         }
@@ -133,7 +138,6 @@ fun CalculatorDetailContent(uiState: CalculatorDetailUiState, viewModel: Calcula
             Text(text = "Calculate")
         }
 
-        // Trigger scroll to result when available
         LaunchedEffect(uiState.result) {
             if (!uiState.result.isNullOrEmpty()) {
                 coroutineScope.launch {

@@ -1,0 +1,57 @@
+{
+  "id": 503,
+  "title": "Dizziness Handicap Inventory",
+  "category": 15,
+  "description": "## Dizziness Handicap Inventory\n\nThe Dizziness Handicap Inventory (DHI) is a tool used to assess the self-reported impact of dizziness on a person's daily life. It evaluates the physical, functional, and emotional effects of dizziness. The DHI helps healthcare providers determine the severity of dizziness and its impact on the patient's quality of life.",
+  "formula": "if(physical_symptoms == 1, 4, 0) + if(physical_symptoms == 2, 2, 0) + if(functional_impact == 1, 4, 0) + if(functional_impact == 2, 2, 0) + if(emotional_impact == 1, 4, 0) + if(emotional_impact == 2, 2, 0)",
+  "resultUnit": "Total Score",
+  "fields": [
+    {
+      "name": "Physical Symptoms",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "Sometimes": 2,
+        "No": 3
+      }
+    },
+    {
+      "name": "Functional Impact",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "Sometimes": 2,
+        "No": 3
+      }
+    },
+    {
+      "name": "Emotional Impact",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "Sometimes": 2,
+        "No": 3
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 8,
+      "label": "Mild Handicap",
+      "color": "#32CD32"
+    },
+    {
+      "min": 9,
+      "max": 16,
+      "label": "Moderate Handicap",
+      "color": "#FFD700"
+    },
+    {
+      "min": 17,
+      "max": 30,
+      "label": "Severe Handicap",
+      "color": "#FF6347"
+    }
+  ]
+}

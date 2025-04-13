@@ -1,0 +1,34 @@
+{
+  "id": 526,
+  "title": "MAC (Minimum Alveolar Concentration) Calculator",
+  "category": 23,
+  "description": "## MAC (Minimum Alveolar Concentration) Calculator\n\nThe MAC is the minimum concentration of anesthetic gas that prevents movement in response to surgical stimuli in 50% of patients. The calculator uses the patient's age, weight, and specific anesthetic gas to estimate the required MAC value.\n\n### **Formula Used:**\nFor Sevoflurane and Isoflurane, the MAC is adjusted for age.\n- **Sevoflurane:**\nMAC = 0.65 + 0.1 * (age - 40)\n- **Isoflurane:**\nMAC = 1.15 + 0.1 * (age - 40)",
+  "formula": "if(anesthetic_gas == 1, 0.65 + 0.1 * (age - 40), 1.15 + 0.1 * (age - 40))",
+  "resultUnit": "MAC (%)",
+  "fields": [
+    {
+      "name": "Anesthetic Gas",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Sevoflurane": 1,
+        "Isoflurane": 2
+      }
+    },
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Standard MAC Range for Sevoflurane/Isoflurane",
+      "min": 0,
+      "max": 5,
+      "color": "#4CAF50"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": 596,
+  "title": "Chest X-ray Interpretation Guide",
+  "category": 28,
+  "description": "## Chest X-ray Interpretation Guide\n\nThis tool helps in interpreting chest X-rays by providing common conditions and signs found in the X-ray images such as lung pathology, heart size, pleural effusion, etc.\n\n> ⚠️ Always consult a medical professional for definitive diagnosis.",
+  "formula": "if(heart_size == 2, 1.2 * lung_infiltrates + pleural_effusion, lung_infiltrates + pleural_effusion)",
+  "resultUnit": "Interpretation Score",
+  "fields": [
+    {
+      "name": "Heart Size",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Normal": 1,
+        "Enlarged": 2
+      }
+    },
+    {
+      "name": "Lung Infiltrates",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Pleural Effusion",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal (0–2)",
+      "min": 0,
+      "max": 2,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Mild Abnormalities (3–5)",
+      "min": 3,
+      "max": 5,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Moderate Abnormalities (6–8)",
+      "min": 6,
+      "max": 8,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Severe Abnormalities (9+)",
+      "min": 9,
+      "max": 100,
+      "color": "#F44336"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": 303,
+  "title": "Joint Count Calculator",
+  "category": 18,
+  "description": "## Joint Count Calculator (28-Joint Assessment)\n\nThis tool helps assess **Tender Joint Count (TJC)** and **Swollen Joint Count (SJC)** based on a 28-joint evaluation, typically used in rheumatoid arthritis disease activity assessments.\n\n### Joints Included:\n- Bilateral shoulders, elbows, wrists\n- Metacarpophalangeal (MCP) joints 1–5 (both hands)\n- Proximal interphalangeal (PIP) joints 1–5 (both hands)\n- Knees\n\nThe maximum score for each (TJC and SJC) is 28. You can select the involved joints, and the calculator will automatically total the counts.",
+  "formula": "tjc1 + tjc2 + tjc3 + tjc4 + tjc5 + tjc6 + tjc7 + tjc8 + tjc9 + tjc10 + tjc11 + tjc12 + tjc13 + tjc14 + tjc15 + tjc16 + tjc17 + tjc18 + tjc19 + tjc20 + tjc21 + tjc22 + tjc23 + tjc24 + tjc25 + tjc26 + tjc27 + tjc28 + sjc1 + sjc2 + sjc3 + sjc4 + sjc5 + sjc6 + sjc7 + sjc8 + sjc9 + sjc10 + sjc11 + sjc12 + sjc13 + sjc14 + sjc15 + sjc16 + sjc17 + sjc18 + sjc19 + sjc20 + sjc21 + sjc22 + sjc23 + sjc24 + sjc25 + sjc26 + sjc27 + sjc28",
+  "resultUnit": "Total Joint Count (TJC + SJC)",
+  "fields": [
+    {
+      "name": "Joint Type",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Tender Joint Count (TJC)": 1,
+        "Swollen Joint Count (SJC)": 2
+      }
+    }
+  ],
+  "repeatableFields": {
+    "count": 28,
+    "fields": [
+      {
+        "name": "TJC Joint",
+        "unit": ["no_unit"],
+        "baseUnit": "no_unit",
+        "type": "select",
+        "optionsValue": {
+          "Not Tender": 0,
+          "Tender": 1
+        }
+      },
+      {
+        "name": "SJC Joint",
+        "unit": ["no_unit"],
+        "baseUnit": "no_unit",
+        "type": "select",
+        "optionsValue": {
+          "Not Swollen": 0,
+          "Swollen": 1
+        }
+      }
+    ]
+  },
+  "interpretations": [
+    {
+      "label": "Low Joint Involvement",
+      "min": 0,
+      "max": 5,
+      "color": "#32CD32"
+    },
+    {
+      "label": "Moderate Joint Involvement",
+      "min": 6,
+      "max": 15,
+      "color": "#FFD700"
+    },
+    {
+      "label": "High Joint Involvement",
+      "min": 16,
+      "max": 56,
+      "color": "#FF4500"
+    }
+  ]
+}

@@ -2,28 +2,41 @@ package com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.eleme
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Field
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailUiState
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailViewModel
+import com.vikasbhardwaj.medicalcalculator.presentation.util.sanitize
 
 @Composable
-fun SwitchField(field: Field, uiState: CalculatorDetailUiState, viewModel: CalculatorDetailViewModel) {
-    val checked = uiState.inputs[field.name]?.equals("true", ignoreCase = true) ?: false
+fun SwitchField(
+    field: Field,
+    uiState: CalculatorDetailUiState,
+    viewModel: CalculatorDetailViewModel
+) {
+    val key = sanitize(field.name)
+    val checked = uiState.inputs[key]?.toString()?.toBooleanStrictOrNull() ?: false
 
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(text = field.name, modifier = Modifier.weight(1f))
+        Text(
+            text = field.name,
+            modifier = Modifier.weight(1f)
+        )
         Switch(
             checked = checked,
             onCheckedChange = { isChecked ->
-                viewModel.updateInput(field.name, isChecked.toString())
+                viewModel.updateInput(key, isChecked.toString())
             }
         )
     }

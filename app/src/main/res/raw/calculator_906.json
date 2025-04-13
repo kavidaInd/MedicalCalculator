@@ -1,0 +1,74 @@
+{
+  "id": 203,
+  "title": "Meningitis Score Calculator",
+  "category": 6,
+  "description": "## Meningitis Score Calculator\n\nThis tool helps estimate the likelihood of **bacterial vs viral meningitis** using clinical and laboratory parameters. It is particularly useful in emergency settings to guide early management decisions while awaiting confirmatory CSF culture results.\n\n### Factors Used:\n- **CSF Glucose < 40 mg/dL**\n- **CSF Protein > 100 mg/dL**\n- **CSF WBC > 1000 cells/mm³ with neutrophilic predominance**\n- **Fever > 38°C**\n- **Seizures at presentation**\n\nEach positive criterion scores 1 point. Higher scores suggest a bacterial cause.\n\n### Interpretation:\n- **0–1 points**: Likely viral meningitis\n- **2–3 points**: Indeterminate, consider clinical judgment\n- **4–5 points**: Likely bacterial meningitis",
+  "formula": "if(csf_glucose < 40, 1, 0) + if(csf_protein > 100, 1, 0) + if(csf_wbc > 1000 && csf_neutrophils_percentage > 50, 1, 0) + if(temperature > 38, 1, 0) + if(seizures == 1, 1, 0)",
+  "resultUnit": "points",
+  "fields": [
+    {
+      "name": "CSF Glucose",
+      "unit": ["mg/dL", "mmol/L"],
+      "baseUnit": "mg/dL",
+      "type": "number",
+      "conversionFactor": {
+        "mg/dL": 1,
+        "mmol/L": 18.0182
+      }
+    },
+    {
+      "name": "CSF Protein",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "CSF WBC",
+      "unit": ["cells/mm³"],
+      "baseUnit": "cells/mm³",
+      "type": "number"
+    },
+    {
+      "name": "CSF Neutrophils Percentage",
+      "unit": ["%"],
+      "baseUnit": "%",
+      "type": "number"
+    },
+    {
+      "name": "Temperature",
+      "unit": ["°C"],
+      "baseUnit": "°C",
+      "type": "number"
+    },
+    {
+      "name": "Seizures",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Likely Viral Meningitis",
+      "min": 0,
+      "max": 1,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Indeterminate – Use Clinical Judgment",
+      "min": 2,
+      "max": 3,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Likely Bacterial Meningitis",
+      "min": 4,
+      "max": 5,
+      "color": "#FF6347"
+    }
+  ]
+}

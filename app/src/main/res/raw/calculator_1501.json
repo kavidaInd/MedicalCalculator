@@ -1,0 +1,128 @@
+{
+  "id": 440,
+  "title": "FRAX Score Calculator",
+  "category": 6,
+  "description": "## FRAX Score Calculator\n\nThe FRAX tool estimates a patient’s 10-year probability of hip fracture and major osteoporotic fracture (hip, spine, forearm, or shoulder), using individual risk factors.\n\n> 🦴 **Note:** BMD input is optional but improves accuracy. FRAX is most applicable for patients aged 40–90 years.",
+  "formula": "age + sex + weight + height + previous_fracture + parent_fractured_hip + current_smoking + glucocorticoids + rheumatoid_arthritis + secondary_osteoporosis + alcohol___3_units_day + femoral_neck_t_score",
+  "resultUnit": "10-Year Fracture Risk (%)",
+  "fields": [
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Sex",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Male": 0,
+        "Female": 1
+      }
+    },
+    {
+      "name": "Weight",
+      "type": "number",
+      "unit": ["kg", "lb"],
+      "baseUnit": "kg",
+      "conversionFactor": {
+        "kg": 1,
+        "lb": 0.453592
+      }
+    },
+    {
+      "name": "Height",
+      "type": "number",
+      "unit": ["cm", "inch"],
+      "baseUnit": "cm",
+      "conversionFactor": {
+        "cm": 1,
+        "inch": 2.54
+      }
+    },
+    {
+      "name": "Previous Fracture",
+      "type": "switch",
+      "optionsValue": {
+        "true": 1,
+        "false": 0
+      }
+    },
+    {
+      "name": "Parent Fractured Hip",
+      "type": "switch",
+      "optionsValue": {
+        "true": 1,
+        "false": 0
+      }
+    },
+    {
+      "name": "Current Smoking",
+      "type": "switch",
+      "optionsValue": {
+        "true": 1,
+        "false": 0
+      }
+    },
+    {
+      "name": "Glucocorticoids",
+      "type": "switch",
+      "optionsValue": {
+        "true": 1,
+        "false": 0
+      }
+    },
+    {
+      "name": "Rheumatoid Arthritis",
+      "type": "switch",
+      "optionsValue": {
+        "true": 1,
+        "false": 0
+      }
+    },
+    {
+      "name": "Secondary Osteoporosis",
+      "type": "switch",
+      "optionsValue": {
+        "true": 1,
+        "false": 0
+      }
+    },
+    {
+      "name": "Alcohol ≥ 3 units/day",
+      "type": "switch",
+      "optionsValue": {
+        "true": 1,
+        "false": 0
+      }
+    },
+    {
+      "name": "Femoral Neck T-score",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (<10%)",
+      "min": 0,
+      "max": 9.9,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Risk (10–20%)",
+      "min": 10,
+      "max": 20,
+      "color": "#FFC107"
+    },
+    {
+      "label": "High Risk (>20%)",
+      "min": 20.1,
+      "max": 100,
+      "color": "#F44336"
+    }
+  ]
+}

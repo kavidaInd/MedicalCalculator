@@ -1,0 +1,80 @@
+{
+  "id": 308,
+  "title": "Preeclampsia Risk Calculator",
+  "category": 18,
+  "description": "## Preeclampsia Risk Calculator\n\nThis calculator helps assess a pregnant individual's risk of developing preeclampsia based on established high-risk and moderate-risk factors from clinical guidelines.\n\n### High-Risk Factors (each +2 points):\n- History of preeclampsia\n- Chronic hypertension\n- Diabetes\n- Kidney disease\n- Autoimmune disorders (e.g., lupus, antiphospholipid syndrome)\n\n### Moderate-Risk Factors (each +1 point):\n- First pregnancy\n- Obesity (BMI ≥ 30)\n- Family history of preeclampsia\n- Maternal age ≥ 35\n- Multiple gestation\n\n**Interpretation** is based on total risk score.",
+  "formula": "history_of_preeclampsia + chronic_hypertension + diabetes + kidney_disease + autoimmune_disorder + first_pregnancy + obesity__bmi___30_ + family_history_of_preeclampsia + age___35 + multiple_gestation",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "History of Preeclampsia",
+      "type": "switch",
+      "optionsValue": { "true": 2, "false": 0 }
+    },
+    {
+      "name": "Chronic Hypertension",
+      "type": "switch",
+      "optionsValue": { "true": 2, "false": 0 }
+    },
+    {
+      "name": "Diabetes",
+      "type": "switch",
+      "optionsValue": { "true": 2, "false": 0 }
+    },
+    {
+      "name": "Kidney Disease",
+      "type": "switch",
+      "optionsValue": { "true": 2, "false": 0 }
+    },
+    {
+      "name": "Autoimmune Disorder",
+      "type": "switch",
+      "optionsValue": { "true": 2, "false": 0 }
+    },
+    {
+      "name": "First Pregnancy",
+      "type": "switch",
+      "optionsValue": { "true": 1, "false": 0 }
+    },
+    {
+      "name": "Obesity (BMI ≥ 30)",
+      "type": "switch",
+      "optionsValue": { "true": 1, "false": 0 }
+    },
+    {
+      "name": "Family History of Preeclampsia",
+      "type": "switch",
+      "optionsValue": { "true": 1, "false": 0 }
+    },
+    {
+      "name": "Age ≥ 35",
+      "type": "switch",
+      "optionsValue": { "true": 1, "false": 0 }
+    },
+    {
+      "name": "Multiple Gestation",
+      "type": "switch",
+      "optionsValue": { "true": 1, "false": 0 }
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 1,
+      "label": "Low Risk",
+      "color": "#32CD32"
+    },
+    {
+      "min": 2,
+      "max": 3,
+      "label": "Moderate Risk",
+      "color": "#FFD700"
+    },
+    {
+      "min": 4,
+      "max": 100,
+      "label": "High Risk",
+      "color": "#FF4500"
+    }
+  ]
+}

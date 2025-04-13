@@ -1,0 +1,76 @@
+{
+  "id": 301,
+  "title": "RA Disease Activity Calculator",
+  "category": 18,
+  "description": "## RA Disease Activity Calculator (DAS28)\n\nThis tool calculates the Disease Activity Score for Rheumatoid Arthritis using either ESR or CRP along with tender/swollen joint counts and patient global assessment.\n\n### DAS28 Interpretation:\n- **>5.1**: High disease activity\n- **3.2–5.1**: Moderate disease activity\n- **2.6–3.2**: Low disease activity\n- **<2.6**: Remission\n\n### Formula:\n- **ESR-based**: DAS28 = 0.56 × √(Tender Joint Count) + 0.28 × √(Swollen Joint Count) + 0.70 × ln(ESR) + 0.014 × Patient Global Assessment\n- **CRP-based**: DAS28 = 0.56 × √(Tender Joint Count) + 0.28 × √(Swollen Joint Count) + 0.36 × ln(CRP + 1) + 0.014 × Patient Global Assessment + 0.96",
+  "formula": "if(inflammatory_marker_type == 1, 0.56 * sqrt(tender_joint_count) + 0.28 * sqrt(swollen_joint_count) + 0.70 * ln(esr) + 0.014 * patient_global_assessment, 0.56 * sqrt(tender_joint_count) + 0.28 * sqrt(swollen_joint_count) + 0.36 * ln(crp + 1) + 0.014 * patient_global_assessment + 0.96)",
+  "resultUnit": "DAS28 Score",
+  "fields": [
+    {
+      "name": "Inflammatory Marker Type",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "ESR": 1,
+        "CRP": 2
+      }
+    },
+    {
+      "name": "Tender Joint Count",
+      "unit": ["joints"],
+      "baseUnit": "joints",
+      "type": "number"
+    },
+    {
+      "name": "Swollen Joint Count",
+      "unit": ["joints"],
+      "baseUnit": "joints",
+      "type": "number"
+    },
+    {
+      "name": "ESR",
+      "unit": ["mm/hr"],
+      "baseUnit": "mm/hr",
+      "type": "number"
+    },
+    {
+      "name": "CRP",
+      "unit": ["mg/L"],
+      "baseUnit": "mg/L",
+      "type": "number"
+    },
+    {
+      "name": "Patient Global Assessment",
+      "unit": ["mm"],
+      "baseUnit": "mm",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "High Disease Activity",
+      "min": 5.1,
+      "max": 100,
+      "color": "#FF4500"
+    },
+    {
+      "label": "Moderate Disease Activity",
+      "min": 3.2,
+      "max": 5.1,
+      "color": "#FFA500"
+    },
+    {
+      "label": "Low Disease Activity",
+      "min": 2.6,
+      "max": 3.2,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Remission",
+      "min": 0,
+      "max": 2.6,
+      "color": "#32CD32"
+    }
+  ]
+}

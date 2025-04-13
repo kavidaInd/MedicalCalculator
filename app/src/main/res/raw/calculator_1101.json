@@ -1,0 +1,92 @@
+{
+  "id": 305,
+  "title": "Pediatric Growth Chart",
+  "category": 21,
+  "description": "## Pediatric Growth Chart\n\nThis calculator estimates a child's growth parameters (height, weight, and head circumference) based on age and sex, and compares them to standard percentiles using growth charts from the WHO or CDC. It can help identify growth disorders and nutritional issues.\n\n> **Note:** This tool provides estimates and should be used alongside clinical judgment and official growth chart data.",
+  "formula": "0",
+  "resultUnit": "Percentile",
+  "fields": [
+    {
+      "name": "Age",
+      "unit": ["months", "years"],
+      "baseUnit": "months",
+      "type": "number",
+      "conversionFactor": {
+        "months": 1,
+        "years": 12
+      }
+    },
+    {
+      "name": "Sex",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Male": 1,
+        "Female": 0
+      }
+    },
+    {
+      "name": "Height",
+      "unit": ["cm", "in"],
+      "baseUnit": "cm",
+      "type": "number",
+      "conversionFactor": {
+        "cm": 1,
+        "in": 2.54
+      }
+    },
+    {
+      "name": "Weight",
+      "unit": ["kg", "lb"],
+      "baseUnit": "kg",
+      "type": "number",
+      "conversionFactor": {
+        "kg": 1,
+        "lb": 0.453592
+      }
+    },
+    {
+      "name": "Head Circumference",
+      "unit": ["cm", "in"],
+      "baseUnit": "cm",
+      "type": "number",
+      "conversionFactor": {
+        "cm": 1,
+        "in": 2.54
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Below 3rd percentile - Possible growth delay",
+      "min": 0,
+      "max": 2.9,
+      "color": "#FF6347"
+    },
+    {
+      "label": "3rd–15th percentile - Low average",
+      "min": 3,
+      "max": 14.9,
+      "color": "#FFA500"
+    },
+    {
+      "label": "15th–85th percentile - Normal growth",
+      "min": 15,
+      "max": 84.9,
+      "color": "#32CD32"
+    },
+    {
+      "label": "85th–97th percentile - High average",
+      "min": 85,
+      "max": 96.9,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Above 97th percentile - Possible overgrowth",
+      "min": 97,
+      "max": 100,
+      "color": "#9370DB"
+    }
+  ]
+}

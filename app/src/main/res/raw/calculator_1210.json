@@ -1,0 +1,58 @@
+{
+  "id": 312,
+  "title": "Fetal Weight Estimator",
+  "category": 18,
+  "description": "## Fetal Weight Estimator (Hadlock Formula)\n\nThis calculator estimates fetal weight using ultrasound measurements. The formula is based on the Hadlock regression model, which is widely used in obstetric practice.\n\n### Inputs Used:\n- Biparietal Diameter (BPD)\n- Head Circumference (HC)\n- Abdominal Circumference (AC)\n- Femur Length (FL)\n\n**Estimated weight is given in grams (g).**\n\nFormula: `10^(1.3596 + 0.0064 × HC + 0.0424 × AC + 0.174 × FL + 0.00061 × BPD × AC - 0.00386 × AC × FL)`",
+  "formula": "10^(1.3596 + 0.0064 * head_circumference + 0.0424 * abdominal_circumference + 0.174 * femur_length + 0.00061 * biparietal_diameter * abdominal_circumference - 0.00386 * abdominal_circumference * femur_length)",
+  "resultUnit": "grams",
+  "fields": [
+    {
+      "name": "Biparietal Diameter",
+      "unit": ["mm"],
+      "baseUnit": "mm",
+      "type": "number",
+      "hint": "Enter BPD in millimeters"
+    },
+    {
+      "name": "Head Circumference",
+      "unit": ["mm"],
+      "baseUnit": "mm",
+      "type": "number",
+      "hint": "Enter HC in millimeters"
+    },
+    {
+      "name": "Abdominal Circumference",
+      "unit": ["mm"],
+      "baseUnit": "mm",
+      "type": "number",
+      "hint": "Enter AC in millimeters"
+    },
+    {
+      "name": "Femur Length",
+      "unit": ["mm"],
+      "baseUnit": "mm",
+      "type": "number",
+      "hint": "Enter FL in millimeters"
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 2499,
+      "label": "Low Birth Weight",
+      "color": "#FF4500"
+    },
+    {
+      "min": 2500,
+      "max": 3999,
+      "label": "Normal Weight",
+      "color": "#32CD32"
+    },
+    {
+      "min": 4000,
+      "max": 6000,
+      "label": "Macrosomia",
+      "color": "#FFA500"
+    }
+  ]
+}

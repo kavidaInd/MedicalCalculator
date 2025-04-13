@@ -1,0 +1,162 @@
+{
+  "id": 424,
+  "title": "DLQI (Dermatology Life Quality Index)",
+  "category": 17,
+  "description": "## Dermatology Life Quality Index (DLQI)\n\nThe DLQI is a widely used dermatology-specific quality of life questionnaire with 10 questions assessing the impact of skin diseases on different aspects of a patient's life.\n\n### **Each question is scored as:**\n- Very much: 3\n- A lot: 2\n- A little: 1\n- Not at all / Not relevant: 0\n\n### **Total Score Range:** 0–30\n\n> 🧾 Higher scores indicate greater impairment in quality of life.",
+  "formula": "symptoms_and_feelings + embarrassment_or_self_consciousness + shopping_or_home_garden_activities + clothing_choice + social_or_leisure_activities + sport + work_or_studying + relationship_or_sexual_difficulties + treatment_difficulties + impact_on_daily_life",
+  "resultUnit": "DLQI Score",
+  "fields": [
+    {
+      "name": "Symptoms and feelings",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little": 1,
+        "A lot": 2,
+        "Very much": 3
+      }
+    },
+    {
+      "name": "Embarrassment or self-consciousness",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little": 1,
+        "A lot": 2,
+        "Very much": 3
+      }
+    },
+    {
+      "name": "Shopping or home/garden activities",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little": 1,
+        "A lot": 2,
+        "Very much": 3
+      }
+    },
+    {
+      "name": "Clothing choice",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little": 1,
+        "A lot": 2,
+        "Very much": 3
+      }
+    },
+    {
+      "name": "Social or leisure activities",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little": 1,
+        "A lot": 2,
+        "Very much": 3
+      }
+    },
+    {
+      "name": "Sport",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little": 1,
+        "A lot": 2,
+        "Very much": 3
+      }
+    },
+    {
+      "name": "Work or studying",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little": 1,
+        "A lot": 2,
+        "Very much": 3
+      }
+    },
+    {
+      "name": "Relationship or sexual difficulties",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little": 1,
+        "A lot": 2,
+        "Very much": 3
+      }
+    },
+    {
+      "name": "Treatment difficulties",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little": 1,
+        "A lot": 2,
+        "Very much": 3
+      }
+    },
+    {
+      "name": "Impact on daily life",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little": 1,
+        "A lot": 2,
+        "Very much": 3
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "No effect on patient’s life (0–1)",
+      "min": 0,
+      "max": 1,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Small effect (2–5)",
+      "min": 2,
+      "max": 5,
+      "color": "#8BC34A"
+    },
+    {
+      "label": "Moderate effect (6–10)",
+      "min": 6,
+      "max": 10,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Very large effect (11–20)",
+      "min": 11,
+      "max": 20,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Extremely large effect (21–30)",
+      "min": 21,
+      "max": 30,
+      "color": "#F44336"
+    }
+  ]
+}

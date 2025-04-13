@@ -1,0 +1,114 @@
+{
+  "id": 189,
+  "title": "Survival Rate Estimator",
+  "category": 9,
+  "description": "## Survival Rate Estimator\n\nThis calculator provides an estimate of the 5-year survival rate based on patient-specific risk factors. It uses a baseline 5-year survival rate and deducts weighted penalties based on risk indicators.\n\n### **Inputs Considered:**\n- **Age**\n- **Sex**\n- **Cancer Stage**\n- **Comorbidities** (Diabetes, Heart Disease, COPD)\n- **Performance Status** (ECOG Scale)\n\n> ⚠️ This is a simplified estimation tool and **should not** replace clinical judgment or disease-specific risk models. Always consult with specialists and use validated prediction tools where appropriate.\n\n### **Calculation Logic:**\nStarts from a base 5-year survival rate of 85% and subtracts weighted scores based on risk factors.",
+  "formula": "85 - (if(age > 70, 10, 0)) - (if(sex == 1, 0, 2)) - (if(cancer_stage == 1, 5, if(cancer_stage == 2, 10, if(cancer_stage == 3, 20, if(cancer_stage == 4, 35, 0))))) - (if(diabetes == 1, 5, 0)) - (if(heart_disease == 1, 7, 0)) - (if(copd == 1, 5, 0)) - (performance_status__ecog_ * 3)",
+  "resultUnit": "% 5-year survival",
+  "fields": [
+    {
+      "name": "Age",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "type": "number"
+    },
+    {
+      "name": "Sex",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Male": 1,
+        "Female": 0
+      }
+    },
+    {
+      "name": "Cancer Stage",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Stage I": 1,
+        "Stage II": 2,
+        "Stage III": 3,
+        "Stage IV": 4,
+        "Unknown": 0
+      }
+    },
+    {
+      "name": "Diabetes",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Heart Disease",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "COPD",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Performance Status (ECOG)",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "0 (Fully active)": 0,
+        "1 (Restricted in strenuous activity)": 1,
+        "2 (Ambulatory but unable to work)": 2,
+        "3 (Limited self-care)": 3,
+        "4 (Completely disabled)": 4
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Excellent Prognosis",
+      "min": 71,
+      "max": 100,
+      "color": "#32CD32"
+    },
+    {
+      "label": "Good Prognosis",
+      "min": 51,
+      "max": 70,
+      "color": "#ADFF2F"
+    },
+    {
+      "label": "Moderate Prognosis",
+      "min": 31,
+      "max": 50,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Poor Prognosis",
+      "min": 11,
+      "max": 30,
+      "color": "#FF8C00"
+    },
+    {
+      "label": "Very Poor Prognosis",
+      "min": 0,
+      "max": 10,
+      "color": "#FF4500"
+    }
+  ]
+}

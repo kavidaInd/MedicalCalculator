@@ -1,0 +1,94 @@
+{
+  "id": 198,
+  "title": "HAQ Score Calculator",
+  "category": 9,
+  "description": "## HAQ (Health Assessment Questionnaire) Score Calculator\n\nThe Health Assessment Questionnaire (HAQ) is used to assess a patient's level of functional ability, particularly in those with rheumatic diseases like rheumatoid arthritis. It evaluates difficulty in performing daily activities across 8 domains, each scored from 0 to 3:\n\n- 0 = Without any difficulty\n- 1 = With some difficulty\n- 2 = With much difficulty\n- 3 = Unable to do\n\nThe HAQ score is the average of the highest scores from each domain.\n\n### Formula:\n**HAQ = (sum of max scores from each domain) / 8**\n\n### Interpretation:\n- **0–1**: Mild to moderate disability\n- **1–2**: Moderate to severe disability\n- **2–3**: Severe to very severe disability",
+  "formula": "(dressing + arising + eating + walking + hygiene + reach + grip + activities) / 8",
+  "resultUnit": "HAQ Score",
+  "fields": [
+    {
+      "name": "Dressing",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "Arising",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "Eating",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "Walking",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "Hygiene",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "Reach",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "Grip",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "Activities",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 3
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Mild to Moderate Disability",
+      "min": 0,
+      "max": 1,
+      "color": "#87CEEB"
+    },
+    {
+      "label": "Moderate to Severe Disability",
+      "min": 1.01,
+      "max": 2,
+      "color": "#FFA500"
+    },
+    {
+      "label": "Severe to Very Severe Disability",
+      "min": 2.01,
+      "max": 3,
+      "color": "#FF4500"
+    }
+  ]
+}

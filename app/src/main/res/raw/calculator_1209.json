@@ -1,0 +1,77 @@
+{
+  "id": 311,
+  "title": "VBAC Success Calculator",
+  "category": 18,
+  "description": "## VBAC Success Calculator\n\nThis calculator estimates the probability of a successful vaginal birth after cesarean (VBAC) using maternal characteristics and obstetric history. It is intended to support shared decision-making in candidates for trial of labor after cesarean (TOLAC).\n\n### Factors Used:\n- Maternal age\n- Body Mass Index (BMI)\n- Race/Ethnicity\n- Prior vaginal delivery\n- Prior VBAC\n- Reason for prior cesarean\n\n### Note:\nThis is based on the Grobman model and provides an estimated probability. Clinical judgment should always guide decisions.",
+  "formula": "(1 / (1 + exp(-(-0.06 * age + 0.5 * prior_vaginal_delivery + 1.0 * prior_vbac - 0.2 * bmi + 0.8 * prior_vaginal_delivery + race_ethnicity)))) * 100",
+  "resultUnit": "% Success Probability",
+  "fields": [
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "BMI",
+      "type": "number",
+      "unit": ["kg/m²"],
+      "baseUnit": "kg/m²"
+    },
+    {
+      "name": "Race/Ethnicity",
+      "type": "select",
+      "optionsValue": {
+        "White": 0,
+        "Black": -0.8,
+        "Hispanic": -0.6,
+        "Other": -0.3
+      }
+    },
+    {
+      "name": "Prior Vaginal Delivery",
+      "type": "switch",
+      "optionsValue": {
+        "true": 1,
+        "false": 0
+      }
+    },
+    {
+      "name": "Prior VBAC",
+      "type": "switch",
+      "optionsValue": {
+        "true": 1,
+        "false": 0
+      }
+    },
+    {
+      "name": "Reason for Prior Cesarean",
+      "type": "select",
+      "optionsValue": {
+        "Non-recurrent (e.g. breech)": 1,
+        "Recurrent (e.g. CPD, failure to progress)": 0
+      },
+      "baseUnit": "non_recurrent"
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 49.9,
+      "label": "Low chance of VBAC success",
+      "color": "#FF6347"
+    },
+    {
+      "min": 50,
+      "max": 79.9,
+      "label": "Moderate chance of VBAC success",
+      "color": "#FFD700"
+    },
+    {
+      "min": 80,
+      "max": 100,
+      "label": "High chance of VBAC success",
+      "color": "#32CD32"
+    }
+  ]
+}

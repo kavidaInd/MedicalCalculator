@@ -1,0 +1,108 @@
+{
+  "id": 512,
+  "title": "Bell's Palsy Severity Score",
+  "category": 18,
+  "description": "## Bell's Palsy Severity Score\n\nBell's Palsy Severity Score is used to assess the severity of facial nerve dysfunction in individuals with Bell's palsy. The score includes several components, including facial weakness, loss of taste, and the degree of facial paralysis.",
+  "formula": "facial_weakness + loss_of_taste + facial_paralysis + eyelid_closure + eyebrow_movement + nasolabial_fold",
+  "resultUnit": "Bell's Palsy Severity Score",
+  "fields": [
+    {
+      "name": "Facial Weakness",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Loss of Taste",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Facial Paralysis",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Eyelid Closure",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Normal": 0,
+        "Mild Difficulty": 1,
+        "Moderate Difficulty": 2,
+        "Severe Difficulty": 3
+      }
+    },
+    {
+      "name": "Eyebrow Movement",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Normal": 0,
+        "Mild Weakness": 1,
+        "Moderate Weakness": 2,
+        "Severe Weakness": 3
+      }
+    },
+    {
+      "name": "Nasolabial Fold",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Normal": 0,
+        "Mild Flattening": 1,
+        "Moderate Flattening": 2,
+        "Severe Flattening": 3
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 3,
+      "label": "Mild Bell's Palsy",
+      "color": "#32CD32"
+    },
+    {
+      "min": 4,
+      "max": 9,
+      "label": "Moderate Bell's Palsy",
+      "color": "#FFD700"
+    },
+    {
+      "min": 10,
+      "max": 15,
+      "label": "Severe Bell's Palsy",
+      "color": "#FF6347"
+    },
+    {
+      "min": 16,
+      "max": 18,
+      "label": "Very Severe Bell's Palsy",
+      "color": "#FF0000"
+    }
+  ]
+}

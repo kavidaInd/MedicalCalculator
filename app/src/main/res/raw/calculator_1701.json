@@ -1,0 +1,106 @@
+{
+  "id": 455,
+  "title": "Epworth Sleepiness Scale",
+  "category": 16,
+  "description": "## Epworth Sleepiness Scale (ESS)\n\nThe Epworth Sleepiness Scale (ESS) is a self-administered questionnaire used to measure daytime sleepiness. The ESS is commonly used to assess the severity of sleepiness in individuals with suspected sleep disorders such as sleep apnea.\n\n### **Scale Criteria:**\n- The scale consists of 8 questions that assess the likelihood of dozing off in various situations.\n- Each question is scored from 0 (would never doze) to 3 (high chance of dozing).",
+  "formula": "sleeping_while_sitting_and_reading + lying_down_to_rest_in_the_afternoon_when_circumstances_permit + watching_television + sitting_inactive_in_a_public_place__e_g___a_theater_or_a_meeting_ + reading + being_a_passenger_in_a_car_for_an_hour_without_a_break + sitting_after_lunch_without_alcohol",
+  "resultUnit": "Total Sleepiness Score",
+  "fields": [
+    {
+      "name": "Sleeping while sitting and reading",
+      "type": "select",
+      "optionsValue": {
+        "0 (Would never doze)": 0,
+        "1 (Slight chance of dozing)": 1,
+        "2 (Moderate chance of dozing)": 2,
+        "3 (High chance of dozing)": 3
+      }
+    },
+    {
+      "name": "Lying down to rest in the afternoon when circumstances permit",
+      "type": "select",
+      "optionsValue": {
+        "0 (Would never doze)": 0,
+        "1 (Slight chance of dozing)": 1,
+        "2 (Moderate chance of dozing)": 2,
+        "3 (High chance of dozing)": 3
+      }
+    },
+    {
+      "name": "Watching television",
+      "type": "select",
+      "optionsValue": {
+        "0 (Would never doze)": 0,
+        "1 (Slight chance of dozing)": 1,
+        "2 (Moderate chance of dozing)": 2,
+        "3 (High chance of dozing)": 3
+      }
+    },
+    {
+      "name": "Sitting inactive in a public place (e.g., a theater or a meeting)",
+      "type": "select",
+      "optionsValue": {
+        "0 (Would never doze)": 0,
+        "1 (Slight chance of dozing)": 1,
+        "2 (Moderate chance of dozing)": 2,
+        "3 (High chance of dozing)": 3
+      }
+    },
+    {
+      "name": "Reading",
+      "type": "select",
+      "optionsValue": {
+        "0 (Would never doze)": 0,
+        "1 (Slight chance of dozing)": 1,
+        "2 (Moderate chance of dozing)": 2,
+        "3 (High chance of dozing)": 3
+      }
+    },
+    {
+      "name": "Being a passenger in a car for an hour without a break",
+      "type": "select",
+      "optionsValue": {
+        "0 (Would never doze)": 0,
+        "1 (Slight chance of dozing)": 1,
+        "2 (Moderate chance of dozing)": 2,
+        "3 (High chance of dozing)": 3
+      }
+    },
+    {
+      "name": "Sitting after lunch without alcohol",
+      "type": "select",
+      "optionsValue": {
+        "0 (Would never doze)": 0,
+        "1 (Slight chance of dozing)": 1,
+        "2 (Moderate chance of dozing)": 2,
+        "3 (High chance of dozing)": 3
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 7,
+      "label": "Normal Sleepiness",
+      "color": "#32CD32"
+    },
+    {
+      "min": 8,
+      "max": 14,
+      "label": "Mild Sleepiness",
+      "color": "#FFD700"
+    },
+    {
+      "min": 15,
+      "max": 21,
+      "label": "Moderate Sleepiness",
+      "color": "#FF6347"
+    },
+    {
+      "min": 22,
+      "max": 24,
+      "label": "Severe Sleepiness",
+      "color": "#FF0000"
+    }
+  ]
+}

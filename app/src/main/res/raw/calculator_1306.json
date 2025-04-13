@@ -1,0 +1,50 @@
+{
+  "id": 426,
+  "title": "Nail Psoriasis Severity Index (NAPSI)",
+  "category": 17,
+  "description": "## Nail Psoriasis Severity Index (NAPSI)\n\nThe NAPSI is a scoring tool used to assess the severity of nail psoriasis. It evaluates each fingernail for features of nail matrix and nail bed involvement.\n\n- **Matrix Features:** pitting, leukonychia, red spots in the lunula, crumbling\n- **Bed Features:** onycholysis, splinter hemorrhages, oil drop (salmon patch) discoloration, subungual hyperkeratosis\n\nEach nail is divided into quadrants:\n- **1 point per quadrant** if any matrix or bed sign is present\n- **Maximum score per nail:** 8 (4 matrix + 4 bed quadrants)\n- **Total for 10 fingernails:** max score = 80",
+  "formula": "(total_matrix_involved_quadrants + total_bed_involved_quadrants)",
+  "resultUnit": "NAPSI Score (0–80)",
+  "fields": [
+    {
+      "name": "Total Matrix-Involved Quadrants",
+      "type": "slider",
+      "unit": ["quadrants"],
+      "baseUnit": "quadrants",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "name": "Total Bed-Involved Quadrants",
+      "type": "slider",
+      "unit": ["quadrants"],
+      "baseUnit": "quadrants",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 0
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Mild Nail Psoriasis (0–20)",
+      "min": 0,
+      "max": 20,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Nail Psoriasis (21–40)",
+      "min": 21,
+      "max": 40,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Severe Nail Psoriasis (41–80)",
+      "min": 41,
+      "max": 80,
+      "color": "#F44336"
+    }
+  ]
+}

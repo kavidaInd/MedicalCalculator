@@ -1,0 +1,66 @@
+{
+  "id": 593,
+  "title": "Gallstone Probability Calculator",
+  "category": 26,
+  "description": "## Gallstone Probability Calculator\n\nEstimates the likelihood of gallstones in patients with upper abdominal symptoms using common clinical features. Useful in deciding whether to pursue imaging or surgical consultation.\n\n> ⚠️ This is an estimation tool. Always correlate with imaging and clinical judgment.",
+  "formula": "if(age > 40, 1, 0) + if(female, 1, 0) + if(bmi >= 30, 1, 0) + if(right_upper_quadrant_pain, 2, 0) + if(pain_after_fatty_meals, 1, 0) + if(nausea_or_vomiting, 1, 0)",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Female",
+      "type": "switch",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    },
+    {
+      "name": "BMI",
+      "type": "number",
+      "unit": ["kg/m²"],
+      "baseUnit": "kg/m²"
+    },
+    {
+      "name": "Right Upper Quadrant Pain",
+      "type": "switch",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    },
+    {
+      "name": "Pain After Fatty Meals",
+      "type": "switch",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    },
+    {
+      "name": "Nausea or Vomiting",
+      "type": "switch",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low probability (0–2)",
+      "min": 0,
+      "max": 2,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate probability (3–4)",
+      "min": 3,
+      "max": 4,
+      "color": "#FFC107"
+    },
+    {
+      "label": "High probability (5–7)",
+      "min": 5,
+      "max": 7,
+      "color": "#F44336"
+    }
+  ]
+}

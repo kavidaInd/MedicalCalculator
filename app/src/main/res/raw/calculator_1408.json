@@ -1,0 +1,48 @@
+{
+  "id": 438,
+  "title": "Post-Void Residual Volume Calculator",
+  "category": 5,
+  "description": "## Post-Void Residual (PVR) Volume Calculator\n\nThis calculator estimates the **post-void residual urine volume** using bladder dimensions measured via ultrasound. It helps assess incomplete bladder emptying, often used in urology evaluations.\n\n### **Formula Used:**\n**PVR Volume = Length × Width × Height × 0.52**\n\n> 📌 Units typically used are in centimeters (cm), and the result is in milliliters (mL).",
+  "formula": "length * width * height * 0.52",
+  "resultUnit": "mL",
+  "fields": [
+    {
+      "name": "Length",
+      "type": "number",
+      "unit": ["cm"],
+      "baseUnit": "cm"
+    },
+    {
+      "name": "Width",
+      "type": "number",
+      "unit": ["cm"],
+      "baseUnit": "cm"
+    },
+    {
+      "name": "Height",
+      "type": "number",
+      "unit": ["cm"],
+      "baseUnit": "cm"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal (≤ 50 mL)",
+      "min": 0,
+      "max": 50,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Borderline (51–100 mL)",
+      "min": 51,
+      "max": 100,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Elevated (> 100 mL)",
+      "min": 101,
+      "max": 1000,
+      "color": "#F44336"
+    }
+  ]
+}

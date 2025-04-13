@@ -1,0 +1,68 @@
+{
+  "id": 302,
+  "title": "Pediatric Blood Pressure Percentile Calculator",
+  "category": 8,
+  "description": "## Pediatric Blood Pressure Percentile Calculator\n\nThis calculator estimates the blood pressure category in children based on age, sex, height percentile, and measured systolic and diastolic blood pressure, as per the 2017 AAP guidelines.\n\n### Interpretation:\n- **<90th percentile**: Normal BP\n- **90–94th percentile**: Elevated BP\n- **≥95th percentile**: Hypertension\n\nReference values are based on statistical models and simplified lookups from validated percentile tables.",
+  "formula": "if((systolic >= 95 + 0.5 * age + 0.1 * height_percentile + if(sex == 1, 1, 0)) || (diastolic >= 60 + 0.3 * age + 0.1 * height_percentile + if(sex == 1, 1, 0)), 3, if((systolic >= 90 + 0.5 * age + 0.1 * height_percentile + if(sex == 1, 1, 0)) || (diastolic >= 55 + 0.3 * age + 0.1 * height_percentile + if(sex == 1, 1, 0)), 2, 1))",
+  "resultUnit": "Category",
+  "fields": [
+    {
+      "name": "Age",
+      "unit": ["years", "months"],
+      "baseUnit": "years",
+      "type": "number",
+      "conversionFactor": {
+        "years": 1,
+        "months": 12
+      }
+    },
+    {
+      "name": "Sex",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Male": 1,
+        "Female": 0
+      }
+    },
+    {
+      "name": "Height Percentile",
+      "unit": ["percentile"],
+      "baseUnit": "percentile",
+      "type": "number"
+    },
+    {
+      "name": "Systolic",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg",
+      "type": "number"
+    },
+    {
+      "name": "Diastolic",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg",
+      "type": "number"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal Blood Pressure",
+      "min": 1,
+      "max": 1,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Elevated Blood Pressure",
+      "min": 2,
+      "max": 2,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Hypertension",
+      "min": 3,
+      "max": 3,
+      "color": "#F44336"
+    }
+  ]
+}

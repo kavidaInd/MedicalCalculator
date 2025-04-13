@@ -61,4 +61,9 @@
     <string name="empty_bookmarks_message">You don\'t have any bookmarks yet</string>
     <string name="delete_bookmarks_alert_dialog_title">Are you sure you want to delete your bookmarks?</string>
     <string name="unknown">Unknown</string>
+
+    <string name="search_placeholder" translatable="false">Search calculators...</string>
+    <string name="no_results" translatable="false">No results found.</string>
+    <string name="no_description">No description available</string>
+
 </resources>

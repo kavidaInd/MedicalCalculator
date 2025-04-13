@@ -1,0 +1,108 @@
+{
+  "id": 425,
+  "title": "Melanoma Risk Calculator",
+  "category": 17,
+  "description": "## Melanoma Risk Calculator\n\nThis calculator estimates the risk of cutaneous melanoma based on common clinical and demographic risk factors. It is **not diagnostic** but can help guide clinical attention and screening frequency.\n\n### **Risk Factors Considered:**\n- Personal or family history of melanoma\n- Fair skin type (Fitzpatrick I–II)\n- Presence of dysplastic (atypical) nevi\n- >50 total moles\n- History of sunburns\n- Immunosuppression\n- Age and gender\n\n> 🧴 **Note:** This tool is for educational purposes and does not replace clinical judgment.",
+  "formula": "personal_history_of_melanoma + family_history_of_melanoma + fair_skin__fitzpatrick_i_ii_ + atypical_nevi__dysplastic_moles_ + more_than_50_moles + history_of__5_sunburns + immunosuppression + age___60 + male_gender",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Personal History of Melanoma",
+      "type": "switch",
+      "optionsValue": {
+        "true": 3,
+        "false": 0
+      }
+    },
+    {
+      "name": "Family History of Melanoma",
+      "type": "switch",
+      "optionsValue": {
+        "true": 2,
+        "false": 0
+      }
+    },
+    {
+      "name": "Fair Skin (Fitzpatrick I–II)",
+      "type": "switch",
+      "optionsValue": {
+        "true": 2,
+        "false": 0
+      }
+    },
+    {
+      "name": "Atypical Nevi (Dysplastic Moles)",
+      "type": "switch",
+      "optionsValue": {
+        "true": 2,
+        "false": 0
+      }
+    },
+    {
+      "name": "More Than 50 Moles",
+      "type": "switch",
+      "optionsValue": {
+        "true": 1,
+        "false": 0
+      }
+    },
+    {
+      "name": "History of ≥5 Sunburns",
+      "type": "switch",
+      "optionsValue": {
+        "true": 1,
+        "false": 0
+      }
+    },
+    {
+      "name": "Immunosuppression",
+      "type": "switch",
+      "optionsValue": {
+        "true": 2,
+        "false": 0
+      }
+    },
+    {
+      "name": "Age ≥ 60",
+      "type": "switch",
+      "optionsValue": {
+        "true": 1,
+        "false": 0
+      }
+    },
+    {
+      "name": "Male Gender",
+      "type": "switch",
+      "optionsValue": {
+        "true": 1,
+        "false": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (0–2 points)",
+      "min": 0,
+      "max": 2,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Risk (3–5 points)",
+      "min": 3,
+      "max": 5,
+      "color": "#FFC107"
+    },
+    {
+      "label": "High Risk (6–9 points)",
+      "min": 6,
+      "max": 9,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Very High Risk (10+ points)",
+      "min": 10,
+      "max": 100,
+      "color": "#F44336"
+    }
+  ]
+}

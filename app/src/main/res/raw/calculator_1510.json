@@ -1,0 +1,79 @@
+{
+  "id": 449,
+  "title": "Muscle Strength Grading Calculator",
+  "category": 16,
+  "description": "## Muscle Strength Grading Calculator\n\nThis tool helps assess muscle strength based on the **Medical Research Council (MRC) grading system**, ranging from 0 (no contraction) to 5 (normal strength).\n\n### **Grading Criteria:**\n- **Grade 0:** No contraction\n- **Grade 1:** Flicker or trace of contraction\n- **Grade 2:** Active movement with gravity eliminated\n- **Grade 3:** Active movement against gravity\n- **Grade 4:** Active movement against gravity and some resistance\n- **Grade 5:** Normal strength\n\nSelect the muscle group and assign a strength grade based on examination findings.",
+  "formula": "muscle_grade",
+  "resultUnit": "MRC Grade",
+  "fields": [
+    {
+      "name": "Muscle Group",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Deltoid": 1,
+        "Biceps": 2,
+        "Triceps": 3,
+        "Wrist Extensors": 4,
+        "Finger Flexors": 5,
+        "Quadriceps": 6,
+        "Hamstrings": 7,
+        "Tibialis Anterior": 8,
+        "Gastrocnemius": 9
+      }
+    },
+    {
+      "name": "Muscle Grade",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "0 - No contraction": 0,
+        "1 - Flicker or trace contraction": 1,
+        "2 - Active movement with gravity eliminated": 2,
+        "3 - Active movement against gravity": 3,
+        "4 - Active movement against gravity and resistance": 4,
+        "5 - Normal strength": 5
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 0,
+      "label": "Grade 0: No contraction",
+      "color": "#B22222"
+    },
+    {
+      "min": 1,
+      "max": 1,
+      "label": "Grade 1: Flicker or trace contraction",
+      "color": "#DC143C"
+    },
+    {
+      "min": 2,
+      "max": 2,
+      "label": "Grade 2: Active movement with gravity eliminated",
+      "color": "#FF8C00"
+    },
+    {
+      "min": 3,
+      "max": 3,
+      "label": "Grade 3: Active movement against gravity",
+      "color": "#FFD700"
+    },
+    {
+      "min": 4,
+      "max": 4,
+      "label": "Grade 4: Active movement against resistance",
+      "color": "#9ACD32"
+    },
+    {
+      "min": 5,
+      "max": 5,
+      "label": "Grade 5: Normal strength",
+      "color": "#32CD32"
+    }
+  ]
+}

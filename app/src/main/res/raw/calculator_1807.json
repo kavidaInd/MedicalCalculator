@@ -1,0 +1,290 @@
+{
+  "id": 519,
+  "title": "PCL-5 (PTSD Checklist for DSM-5)",
+  "category": 20,
+  "description": "## PCL-5 – PTSD Checklist for DSM-5\n\nThe PCL-5 is a 20-item self-report measure that assesses the 20 DSM-5 symptoms of PTSD. Each item is scored from 0 (Not at all) to 4 (Extremely), reflecting how much a person has been bothered by that symptom in the past month.\n\n> 📋 A total score of 33 or more suggests probable PTSD. Higher scores indicate greater symptom severity.",
+  "formula": "repeated_disturbing_memories__thoughts__or_images_of_the_stressful_experience_ + repeated_disturbing_dreams_of_the_stressful_experience_ + suddenly_feeling_or_acting_as_if_the_stressful_experience_were_actually_happening_again__as_if_you_were_actually_back_there_reliving_it__ + feeling_very_upset_when_something_reminded_you_of_the_stressful_experience_ + having_strong_physical_reactions_when_something_reminded_you_of_the_stressful_experience_ + avoiding_memories__thoughts__or_feelings_related_to_the_stressful_experience_ + avoiding_external_reminders__people__places__conversations__activities__objects__or_situations__that_arouse_distressing_memories_of_the_stressful_experience_ + trouble_remembering_important_parts_of_the_stressful_experience_ + having_strong_negative_beliefs_about_yourself__other_people__or_the_world_ + blaming_yourself_or_someone_else_for_the_stressful_experience_or_what_happened_after_it_ + having_strong_negative_feelings_such_as_fear__horror__anger__guilt__or_shame_ + loss_of_interest_in_activities_you_used_to_enjoy_ + feeling_distant_or_cut_off_from_other_people_ + trouble_experiencing_positive_feelings__for_example__being_unable_to_feel_happiness_or_have_loving_feelings_for_people_close_to_you__ + irritable_behavior__angry_outbursts__or_acting_aggressively_ + being__super_alert__or_watchful_or_on_guard_ + feeling_jumpy_or_easily_startled_ + having_difficulty_concentrating_ + trouble_falling_or_staying_asleep_ + taking_too_many_risks_or_doing_things_that_could_cause_harm_",
+  "resultUnit": "PCL-5 Score",
+  "fields": [
+    {
+      "name": "Repeated disturbing memories, thoughts, or images of the stressful experience?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Repeated disturbing dreams of the stressful experience?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Suddenly feeling or acting as if the stressful experience were actually happening again (as if you were actually back there reliving it)?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Feeling very upset when something reminded you of the stressful experience?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Having strong physical reactions when something reminded you of the stressful experience?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Avoiding memories, thoughts, or feelings related to the stressful experience?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Avoiding external reminders (people, places, conversations, activities, objects, or situations) that arouse distressing memories of the stressful experience?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Trouble remembering important parts of the stressful experience?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Having strong negative beliefs about yourself, other people, or the world?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Blaming yourself or someone else for the stressful experience or what happened after it?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Having strong negative feelings such as fear, horror, anger, guilt, or shame?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Loss of interest in activities you used to enjoy?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Feeling distant or cut off from other people?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Trouble experiencing positive feelings (for example, being unable to feel happiness or have loving feelings for people close to you)?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Irritable behavior, angry outbursts, or acting aggressively?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Being \"super alert\" or watchful or on guard?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Feeling jumpy or easily startled?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Having difficulty concentrating?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Trouble falling or staying asleep?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    },
+    {
+      "name": "Taking too many risks or doing things that could cause harm?",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little bit": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Extremely": 4
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 32,
+      "label": "Subclinical",
+      "color": "#4CAF50"
+    },
+    {
+      "min": 33,
+      "max": 44,
+      "label": "Probable PTSD (Mild–Moderate)",
+      "color": "#FFC107"
+    },
+    {
+      "min": 45,
+      "max": 80,
+      "label": "Probable PTSD (Severe)",
+      "color": "#F44336"
+    }
+  ]
+}

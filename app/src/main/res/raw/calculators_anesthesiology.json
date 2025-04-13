@@ -12,12 +12,6 @@
     "categoryId": "19"
   },
   {
-    "id": "1903",
-    "name": "Ideal Body Weight (IBW) for Anesthesia",
-    "description": "Estimate the ideal body weight for anesthetic dosing.",
-    "categoryId": "19"
-  },
-  {
     "id": "1904",
     "name": "MAC (Minimum Alveolar Concentration) Calculator",
     "description": "Calculate the MAC for different volatile anesthetics based on patient age.",

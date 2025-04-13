@@ -1,42 +1,42 @@
 package com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.elements
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MenuAnchorType
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Field
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailUiState
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailViewModel
+import com.vikasbhardwaj.medicalcalculator.presentation.util.sanitize
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DropdownField(field: Field, uiState: CalculatorDetailUiState, viewModel: CalculatorDetailViewModel) {
+fun DropdownField(
+    field: Field,
+    uiState: CalculatorDetailUiState,
+    viewModel: CalculatorDetailViewModel
+) {
+    val key = sanitize(field.name)
     val optionsValue = field.optionsValue ?: emptyMap()
-    val options = optionsValue.keys.toList()  // Extract option texts
-    val storedValue = uiState.inputs[field.name]?.toString()
+    val options = optionsValue.keys.toList()
 
-    // Find corresponding text label for stored numeric value
-    val selectedOption = optionsValue.entries.find { it.value.toString() == storedValue }?.key
-        ?: storedValue ?: options.firstOrNull().orEmpty()
+    val currentStoredValue = uiState.inputs[key]
+    val selectedOption = optionsValue.entries
+        .firstOrNull { it.value.toString() == currentStoredValue }
+        ?.key ?: options.firstOrNull().orEmpty()
 
     var expanded by remember { mutableStateOf(false) }
 
+    val focusRequester = remember { FocusRequester() }
+
     ExposedDropdownMenuBox(
         expanded = expanded,
-        onExpandedChange = { expanded = it }
+        onExpandedChange = { expanded = it },
+        modifier = Modifier
+            .fillMaxWidth()
+            .focusRequester(focusRequester)
     ) {
         OutlinedTextField(
             value = selectedOption,
@@ -44,12 +44,10 @@ fun DropdownField(field: Field, uiState: CalculatorDetailUiState, viewModel: Cal
             label = { Text(field.name) },
             readOnly = true,
             modifier = Modifier
-                .fillMaxWidth()
-                .menuAnchor(MenuAnchorType.PrimaryEditable, enabled = true),
+                .menuAnchor()
+                .fillMaxWidth(),
             trailingIcon = {
-                IconButton(onClick = { expanded = !expanded }) {
-                    Icon(Icons.Default.ArrowDropDown, contentDescription = "Dropdown")
-                }
+                ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
             }
         )
 
@@ -61,8 +59,8 @@ fun DropdownField(field: Field, uiState: CalculatorDetailUiState, viewModel: Cal
                 DropdownMenuItem(
                     text = { Text(option) },
                     onClick = {
-                        val value = optionsValue[option] ?: 0
-                        viewModel.updateInput(field.name, value.toString()) // Store value
+                        val value = optionsValue[option]?.toString() ?: "0"
+                        viewModel.updateInput(key, value)
                         expanded = false
                     }
                 )

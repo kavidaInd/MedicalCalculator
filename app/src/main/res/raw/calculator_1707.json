@@ -1,0 +1,75 @@
+{
+  "id": 506,
+  "title": "Voice Handicap Index",
+  "category": 18,
+  "description": "## Voice Handicap Index (VHI)\n\nThe Voice Handicap Index (VHI) is a tool used to assess the emotional, functional, and physical impact of voice disorders. It helps to evaluate the severity of voice problems and their effect on a person's quality of life.",
+  "formula": "emotional_impact + functional_impact + physical_impact",
+  "resultUnit": "VHI Score",
+  "fields": [
+    {
+      "name": "Emotional Impact",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Very much": 4
+      }
+    },
+    {
+      "name": "Functional Impact",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Very much": 4
+      }
+    },
+    {
+      "name": "Physical Impact",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Not at all": 0,
+        "A little": 1,
+        "Moderately": 2,
+        "Quite a bit": 3,
+        "Very much": 4
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 10,
+      "label": "Mild Voice Handicap",
+      "color": "#32CD32"
+    },
+    {
+      "min": 11,
+      "max": 20,
+      "label": "Moderate Voice Handicap",
+      "color": "#FFD700"
+    },
+    {
+      "min": 21,
+      "max": 30,
+      "label": "Severe Voice Handicap",
+      "color": "#FF6347"
+    },
+    {
+      "min": 31,
+      "max": 40,
+      "label": "Very Severe Voice Handicap",
+      "color": "#FF0000"
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "id": 422,
+  "title": "SCORAD (Scoring Atopic Dermatitis)",
+  "category": 10,
+  "description": "## SCORAD (Scoring Atopic Dermatitis)\n\nThe SCORAD index evaluates the severity of **atopic dermatitis** using extent, intensity, and subjective symptoms.\n\n### **Components:**\n- **Extent (A):** Percentage of body surface area affected (0–100%)\n- **Intensity (B):** Six clinical signs, each scored 0–3:\n  - Redness (erythema)\n  - Swelling (edema/papulation)\n  - Oozing/crust\n  - Scratch marks (excoriation)\n  - Skin thickening (lichenification)\n  - Dryness (xerosis)\n- **Subjective Symptoms (C):**\n  - Itching\n  - Sleep loss\n\n### **Formula Used:**\n**SCORAD = A/5 + 7×(B/2) + C**\n\n> 🔎 Total SCORAD score ranges from 0 to 103.",
+  "formula": "(extent__body_area_affected_ / 5) + (7 * ((erythema__redness_ + edema___papulation + oozing___crust + excoriation__scratch_marks_ + lichenification__thickening_ + dryness__xerosis_) / 2)) + itching__patient_reported_ + sleep_loss__patient_reported_",
+  "resultUnit": "SCORAD Score",
+  "fields": [
+    {
+      "name": "Extent (Body Area Affected)",
+      "type": "slider",
+      "unit": ["%"],
+      "baseUnit": "%",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "name": "Erythema (Redness)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None (0)": 0,
+        "Mild (1)": 1,
+        "Moderate (2)": 2,
+        "Severe (3)": 3
+      }
+    },
+    {
+      "name": "Edema / Papulation",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None (0)": 0,
+        "Mild (1)": 1,
+        "Moderate (2)": 2,
+        "Severe (3)": 3
+      }
+    },
+    {
+      "name": "Oozing / Crust",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None (0)": 0,
+        "Mild (1)": 1,
+        "Moderate (2)": 2,
+        "Severe (3)": 3
+      }
+    },
+    {
+      "name": "Excoriation (Scratch Marks)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None (0)": 0,
+        "Mild (1)": 1,
+        "Moderate (2)": 2,
+        "Severe (3)": 3
+      }
+    },
+    {
+      "name": "Lichenification (Thickening)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None (0)": 0,
+        "Mild (1)": 1,
+        "Moderate (2)": 2,
+        "Severe (3)": 3
+      }
+    },
+    {
+      "name": "Dryness (Xerosis)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None (0)": 0,
+        "Mild (1)": 1,
+        "Moderate (2)": 2,
+        "Severe (3)": 3
+      }
+    },
+    {
+      "name": "Itching (Patient Reported)",
+      "type": "slider",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "name": "Sleep Loss (Patient Reported)",
+      "type": "slider",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "default": 0
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Mild (SCORAD < 25)",
+      "min": 0,
+      "max": 24.9,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate (25–50)",
+      "min": 25,
+      "max": 50,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Severe (SCORAD > 50)",
+      "min": 50.1,
+      "max": 103,
+      "color": "#F44336"
+    }
+  ]
+}

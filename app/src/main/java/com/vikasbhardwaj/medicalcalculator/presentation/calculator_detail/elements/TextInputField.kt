@@ -12,10 +12,12 @@ import androidx.compose.ui.unit.dp
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Field
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailUiState
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailViewModel
+import com.vikasbhardwaj.medicalcalculator.presentation.util.sanitize
 
 @Composable
 fun TextInputField(field: Field, uiState: CalculatorDetailUiState, viewModel: CalculatorDetailViewModel) {
-    val hasUnits = field.unit.isNotEmpty()
+    val key = sanitize(field.name)
+    val hasUnits = field.unit?.isNotEmpty()
 
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -23,13 +25,13 @@ fun TextInputField(field: Field, uiState: CalculatorDetailUiState, viewModel: Ca
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         OutlinedTextField(
-            value = uiState.inputs[field.name] ?: "",
-            onValueChange = { viewModel.updateInput(field.name, it) },
+            value = uiState.inputs[key] ?: "",
+            onValueChange = { viewModel.updateInput(key, it) },
             label = { Text(field.name) },
-            modifier = Modifier.weight(if (hasUnits) 0.7f else 1.0f)
+            modifier = Modifier.weight(if (hasUnits == true) 0.7f else 1.0f)
         )
 
-        if (hasUnits) {
+        if (hasUnits == true) {
             UnitDropdownField(field, uiState, viewModel)
         }
     }

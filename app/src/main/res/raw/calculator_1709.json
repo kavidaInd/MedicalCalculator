@@ -1,0 +1,144 @@
+{
+  "id": 508,
+  "title": "Reflux Symptom Index (RSI)",
+  "category": 18,
+  "description": "## Reflux Symptom Index (RSI)\n\nThe RSI is a tool used to assess the severity of symptoms associated with gastroesophageal reflux disease (GERD) or laryngopharyngeal reflux (LPR). It consists of 9 symptoms related to voice, throat, and breathing difficulties caused by acid reflux.",
+  "formula": "heartburn + regurgitation + difficulty_swallowing + sensation_of_lump_in_throat + chronic_cough + hoarseness + throat_clearing + breathing_difficulty + excessive_throat_mucus",
+  "resultUnit": "RSI Score",
+  "fields": [
+    {
+      "name": "Heartburn",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Regurgitation",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Difficulty Swallowing",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Sensation of Lump in Throat",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Chronic Cough",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Hoarseness",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Throat Clearing",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Breathing Difficulty",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    },
+    {
+      "name": "Excessive Throat Mucus",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Mild": 1,
+        "Moderate": 2,
+        "Severe": 3
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "min": 0,
+      "max": 6,
+      "label": "Minimal Symptoms",
+      "color": "#32CD32"
+    },
+    {
+      "min": 7,
+      "max": 13,
+      "label": "Mild Symptoms",
+      "color": "#FFD700"
+    },
+    {
+      "min": 14,
+      "max": 20,
+      "label": "Moderate Symptoms",
+      "color": "#FF6347"
+    },
+    {
+      "min": 21,
+      "max": 27,
+      "label": "Severe Symptoms",
+      "color": "#FF0000"
+    }
+  ]
+}

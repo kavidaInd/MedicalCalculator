@@ -1,0 +1,54 @@
+{
+  "id": 711,
+  "title": "PET-CT SUV Calculator",
+  "category": 33,
+  "description": "## PET-CT SUV Calculator\n\nThis tool calculates the Standardized Uptake Value (SUV) in positron emission tomography (PET) imaging, which is used to assess the metabolic activity of tissues, often in the context of cancer diagnosis, treatment planning, and monitoring.\n\n> 🧑‍⚕️ SUV helps in evaluating the intensity of radiotracer uptake by tissues, with higher SUV values often indicating more active metabolism (such as cancerous tissues).",
+  "formula": "(activity_of_tissue * body_weight) / (injected_dose_of_tracer * lean_body_mass)",
+  "resultUnit": "SUV",
+  "fields": [
+    {
+      "name": "Activity of Tissue",
+      "type": "number",
+      "unit": ["MBq"],
+      "baseUnit": "MBq"
+    },
+    {
+      "name": "Body Weight",
+      "type": "number",
+      "unit": ["kg"],
+      "baseUnit": "kg"
+    },
+    {
+      "name": "Injected Dose of Tracer",
+      "type": "number",
+      "unit": ["MBq"],
+      "baseUnit": "MBq"
+    },
+    {
+      "name": "Lean Body Mass",
+      "type": "number",
+      "unit": ["kg"],
+      "baseUnit": "kg"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Metabolic Activity (SUV < 2.5)",
+      "min": 0,
+      "max": 2.5,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Metabolic Activity (SUV 2.5–5.0)",
+      "min": 2.5,
+      "max": 5.0,
+      "color": "#FFEB3B"
+    },
+    {
+      "label": "High Metabolic Activity (SUV > 5.0)",
+      "min": 5.0,
+      "max": 100,
+      "color": "#F44336"
+    }
+  ]
+}

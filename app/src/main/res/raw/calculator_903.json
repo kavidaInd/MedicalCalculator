@@ -1,0 +1,80 @@
+{
+  "id": 181,
+  "title": "HIV Risk Assessment Tool",
+  "category": 9,
+  "description": "## HIV Risk Assessment Tool\n\nThis tool helps estimate the potential risk of HIV exposure based on behavioral and clinical factors. It is not a diagnostic test but a decision-support aid for counseling and follow-up testing.\n\n### **Included Risk Factors:**\n- History of unprotected sexual intercourse\n- Number of sexual partners\n- Injection drug use\n- Recent diagnosis of other STIs\n- Partner's known HIV-positive status\n\n### **Interpretation Logic:**\n- Each factor adds a specific score to the total risk score.\n- Final score categorizes the patient as **Low**, **Moderate**, or **High Risk** for HIV exposure.\n\n**Note:** Clinical judgment and further testing are essential regardless of risk category.",
+  "formula": "if(unprotected_sexual_intercourse == 1, 10, 0) + if(multiple_sexual_partners == 1, 10, 0) + if(injection_drug_use == 1, 15, 0) + if(history_of_stis == 1, 10, 0) + if(partner_hiv_positive == 1, 25, 0)",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Unprotected Sexual Intercourse",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Multiple Sexual Partners",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Injection Drug Use",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "History of STIs",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Partner HIV Positive",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk",
+      "min": 0,
+      "max": 10,
+      "color": "#32CD32"
+    },
+    {
+      "label": "Moderate Risk",
+      "min": 11,
+      "max": 30,
+      "color": "#FFA500"
+    },
+    {
+      "label": "High Risk",
+      "min": 31,
+      "max": 100,
+      "color": "#FF4500"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": 532,
+  "title": "Postoperative Nausea and Vomiting (PONV) Risk Calculator",
+  "category": 23,
+  "description": "## Postoperative Nausea and Vomiting (PONV) Risk Calculator\n\nThis calculator uses the **Apfel Score**, a simple 4-point risk score for predicting the likelihood of postoperative nausea and vomiting.\n\n### **Scoring Criteria (1 point each):**\n- Female gender\n- History of PONV or motion sickness\n- Non-smoker\n- Use of postoperative opioids\n\n> 🎯 Total score ranges from 0 to 4.\n\n> 🔍 Higher scores indicate increased risk of PONV.",
+  "formula": "female_gender + history_of_ponv_or_motion_sickness + non_smoker + postoperative_opioids",
+  "resultUnit": "PONV Risk Score",
+  "fields": [
+    {
+      "name": "Female gender",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "History of PONV or motion sickness",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Non-smoker",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Postoperative opioids",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (0–1 points)",
+      "min": 0,
+      "max": 1,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Risk (2 points)",
+      "min": 2,
+      "max": 2,
+      "color": "#FFC107"
+    },
+    {
+      "label": "High Risk (3–4 points)",
+      "min": 3,
+      "max": 4,
+      "color": "#F44336"
+    }
+  ]
+}

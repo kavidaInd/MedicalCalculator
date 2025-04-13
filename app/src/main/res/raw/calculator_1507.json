@@ -1,0 +1,44 @@
+{
+  "id": 446,
+  "title": "Risser Sign Calculator",
+  "category": 14,
+  "description": "## Risser Sign Calculator\n\nThe Risser Sign is used to estimate skeletal maturity based on the ossification of the iliac crest apophyses. It is commonly used in scoliosis management to determine growth potential.\n\n### **Risser Grades:**\n- **Grade 0:** No ossification\n- **Grade 1:** 25% ossification\n- **Grade 2:** 50% ossification\n- **Grade 3:** 75% ossification\n- **Grade 4:** 100% ossification\n- **Grade 5:** Full bony fusion\n\n> 📊 The higher the Risser grade, the lower the remaining spinal growth.",
+  "formula": "risser_grade",
+  "resultUnit": "Risser Grade",
+  "fields": [
+    {
+      "name": "Risser Grade",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Grade 0 (No ossification)": 0,
+        "Grade 1 (25% ossification)": 1,
+        "Grade 2 (50% ossification)": 2,
+        "Grade 3 (75% ossification)": 3,
+        "Grade 4 (100% ossification)": 4,
+        "Grade 5 (Full bony fusion)": 5
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Grade 0–1: High growth potential",
+      "min": 0,
+      "max": 1,
+      "color": "#FF4500"
+    },
+    {
+      "label": "Grade 2–3: Moderate growth potential",
+      "min": 2,
+      "max": 3,
+      "color": "#FFA500"
+    },
+    {
+      "label": "Grade 4–5: Skeletal maturity",
+      "min": 4,
+      "max": 5,
+      "color": "#32CD32"
+    }
+  ]
+}

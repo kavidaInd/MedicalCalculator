@@ -1,0 +1,69 @@
+{
+  "id": 712,
+  "title": "Lung Nodule Risk Calculator",
+  "category": 34,
+  "description": "## Lung Nodule Risk Calculator\n\nThis tool calculates the risk of malignancy for lung nodules based on various factors, including nodule size, age, smoking history, and other clinical parameters.\n\n> 🧑‍⚕️ This tool helps in assessing whether a lung nodule detected on imaging is likely benign or malignant, aiding in clinical decision-making for further management and follow-up.",
+  "formula": "(0.03 * nodule_diameter) + (0.10 * age) + (0.05 * pack_years) - (0.15 * smoking_status) + (0.20 * family_history_of_lung_cancer)",
+  "resultUnit": "Risk Percentage",
+  "fields": [
+    {
+      "name": "Nodule Diameter",
+      "type": "number",
+      "unit": ["mm"],
+      "baseUnit": "mm"
+    },
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Pack-Years",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Smoking Status",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Non-smoker": 0,
+        "Current smoker": 1,
+        "Former smoker": 1
+      }
+    },
+    {
+      "name": "Family History of Lung Cancer",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (0–20%)",
+      "min": 0,
+      "max": 20,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Risk (21–50%)",
+      "min": 21,
+      "max": 50,
+      "color": "#FFEB3B"
+    },
+    {
+      "label": "High Risk (51–100%)",
+      "min": 51,
+      "max": 100,
+      "color": "#F44336"
+    }
+  ]
+}

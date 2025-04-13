@@ -1,0 +1,160 @@
+{
+  "id": 522,
+  "title": "MINI Psychiatric Interview (Screening)",
+  "category": 20,
+  "description": "## MINI Psychiatric Interview (Screening)\n\nThe MINI is a structured diagnostic psychiatric interview for DSM-IV and ICD-10 psychiatric disorders. This version provides a simplified screening format across key psychiatric modules.\n\n> ✔️ **A positive response to a module suggests further detailed assessment is warranted.**",
+  "formula": "major_depressive_episode + suicidality + manic_episode + panic_disorder + agoraphobia + social_phobia + obsessive_compulsive_disorder__ocd_ + post_traumatic_stress_disorder__ptsd_ + alcohol_dependence_abuse + drug_abuse_or_dependence + psychotic_disorders + anorexia_nervosa + bulimia_nervosa",
+  "resultUnit": "Positive Modules",
+  "fields": [
+    {
+      "name": "Major Depressive Episode",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Suicidality",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Manic Episode",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Panic Disorder",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Agoraphobia",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Social Phobia",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Obsessive-Compulsive Disorder (OCD)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Post-Traumatic Stress Disorder (PTSD)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Alcohol Dependence/Abuse",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Drug Abuse or Dependence",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Psychotic Disorders",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Anorexia Nervosa",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    },
+    {
+      "name": "Bulimia Nervosa",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No": 0,
+        "Yes": 1
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "No positive modules",
+      "min": 0,
+      "max": 0,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "1–2 modules positive (mild concern)",
+      "min": 1,
+      "max": 2,
+      "color": "#FFC107"
+    },
+    {
+      "label": "3 or more modules positive (further evaluation recommended)",
+      "min": 3,
+      "max": 13,
+      "color": "#F44336"
+    }
+  ]
+}

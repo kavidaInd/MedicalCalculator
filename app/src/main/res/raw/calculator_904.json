@@ -1,0 +1,192 @@
+{
+  "id": 201,
+  "title": "Pneumonia Severity Index (PSI) Calculator",
+  "category": 6,
+  "description": "## Pneumonia Severity Index (PSI) Calculator\n\nThe PSI is used to assess the severity and mortality risk of community-acquired pneumonia. It aids in decisions regarding hospitalization and treatment intensity.\n\n### **Parameters Considered:**\n- Age\n- Nursing home residency\n- Comorbid conditions (neoplastic disease, liver disease, CHF, cerebrovascular disease, renal disease)\n- Physical exam findings (mental status, respiratory rate, BP, temperature, pulse)\n- Lab findings (pH, BUN, sodium, glucose, hematocrit, oxygen saturation, pleural effusion)\n\n### **Risk Classes:**\n- Class I–II: Low risk (consider outpatient)\n- Class III: Moderate risk (observe or short inpatient)\n- Class IV–V: High risk (inpatient or ICU care)\n\n### **Scoring:**\nPoints are summed based on clinical and lab findings. Age is a direct input (males = age, females = age - 10). Additional points are added based on conditions and findings.",
+  "formula": "age + if(sex == 0, -10, 0) + if(nursing_home_resident == 1, 10, 0) + if(neoplastic_disease == 1, 30, 0) + if(liver_disease == 1, 20, 0) + if(congestive_heart_failure == 1, 10, 0) + if(cerebrovascular_disease == 1, 10, 0) + if(renal_disease == 1, 10, 0) + if(altered_mental_status == 1, 20, 0) + if(respiratory_rate >= 30, 20, 0) + if(systolic_bp < 90, 20, 0) + if((temperature < 35 || temperature >= 40), 15, 0) + if(pulse >= 125, 10, 0) + if(ph < 7.35, 30, 0) + if(bun >= 30, 20, 0) + if(sodium < 130, 20, 0) + if(glucose >= 250, 10, 0) + if(hematocrit < 30, 10, 0) + if(oxygen_saturation < 90, 10, 0) + if(pleural_effusion == 1, 10, 0)",
+  "resultUnit": "Points",
+  "fields": [
+    {
+      "name": "Age",
+      "unit": ["years"],
+      "baseUnit": "years",
+      "type": "number"
+    },
+    {
+      "name": "Sex",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Male": 1,
+        "Female": 0
+      }
+    },
+    {
+      "name": "Nursing home resident",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Neoplastic disease",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Liver disease",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Congestive heart failure",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Cerebrovascular disease",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Renal disease",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Altered mental status",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    },
+    {
+      "name": "Respiratory rate",
+      "unit": ["breaths/min"],
+      "baseUnit": "breaths/min",
+      "type": "number"
+    },
+    {
+      "name": "Systolic BP",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg",
+      "type": "number"
+    },
+    {
+      "name": "Temperature",
+      "unit": ["°C"],
+      "baseUnit": "°C",
+      "type": "number"
+    },
+    {
+      "name": "Pulse",
+      "unit": ["beats/min"],
+      "baseUnit": "beats/min",
+      "type": "number"
+    },
+    {
+      "name": "pH",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "number"
+    },
+    {
+      "name": "BUN",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "Sodium",
+      "unit": ["mEq/L"],
+      "baseUnit": "mEq/L",
+      "type": "number"
+    },
+    {
+      "name": "Glucose",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL",
+      "type": "number"
+    },
+    {
+      "name": "Hematocrit",
+      "unit": ["%"],
+      "baseUnit": "%",
+      "type": "number"
+    },
+    {
+      "name": "Oxygen saturation",
+      "unit": ["%"],
+      "baseUnit": "%",
+      "type": "number"
+    },
+    {
+      "name": "Pleural effusion",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "type": "select",
+      "optionsValue": {
+        "Yes": 1,
+        "No": 0
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Risk Class I–II (Low Risk)",
+      "min": 0,
+      "max": 70,
+      "color": "#90EE90"
+    },
+    {
+      "label": "Risk Class III (Moderate Risk)",
+      "min": 71,
+      "max": 90,
+      "color": "#FFD700"
+    },
+    {
+      "label": "Risk Class IV (High Risk)",
+      "min": 91,
+      "max": 130,
+      "color": "#FFA500"
+    },
+    {
+      "label": "Risk Class V (Very High Risk)",
+      "min": 131,
+      "max": 1000,
+      "color": "#FF4500"
+    }
+  ]
+}
