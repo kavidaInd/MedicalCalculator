@@ -1,7 +1,7 @@
 {
-  "id": 214,
+  "id": 1108,
   "title": "Pediatric Dosage Calculator",
-  "category": 7,
+  "category": 11,
   "description": "## Pediatric Dosage Calculator\n\nThis calculator estimates the appropriate medication dosage for pediatric patients based on either **body weight (mg/kg/day)** or **body surface area (mg/m²/day)**. It also accounts for dosing frequency to calculate the dose per administration.\n\n### **Inputs Considered:**\n- **Dosing Method** (Weight-based or BSA-based)\n- **Weight**\n- **Height**\n- **BSA** (Optional, calculated if not provided)\n- **Dose per kg or per m²**\n- **Dosing Frequency**\n\n> ⚠️ Always verify medication-specific dosing guidelines. This tool provides a general estimation only.",
   "formula": "if(dosing_method == 1, weight * dose_per_kg, body_surface_area__bsa_ * dose_per_m_) / number_of_doses_per_day",
   "resultUnit": "mg/dose",

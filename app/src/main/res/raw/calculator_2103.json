@@ -1,7 +1,7 @@
 {
-  "id": 596,
+  "id": 2103,
   "title": "Chest X-ray Interpretation Guide",
-  "category": 28,
+  "category": 21,
   "description": "## Chest X-ray Interpretation Guide\n\nThis tool helps in interpreting chest X-rays by providing common conditions and signs found in the X-ray images such as lung pathology, heart size, pleural effusion, etc.\n\n> ⚠️ Always consult a medical professional for definitive diagnosis.",
   "formula": "if(heart_size == 2, 1.2 * lung_infiltrates + pleural_effusion, lung_infiltrates + pleural_effusion)",
   "resultUnit": "Interpretation Score",

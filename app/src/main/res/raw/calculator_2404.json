@@ -1,7 +1,7 @@
 {
-  "id": 1010,
+  "id": 2404,
   "title": "Anion Gap Calculator",
-  "category": 61,
+  "category": 24,
   "description": "## Anion Gap Calculator\n\nThe anion gap helps identify the cause of metabolic acidosis by calculating the difference between measured cations and anions in the serum.\n\n**Formula:** Anion Gap = Na⁺ - (Cl⁻ + HCO₃⁻)",
   "formula": "sodium - (chloride + bicarbonate)",
   "resultUnit": "mEq/L",

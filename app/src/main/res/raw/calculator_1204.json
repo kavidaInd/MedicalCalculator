@@ -1,7 +1,7 @@
 {
-  "id": 306,
+  "id": 1204,
   "title": "Pregnancy Weight Gain Calculator",
-  "category": 18,
+  "category": 12,
   "description": "## Pregnancy Weight Gain Calculator\n\nThis calculator estimates weight gain during pregnancy based on your current and pre-pregnancy weight. It uses BMI to guide recommended weight gain ranges.\n\n### BMI Categories and Recommended Gain:\n- **Underweight (BMI < 18.5):** 12.5–18 kg\n- **Normal weight (BMI 18.5–24.9):** 11.5–16 kg\n- **Overweight (BMI 25–29.9):** 7–11.5 kg\n- **Obese (BMI ≥ 30):** 5–9 kg",
   "formula": "current_weight - pre_pregnancy_weight",
   "resultUnit": "kg gained",

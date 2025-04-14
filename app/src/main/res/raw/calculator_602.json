@@ -1,7 +1,7 @@
 {
-  "id": 165,
+  "id": 602,
   "title": "MELD Score Calculator",
-  "category": 4,
+  "category": 2,
   "description": "## MELD Score Calculator\n\nThe MELD (Model for End-Stage Liver Disease) score predicts survival in patients with advanced liver disease. It is used to prioritize patients for liver transplantation.\n\n### **Parameters:**\n- **Serum Creatinine** (mg/dL)\n- **Total Bilirubin** (mg/dL)\n- **INR (International Normalized Ratio)**\n- **Dialysis in the past week** (Yes/No)\n\n### **Formula:**\n`MELD = 3.78 × ln[bilirubin] + 11.2 × ln[INR] + 9.57 × ln[creatinine] + 6.43`\n- If patient has received dialysis twice in past 7 days, creatinine is set to at least 4.0 mg/dL.\n- Minimum values of 1.0 are used for each lab component.",
   "formula": "3.78 * ln(max(total_bilirubin, 1)) + 11.2 * ln(max(inr, 1)) + 9.57 * ln(max(if(dialysis_in_past_7_days = 1, max(serum_creatinine, 4), max(serum_creatinine, 1)), 1)) + 6.43",
   "resultUnit": "MELD Score",

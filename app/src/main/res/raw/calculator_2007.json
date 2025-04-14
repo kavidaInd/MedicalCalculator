@@ -1,7 +1,7 @@
 {
-  "id": 539,
+  "id": 2007,
   "title": "Hernia Risk Assessment Calculator",
-  "category": 23,
+  "category": 20,
   "description": "## Hernia Risk Assessment Calculator\n\nEstimates the risk of developing a postoperative hernia based on clinical and surgical factors.\n\n> 🧮 Higher total scores indicate increased risk for hernia formation.",
   "formula": "age___60_years + bmi___30__obese_ + smoker + diabetes + prior_abdominal_surgery + wound_infection + emergency_surgery",
   "resultUnit": "Risk Score",

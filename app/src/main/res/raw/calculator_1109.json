@@ -1,7 +1,7 @@
 {
-  "id": 216,
+  "id": 1109,
   "title": "Neonatal Bilirubin Calculator",
-  "category": 7,
+  "category": 11,
   "description": "## Neonatal Bilirubin Calculator\n\nEstimates risk of hyperbilirubinemia using Total Serum Bilirubin and age in hours. Based on simplified Bhutani nomogram logic.",
   "formula": "if(age_in_hours < 24, if(total_serum_bilirubin >= 12, 3, if(total_serum_bilirubin >= 8, 2, 1)), if(age_in_hours < 48, if(total_serum_bilirubin >= 15, 3, if(total_serum_bilirubin >= 10, 2, 1)), if(total_serum_bilirubin >= 18, 3, if(total_serum_bilirubin >= 13, 2, 1))))",
   "resultUnit": "Risk Score",

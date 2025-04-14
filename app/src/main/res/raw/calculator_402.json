@@ -1,5 +1,5 @@
 {
-  "id": 143,
+  "id": 402,
   "title": "COPD Assessment Test (CAT)",
   "category": 4,
   "description": "## COPD Assessment Test (CAT)\n\nThe **COPD Assessment Test (CAT)** is a questionnaire designed to assess the impact of chronic obstructive pulmonary disease (COPD) on a patient's life.\n\n### **Scoring Criteria:**\nEach question is scored from **0 (least severe) to 5 (most severe)**, with a total score range of **0 to 40**.\n\n### **Formula:**\n- **CAT Score = Sum of all question scores**\n\n### **Interpretation:**\n- **0 - 9:** Low impact of COPD\n- **10 - 20:** Medium impact of COPD\n- **21 - 30:** High impact of COPD\n- **31 - 40:** Very high impact of COPD\n\n### **Note:**\n- This tool does not diagnose COPD but helps measure its impact on daily life.",

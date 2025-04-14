@@ -1,7 +1,7 @@
 {
-  "id": 1007,
+  "id": 2401,
   "title": "Glasgow Coma Scale (GCS) Calculator",
-  "category": 61,
+  "category": 24,
   "description": "## Glasgow Coma Scale (GCS)\n\nThe GCS is used to assess a person's level of consciousness after a brain injury. It evaluates **Eye Opening**, **Verbal Response**, and **Motor Response**.\n\n### **Scoring:**\n- **Eye Opening (E):** 1–4\n- **Verbal Response (V):** 1–5\n- **Motor Response (M):** 1–6\n\n> 🔢 GCS = E + V + M\n\n**Score range:** 3 (deep coma) to 15 (fully awake)",
   "formula": "eye_opening + verbal_response + motor_response",
   "resultUnit": "GCS Score",

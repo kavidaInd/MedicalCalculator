@@ -1,7 +1,7 @@
 {
-  "id": 700,
+  "id": 2106,
   "title": "Mammography Risk Assessment",
-  "category": 31,
+  "category": 21,
   "description": "## Mammography Risk Assessment\n\nThis tool helps assess the risk of breast cancer based on mammography findings and patient factors such as age, family history, and personal history of breast conditions.\n\n> 🧑‍⚕️ This is a general estimation tool. Further clinical evaluation and diagnostic tests are required for a more accurate risk assessment.",
   "formula": "if(family_history_of_breast_conditions == 1, 1.5, 1) * if(personal_history_of_breast_conditions == 1, 1.2, 1) * (age / 40) * mammographic_density",
   "resultUnit": "Risk Score",

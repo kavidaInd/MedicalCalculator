@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Field
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailUiState
@@ -22,7 +23,8 @@ fun UnitDropdownField(
     val selectedUnit = uiState.selectedUnits[key] ?: units.firstOrNull().orEmpty()
     var expanded by remember { mutableStateOf(false) }
 
-    if (selectedUnit.isNotBlank() && selectedUnit !in units) {
+    // Ensure the selected unit is valid
+    if (selectedUnit.isNotBlank() && selectedUnit !in units && units.isNotEmpty()) {
         viewModel.updateSelectedUnit(key, units.first())
     }
 
@@ -33,14 +35,23 @@ fun UnitDropdownField(
         OutlinedTextField(
             value = selectedUnit,
             onValueChange = {},
-            label = { Text("Unit") },
+            label = { Text("Unit", style = MaterialTheme.typography.labelMedium) },
             readOnly = true,
             trailingIcon = {
                 ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
             },
             modifier = Modifier
                 .menuAnchor()
-                .widthIn(min = 100.dp, max = 150.dp)
+                .widthIn(min = 100.dp, max = 150.dp),
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.background,
+                unfocusedContainerColor = MaterialTheme.colorScheme.background,
+                focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+                unfocusedIndicatorColor = MaterialTheme.colorScheme.outline,
+                cursorColor = MaterialTheme.colorScheme.primary,
+                focusedLabelColor = MaterialTheme.colorScheme.primary,
+                unfocusedLabelColor = MaterialTheme.colorScheme.onBackground
+            )
         )
 
         ExposedDropdownMenu(
@@ -49,7 +60,14 @@ fun UnitDropdownField(
         ) {
             units.forEach { unit ->
                 DropdownMenuItem(
-                    text = { Text(unit) },
+                    text = {
+                        Text(
+                            text = unit,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    },
                     onClick = {
                         viewModel.updateSelectedUnit(key, unit)
                         expanded = false

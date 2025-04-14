@@ -1,7 +1,7 @@
 {
-  "id": 140,
+  "id": 318,
   "title": "Plasma Sodium Concentration Correction Calculator",
-  "category": 2,
+  "category": 3,
   "description": "## Plasma Sodium Concentration Correction Calculator\n\nThis calculator estimates the corrected **plasma sodium concentration** in patients with hyperglycemia.\n\n### **Formula:**\n- **Corrected Na⁺ (mEq/L) = Measured Na⁺ (mEq/L) + 0.024 × (Glucose (mg/dL) - 100)**\n- **Corrected Na⁺ (mEq/L) = Measured Na⁺ (mEq/L) + 1.6 × (Glucose (mmol/L) - 5.5)**\n\n### **Interpretation:**\n- Used to adjust sodium levels in hyperglycemic patients.\n- Correction is based on standard conversion factors.\n\n### **Note:**\n- Ensure correct glucose unit (mg/dL or mmol/L) is selected.\n- This is an estimation and should be used alongside clinical judgment.",
   "formula": "(measured_sodium + (0.024 * (glucose - 100)))",
   "resultUnit": "mEq/L",

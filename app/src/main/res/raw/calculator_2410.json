@@ -1,9 +1,9 @@
 {
-  "id": 1030,
+  "id": 2410,
   "title": "APGAR Score Calculator",
-  "category": 63,
+  "category": 24,
   "description": "## APGAR Score\n\nThe APGAR score is a quick and simple method used to assess the health of a newborn baby immediately after birth. It is based on five criteria, each scored from 0 to 2, and the sum of these scores gives a total score from 0 to 10.\n\n### **Criteria for APGAR Score:**\n1. **Appearance (skin color):**\n   - 0 = Blue or pale\n   - 1 = Body pink, extremities blue\n   - 2 = Completely pink\n2. **Pulse (heart rate):**\n   - 0 = Absent\n   - 1 = Below 100 bpm\n   - 2 = Above 100 bpm\n3. **Grimace (reflex response):**\n   - 0 = No response\n   - 1 = Grimace (facial movement)\n   - 2 = Cry or active withdrawal\n4. **Activity (muscle tone):**\n   - 0 = Limp\n   - 1 = Some flexion of arms and legs\n   - 2 = Active motion\n5. **Respiration (breathing rate):**\n   - 0 = Absent\n   - 1 = Slow or irregular\n   - 2 = Good, crying\n\n### **Total Score Range:** 0–10\n\n> 🧾 A score of 7 or higher is generally considered normal. A score below 7 indicates that the baby may need medical assistance.",
-  "formula": "appearance__skin_color_ + pulse__heart_rate_ + grimace__reflex_response_ + activity__muscle tone_ + respiration__breathing_rate_",
+  "formula": "appearance__skin_color_ + pulse__heart_rate_ + grimace__reflex_response_ + activity__muscle_tone_ + respiration__breathing_rate_",
   "resultUnit": "APGAR Score",
   "fields": [
     {

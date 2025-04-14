@@ -1,7 +1,7 @@
 {
-  "id": 304,
+  "id": 1010,
   "title": "Fibromyalgia Impact Calculator",
-  "category": 18,
+  "category": 10,
   "description": "## Fibromyalgia Impact Calculator\n\nThis calculator helps assess the impact of fibromyalgia on daily life using elements similar to the Fibromyalgia Impact Questionnaire (FIQ). It includes questions on physical functioning, pain, fatigue, morning tiredness, stiffness, anxiety, and depression. The score helps gauge the severity of the disease and monitor treatment response.\n\n### Scoring\nEach item is scored from 0 (no impact) to 10 (maximum impact), and the total score is calculated as a sum of all components.\n\n**Total Score Range: 0–100**\n\n- **0–38:** Mild impact  \n- **39–58:** Moderate impact  \n- **59–100:** Severe impact",
   "formula": "physical_functioning + work_days_missed + job_ability + pain + fatigue + morning_tiredness + stiffness + anxiety + depression + overall_well_being",
   "resultUnit": "Total Impact Score",

@@ -1,7 +1,7 @@
 {
-  "id": 451,
+  "id": 1602,
   "title": "Visual Acuity Conversion",
-  "category": 15,
+  "category": 16,
   "description": "## Visual Acuity Conversion\n\nThis tool allows conversion between common **visual acuity notations** including **Snellen (fractional), Decimal, and LogMAR**.\n\n> 🔁 Converts between: \n- **Snellen (e.g., 20/20)**\n- **Decimal (e.g., 1.0)**\n- **LogMAR (e.g., 0.0)**\n\nNote: Lower LogMAR values indicate better visual acuity.",
   "formula": "1 / (10^log10(snellen_denominator / snellen_numerator))",
   "resultUnit": "LogMAR & Decimal",

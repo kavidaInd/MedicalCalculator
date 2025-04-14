@@ -1,7 +1,7 @@
 {
-  "id": 439,
+  "id": 1409,
   "title": "Bladder Cancer Risk Calculator",
-  "category": 5,
+  "category": 14,
   "description": "## Bladder Cancer Risk Calculator\n\nThis tool estimates the risk of developing bladder cancer based on common clinical risk factors. It is intended for **screening and risk stratification**, not for diagnostic purposes.\n\n### **Risk Factors Considered:**\n- Age\n- Smoking status\n- Occupational exposure\n- Family history of bladder cancer\n- History of hematuria (blood in urine)\n\nEach factor contributes to a cumulative risk score.",
   "formula": "age + smoking_score + occupation_exposure + family_history + hematuria",
   "resultUnit": "Risk Score",

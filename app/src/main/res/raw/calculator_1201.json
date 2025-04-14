@@ -1,7 +1,7 @@
 {
-  "id": 218,
+  "id": 1201,
   "title": "Gestational Age Calculator",
-  "category": 7,
+  "category": 12,
   "description": "## Gestational Age Calculator\n\nThis calculator determines the gestational age based on the date of the last menstrual period (LMP). It calculates the number of completed weeks and days of gestation from the LMP to the current date.\n\n> ⚠️ Note: This estimation assumes a regular 28-day menstrual cycle and may not be accurate for all individuals. Early ultrasound is more precise for dating.",
   "formula": "floor((current_date - date_of_last_menstrual_period) / 7) + mod(current_date - date_of_last_menstrual_period, 7) / 10",
   "resultUnit": "weeks.days",

@@ -1,5 +1,5 @@
 {
-  "id": 162,
+  "id": 509,
   "title": "Hyperkalemia Management Calculator",
   "category": 4,
   "description": "## Hyperkalemia Management Calculator\n\nThis tool helps in stratifying the severity of hyperkalemia and suggesting management strategies.\n\n### **Inputs:**\n- **Serum Potassium (mmol/L)**\n- **ECG Changes**\n- **Presence of Symptoms**\n\n### **Interpretation Guide:**\n- **Mild (5.5–5.9 mmol/L)**: Usually asymptomatic, monitor and treat cause.\n- **Moderate (6.0–6.4 mmol/L)**: Risk of cardiac arrhythmia, initiate treatment.\n- **Severe (≥6.5 mmol/L)**: Urgent treatment needed, often with ECG changes.\n\n### **Management Suggestions:**\n- **Calcium Gluconate** for membrane stabilization if ECG changes\n- **Insulin + Glucose**, **Beta-agonists**, or **Sodium Bicarbonate** to shift K⁺ into cells\n- **Loop diuretics**, **Sodium Polystyrene**, or **Dialysis** to eliminate K⁺",

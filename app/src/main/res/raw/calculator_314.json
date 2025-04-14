@@ -1,7 +1,7 @@
 {
-  "id": 135,
+  "id": 314,
   "title": "Glucose to HbA1C Calculator",
-  "category": 2,
+  "category": 3,
   "description": "## Glucose to HbA1C Calculator\n\nThe **Glucose to HbA1C Calculator** estimates the **HbA1C (%)** based on **average blood glucose levels** using the following formula:\n\n### **Formula:**\n- **HbA1C (%) = (Average Blood Glucose (mg/dL) + 46.7) / 28.7**\n- **HbA1C (%) = (Average Blood Glucose (mmol/L) + 2.59) / 1.59**\n\n### **Interpretation:**\n- **HbA1C < 5.7%** → Normal\n- **HbA1C 5.7 - 6.4%** → Prediabetes\n- **HbA1C ≥ 6.5%** → Diabetes\n\n### **Note:**\n- Ensure correct glucose unit (mg/dL or mmol/L) is selected.\n- This is an estimate and should not replace laboratory HbA1C testing.",
   "formula": "((average_blood_glucose + 46.7) / 28.7)",
   "resultUnit": "%",

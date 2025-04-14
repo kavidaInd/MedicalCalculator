@@ -1,7 +1,7 @@
 {
-  "id": 165,
+  "id": 606,
   "title": "Liver Fibrosis Score (FIB-4 Index)",
-  "category": 4,
+  "category": 6,
   "description": "## Liver Fibrosis Score (FIB-4 Index)\n\nThe FIB-4 Index is a non-invasive scoring system to estimate liver fibrosis using routine laboratory tests.\n\n### **Formula:**\n\\[ \\text{FIB-4} = \\frac{\\text{Age} \\times \\text{AST}}{\\text{Platelets} \\times \\sqrt{\\text{ALT}}} \\]\n\n### **Interpretation:**\n- **< 1.45**: Low likelihood of significant fibrosis\n- **1.45 – 3.25**: Indeterminate zone\n- **> 3.25**: High likelihood of advanced fibrosis\n\n> This score is most useful in patients with Hepatitis C, NAFLD, or other chronic liver diseases.",
   "formula": "(age * ast) / (platelet_count * sqrt(alt))",
   "resultUnit": "FIB-4 Score",

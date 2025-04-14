@@ -1,7 +1,7 @@
 {
-  "id": 188,
+  "id": 806,
   "title": "Chemotherapy Dosage Calculator",
-  "category": 9,
+  "category": 8,
   "description": "## Chemotherapy Dosage Calculator\n\nThis tool calculates the appropriate chemotherapy dosage based on Body Surface Area (BSA), a critical factor in drug dosing. It supports multiple units for height and weight, and allows selection from common chemotherapy agents with standard dosing guidelines. If your drug is not listed, you can manually enter the dose per m².\n\n### **Inputs Required:**\n- **Height**: in cm, inches, or feet\n- **Weight**: in kg or pounds\n- **Chemotherapy Drug**: choose from common agents or select 'Other' to enter custom dose\n- **Custom Dose (if applicable)**: mg/m²\n\n### **BSA Calculation (Mosteller Formula):**\nBSA (m²) = √[(height(cm) × weight(kg))/3600]\n\n### **Dosage Calculation:**\nDosage = BSA × drug dose (mg/m²)\n\n> ⚠️ Always confirm doses using clinical judgment and institutional protocols.",
   "formula": "sqrt((height * weight) / 3600) * chemotherapy_drug",
   "resultUnit": "mg",

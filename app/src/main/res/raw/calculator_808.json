@@ -1,7 +1,7 @@
 {
-  "id": 190,
+  "id": 808,
   "title": "Neutropenia Risk Calculator",
-  "category": 9,
+  "category": 8,
   "description": "## Neutropenia Risk Calculator\n\nThis tool estimates the risk of developing **neutropenia**, a condition characterized by abnormally low neutrophil levels, which can increase susceptibility to infections. This is especially important for patients undergoing chemotherapy or immunosuppressive therapy.\n\n### **Key Factors Considered:**\n- **Age** and **Sex**\n- **Type of Cancer** (Solid Tumor vs Hematologic Malignancy)\n- **Chemotherapy Intensity**\n- **Baseline Absolute Neutrophil Count (ANC)**\n- **History of Prior Neutropenia**\n\n### **Usage Notes:**\n- This tool is a **risk stratification aid**, not a diagnostic tool.\n- Clinical judgment should always be applied when initiating granulocyte-colony stimulating factors (G-CSFs) or adjusting chemotherapy doses.",
   "formula": "base_risk + if(age > 65, 10, 0) + if(sex == 0, 5, 0) + if(cancer_type == 1, 15, 5) + (chemotherapy_intensity * 5) + if(history_of_prior_neutropenia == 1, 20, 0) + if(baseline_anc < 1.5, 10, 0)",
   "resultUnit": "% Risk",

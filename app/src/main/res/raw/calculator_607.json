@@ -1,7 +1,7 @@
 {
-  "id": 166,
+  "id": 607,
   "title": "Ascites Management Tool",
-  "category": 4,
+  "category": 6,
   "description": "## Ascites Management Tool\n\nThis tool helps guide initial evaluation and management of ascites based on serum-ascites albumin gradient (SAAG), total protein, and other findings.\n\n### **Required Inputs:**\n- **SAAG (Serum-Ascites Albumin Gradient)**\n- **Ascitic Fluid Total Protein**\n- **Presence of Infection or Malignancy Suspected**\n\n### **Interpretation Logic:**\n- **SAAG ≥ 1.1 g/dL:** Suggests **portal hypertension**\n  - **Ascitic protein < 2.5 g/dL** → **Cirrhosis**\n  - **Ascitic protein ≥ 2.5 g/dL** → **Cardiac ascites, Budd-Chiari**\n- **SAAG < 1.1 g/dL:** Suggests **non-portal hypertensive causes**\n  - Consider **peritoneal carcinomatosis**, **infection (TB)**, **pancreatitis**, **nephrotic syndrome**\n\n> Paracentesis and fluid analysis are key initial steps in evaluating new-onset ascites.",
   "formula": "if(saag >= 1.1, if(ascitic_fluid_total_protein < 2.5, 1, 2), 3)",
   "resultUnit": "Ascites Type",

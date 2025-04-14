@@ -1,7 +1,7 @@
 {
-  "id": 1038,
+  "id": 2507,
   "title": "Muscle Recovery Time Estimator",
-  "category": 65,
+  "category": 25,
   "description": "## Muscle Recovery Time Estimator\n\nEstimates the time needed for muscle recovery based on workout intensity, muscle group size, age, and nutrition status.",
   "formula": "24 + workout_intensity + muscle_group_size - if(age > 40, 4, 0) - nutrition_status",
   "resultUnit": "hours",

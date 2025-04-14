@@ -1,5 +1,5 @@
 {
-  "id": 203,
+  "id": 906,
   "title": "Meningitis Score Calculator",
   "category": 6,
   "description": "## Meningitis Score Calculator\n\nThis tool helps estimate the likelihood of **bacterial vs viral meningitis** using clinical and laboratory parameters. It is particularly useful in emergency settings to guide early management decisions while awaiting confirmatory CSF culture results.\n\n### Factors Used:\n- **CSF Glucose < 40 mg/dL**\n- **CSF Protein > 100 mg/dL**\n- **CSF WBC > 1000 cells/mm³ with neutrophilic predominance**\n- **Fever > 38°C**\n- **Seizures at presentation**\n\nEach positive criterion scores 1 point. Higher scores suggest a bacterial cause.\n\n### Interpretation:\n- **0–1 points**: Likely viral meningitis\n- **2–3 points**: Indeterminate, consider clinical judgment\n- **4–5 points**: Likely bacterial meningitis",

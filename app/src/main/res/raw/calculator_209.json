@@ -1,7 +1,7 @@
 {
   "id": 209,
   "title": "Cerebral Perfusion Pressure (CPP) Calculator",
-  "category": 1,
+  "category": 2,
   "description": "## Cerebral Perfusion Pressure (CPP) Calculator\n\nThe **Cerebral Perfusion Pressure (CPP)** is an essential measurement used in neurology and critical care to assess brain perfusion. It is calculated using the difference between **Mean Arterial Pressure (MAP)** and **Intracranial Pressure (ICP)**.\n\n### Formula:\n\n\\[ CPP = MAP - ICP \\]\n\n### Clinical Significance:\n- **Normal CPP:** 60 - 80 mmHg\n- **Low CPP (< 50 mmHg):** Risk of cerebral ischemia\n- **High CPP (> 100 mmHg):** Risk of increased intracranial pressure and complications\n\n### Note:\nThis calculator is for informational purposes only. Consult a healthcare provider for medical advice and interpretation.",
   "formula": "mean_arterial_pressure__map_ - intracranial_pressure__icp_",
   "resultUnit": "mmHg",

@@ -1,7 +1,7 @@
 {
-  "id": 428,
+  "id": 1308,
   "title": "Hidradenitis Suppurativa Severity Score",
-  "category": 17,
+  "category": 13,
   "description": "## Hidradenitis Suppurativa Severity Score\n\nThis tool assesses the severity of Hidradenitis Suppurativa (HS) using lesion count and Hurley staging. It evaluates:\n- **Nodules**\n- **Abscesses**\n- **Draining Fistulas (Sinus Tracts)**\n\nAn optional Hurley Stage is included for classification.\n\n### **Lesion Scoring:**\n- Nodules: ×1\n- Abscesses: ×2\n- Draining Fistulas: ×4\n\n**Total Score = (Nodules × 1) + (Abscesses × 2) + (Fistulas × 4)**",
   "formula": "(nodules * 1) + (abscesses * 2) + (draining_fistulas * 4)",
   "resultUnit": "HS Severity Score",

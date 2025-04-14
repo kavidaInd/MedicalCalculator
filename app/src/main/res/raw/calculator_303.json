@@ -1,7 +1,7 @@
 {
-  "id": 125,
+  "id": 303,
   "title": "TyG Index Calculator",
-  "category": 1,
+  "category": 3,
   "description": "## TyG Index Calculator\n\nThe TyG Index (Triglyceride-Glucose Index) is a marker used to estimate insulin resistance. It is calculated based on fasting triglyceride and glucose levels.\n\n### **Formula:**\n\n\\[ TyG Index = ln( Triglycerides (mg/dL) × Glucose (mg/dL) / 2 ) \"]\n\n ### **Risk Categories:**\n- **Low Risk (< 8.5)**: Low likelihood of insulin resistance.\n- **Moderate Risk (8.5 - 9.0)**: Moderate risk of insulin resistance.\n- **High Risk (> 9.0)**: High likelihood of insulin resistance.\n\n### **Note:**\nThis calculator provides an estimate only. Consult a physician for proper diagnosis and management.",
   "formula": "ln( triglycerides * glucose / 2 )",
   "resultUnit": "index",

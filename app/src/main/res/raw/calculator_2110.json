@@ -1,7 +1,7 @@
 {
-  "id": 813,
+  "id": 2110,
   "title": "Radiographic Fracture Risk Assessment",
-  "category": 45,
+  "category": 21,
   "description": "## Radiographic Fracture Risk Assessment\n\nThis tool calculates the risk of fracture based on radiographic findings such as bone density, previous fractures, age, and other clinical parameters. It is used to estimate the risk of future fractures, aiding in clinical decision-making and determining the need for interventions.",
   "formula": "(0.05 * bone_density) + (0.12 * age) - (0.18 * previous_fracture) + (0.25 * glucocorticoid_use) + (0.20 * falls_history)",
   "resultUnit": "Risk Percentage",

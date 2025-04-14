@@ -1,7 +1,7 @@
 {
-  "id": 433,
+  "id": 1403,
   "title": "Creatinine Clearance Calculator (Cockcroft-Gault)",
-  "category": 5,
+  "category": 14,
   "description": "## Creatinine Clearance (CrCl) Calculator\n\nThis calculator estimates the **Creatinine Clearance (CrCl)** using the **Cockcroft-Gault equation**:\n\n### **For males:**\nCrCl = ((140 - age) × weight) / (72 × serum_creatinine)\n\n### **For females:**\nCrCl = (((140 - age) × weight) / (72 × serum_creatinine)) × 0.85\n\n> ⚠️ CrCl is used to approximate renal function and guide medication dosing.\n> Weight in kg, age in years, serum creatinine in mg/dL.",
   "formula": "if(sex == 1, ((140 - age) * weight) / (72 * serum_creatinine), (((140 - age) * weight) / (72 * serum_creatinine)) * 0.85)",
   "resultUnit": "mL/min",

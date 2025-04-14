@@ -1,7 +1,7 @@
 {
-  "id": 436,
+  "id": 1406,
   "title": "Nephrolithiasis Risk Calculator",
-  "category": 5,
+  "category": 14,
   "description": "## Nephrolithiasis (Kidney Stone) Risk Calculator\n\nEstimates the risk of developing kidney stones based on known clinical and lifestyle risk factors.\n\n### **Risk Factors Considered:**\n- Personal or family history of kidney stones\n- Low fluid intake\n- High sodium diet\n- High animal protein intake\n- Low calcium intake\n- Obesity or metabolic syndrome\n- Hyperparathyroidism\n- Inflammatory bowel disease or GI malabsorption\n\nEach risk factor contributes to a total score, which helps classify overall stone risk.",
   "formula": "personal_history_of_kidney_stones + family_history_of_kidney_stones + low_fluid_intake + high_sodium_diet + high_animal_protein_intake + low_calcium_intake + obesity_or_metabolic_syndrome + hyperparathyroidism + inflammatory_bowel_disease___gi_malabsorption",
   "resultUnit": "Risk Score",

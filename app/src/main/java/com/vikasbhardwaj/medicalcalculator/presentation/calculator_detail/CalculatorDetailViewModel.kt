@@ -322,4 +322,25 @@ class CalculatorDetailViewModel @Inject constructor(
     private fun getInterpretation(result: Double): Interpretation? {
         return _uiState.value.calculatorDetail?.interpretations?.find { result >= it.min && result < it.max }
     }
+
+    private fun observeBookmarkStatus(calculatorId: String) {
+        viewModelScope.launch {
+            bookmarkRepository.isBookmarkedFlow(calculatorId).collect { isBookmarked ->
+                _uiState.update { it.copy(isBookmarked = isBookmarked) }
+            }
+        }
+    }
+
+    fun toggleBookmark() {
+        val calculator = _uiState.value.calculatorDetail ?: return
+        viewModelScope.launch {
+            if (_uiState.value.isBookmarked) {
+                bookmarkRepository.removeBookmark(calculator.id)
+            } else {
+                bookmarkRepository.addBookmark(calculator)
+            }
+            observeBookmarkStatus(calculator.id) // Refresh bookmark status
+        }
+    }
+
 }

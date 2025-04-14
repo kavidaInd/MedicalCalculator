@@ -1,7 +1,7 @@
 {
-  "id": 178,
+  "id": 804,
   "title": "Lung Cancer Risk Assessment",
-  "category": 5,
+  "category": 8,
   "description": "## Lung Cancer Risk Assessment\n\nThis calculator estimates an individual's risk of developing lung cancer based on demographic, clinical, and lifestyle risk factors. It is adapted from widely accepted predictive models such as the PLCOm2012 and Bach model, used in lung cancer screening eligibility determination.\n\n### **Factors Considered:**\n- Age\n- Smoking status and history (duration, intensity, and quit years if applicable)\n- Family history of lung cancer\n- Personal history of other cancers\n- Presence of chronic lung disease\n- Exposure to occupational carcinogens\n\n**Note:** This tool provides an **estimated percentage risk** for lung cancer within the next 6 years. It is intended for use in adults ≥40 years old and should not replace shared decision-making or clinical judgment.",
   "formula": "(age * 0.2) + (smoking_years * 0.3) + (cigarettes_per_day * 0.1) + (if(quit_years_ago > 0, -0.2 * quit_years_ago, 0)) + (if(family_history_of_lung_cancer = 1, 5, 0)) + (if(history_of_other_cancer = 1, 3, 0)) + (if(chronic_lung_disease__e_g__copd_ = 1, 4, 0)) + (if(occupational_exposure__e_g__asbestos__radon_ = 1, 3, 0))",
   "resultUnit": "Estimated Risk (%)",

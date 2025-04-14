@@ -1,7 +1,7 @@
 {
-  "id": 129,
+  "id": 309,
   "title": "Adrenal Nodule MRI Calculator",
-  "category": 1,
+  "category": 3,
   "description": "## Adrenal Nodule MRI Calculator\n\nThis calculator helps differentiate benign from malignant adrenal nodules based on MRI imaging characteristics, specifically the signal intensity and washout parameters.\n\n### **Parameters Considered:**\n- **Signal Intensity on T1-Weighted Images**\n- **Signal Drop on Out-of-Phase Imaging**\n- **Absolute Washout Percentage (AWP)**\n- **Relative Washout Percentage (RWP)**\n\n### **Formula:**\nThe calculator applies the following criteria for assessment:\n- **AWP (%) = [(Delayed Enhancement - Unenhanced Signal) / (Enhanced Signal - Unenhanced Signal)] × 100**\n- **RWP (%) = [(Delayed Enhancement - Unenhanced Signal) / Delayed Enhancement] × 100**\n\n### **Interpretation:**\n- **Benign Adenoma:** AWP ≥ 60% or RWP ≥ 40%, or signal drop on out-of-phase imaging.\n- **Indeterminate:** Mixed findings that do not clearly favor adenoma or malignancy.\n- **Malignant Suspicion:** AWP < 60%, RWP < 40%, and no signal drop on out-of-phase imaging.\n\n### **Note:**\nMRI findings should be correlated with clinical context and additional imaging as needed.",
   "formula": "(delayed_enhancement - unenhanced_signal) / (enhanced_signal - unenhanced_signal) * 100",
   "resultUnit": "%",

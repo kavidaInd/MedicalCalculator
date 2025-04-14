@@ -1,7 +1,7 @@
 {
-  "id": 156,
+  "id": 503,
   "title": "Adjusted Calcium Calculator",
-  "category": 4,
+  "category": 5,
   "description": "## Adjusted Calcium Calculator\n\nThis calculator estimates **corrected (adjusted) calcium** levels in patients with low albumin, based on the standard correction formula.\n\n### **Required Inputs:**\n- Serum Calcium (mg/dL)\n- Serum Albumin (g/dL)\n\n### **Formula:**\n\\[\\text{Adjusted Calcium} = \\text{Measured Calcium} + (0.8 \\times (4 - \\text{Albumin}))\\]\n\n- This adjustment helps account for changes in bound calcium due to hypoalbuminemia.",
   "formula": "serum_calcium+ (0.8 * (4 - serum_albumin))",
   "resultUnit": "mg/dL",

@@ -1,7 +1,7 @@
 {
-  "id": 130,
+  "id": 310,
   "title": "Hyponatremia Correction Infusate Rate Calculator",
-  "category": 1,
+  "category": 3,
   "description": "## Hyponatremia Correction Infusate Rate Calculator\n\nThis calculator estimates the appropriate infusion rate for correcting hyponatremia safely. Rapid correction of hyponatremia can lead to osmotic demyelination syndrome (ODS), so careful monitoring is essential.\n\n### **Formula:**\nThe infusion rate is calculated using the Adrogue-Madias equation:\n\n\\[ \\Delta Na^+ = \\frac{(Na^+_{infusate} - Na^+_{serum})}{(TBW + 1)} \\]\n\nWhere:\n- **Na⁺infusate** = Sodium concentration of the chosen IV fluid (e.g., 3% saline = 513 mEq/L)\n- **Na⁺serum** = Patient’s current serum sodium level (mEq/L)\n- **TBW (Total Body Water)** = Estimated as:\n  - Males: 0.6 × Body weight (kg)\n  - Females: 0.5 × Body weight (kg)\n\nTBW is calculated based on gender and weight before applying the formula.\n\nThe desired correction rate should not exceed **8-10 mEq/L in 24 hours** to prevent ODS.\n\n### **Interpretation:**\nThe result provides the estimated rate of infusion needed to achieve the desired correction safely.",
   "formula": "(infusate_sodium_concentration__na__ - serum_sodium__na__) / ((gender * body_weight) + 1)",
   "resultUnit": "mEq/L/hr",

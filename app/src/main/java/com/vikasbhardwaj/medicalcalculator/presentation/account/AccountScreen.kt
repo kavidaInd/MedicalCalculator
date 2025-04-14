@@ -1,12 +1,6 @@
 package com.vikasbhardwaj.medicalcalculator.presentation.account
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -24,7 +18,7 @@ import com.vikasbhardwaj.medicalcalculator.presentation.account.components.LogOu
 import com.vikasbhardwaj.medicalcalculator.presentation.components.CenteredTopBar
 import com.vikasbhardwaj.medicalcalculator.presentation.components.ConfirmationDialog
 import com.vikasbhardwaj.medicalcalculator.presentation.components.LoadingContent
-import com.vikasbhardwaj.medicalcalculator.presentation.ui.theme.NewsShoTheme
+import com.vikasbhardwaj.medicalcalculator.presentation.ui.theme.MedCalTheme
 
 @Composable
 fun AccountScreen(
@@ -35,36 +29,37 @@ fun AccountScreen(
     onDeleteAccountClicked: () -> Unit,
     changeShowDialogValue: (Boolean) -> Unit
 ) {
-
-    Scaffold(
-        topBar = { CenteredTopBar(nameId = R.string.account) }
-    ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-        ) {
-            if (isLoading) {
-                LoadingContent(modifier = Modifier.align(Alignment.Center))
-            } else {
-                AccountBody(
-                    userData = userData,
-                    onLogOutClicked = onLogOutClicked,
-                    onDeleteAccountClicked = { changeShowDialogValue(true) }
+    MedCalTheme {
+        Scaffold(
+            topBar = { CenteredTopBar(nameId = R.string.account) }
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+            ) {
+                if (isLoading) {
+                    LoadingContent(modifier = Modifier.align(Alignment.Center))
+                } else {
+                    AccountBody(
+                        userData = userData,
+                        onLogOutClicked = onLogOutClicked,
+                        onDeleteAccountClicked = { changeShowDialogValue(true) }
+                    )
+                }
+            }
+            if (showDialog) {
+                ConfirmationDialog(
+                    titleText = R.string.delete_account_alert_dialog_title,
+                    descriptionText = R.string.delete_account_alert_dialog_text,
+                    onDismissRequest = { changeShowDialogValue(false) },
+                    onCancelClicked = { changeShowDialogValue(false) },
+                    onConfirmClicked = {
+                        onDeleteAccountClicked()
+                        changeShowDialogValue(false)
+                    }
                 )
             }
-        }
-        if (showDialog) {
-            ConfirmationDialog(
-                titleText = R.string.delete_account_alert_dialog_title,
-                descriptionText = R.string.delete_account_alert_dialog_text,
-                onDismissRequest = { changeShowDialogValue(false) },
-                onCancelClicked = { changeShowDialogValue(false) },
-                onConfirmClicked = {
-                    onDeleteAccountClicked()
-                    changeShowDialogValue(false)
-                }
-            )
         }
     }
 }
@@ -81,7 +76,9 @@ fun AccountBody(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        AccountImage(url = userData?.imageUrl)
+        AccountImage(
+            url = userData?.imageUrl
+        )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
             text = userData?.name ?: stringResource(R.string.no_name),
@@ -99,12 +96,12 @@ fun AccountBody(
 @Preview(showBackground = true, apiLevel = 33)
 @Composable
 fun AccountScreenPreview() {
-    NewsShoTheme {
+    MedCalTheme {
         AccountScreen(
             userData = UserData(
                 id = "1",
                 imageUrl = "",
-                name = "George"
+                name = "xyz"
             ),
             isLoading = false,
             showDialog = false,

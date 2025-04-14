@@ -1,7 +1,7 @@
 {
-  "id": 171,
+  "id": 704,
   "title": "Iron Deficiency Anemia Risk Tool",
-  "category": 4,
+  "category": 7,
   "description": "## Iron Deficiency Anemia Risk Tool\n\nThis tool helps assess the risk of iron deficiency anemia based on clinical and laboratory parameters.\n\n**Risk Factors Considered:**\n- Sex (Females have higher risk)\n- Hemoglobin level\n- Mean Corpuscular Volume (MCV)\n- Serum Ferritin\n- Fatigue or pallor symptoms",
   "formula": "if(sex = 0, 1, 0) + if(hemoglobin < 12, 2, 0) + if(mcv < 80, 2, 0) + if(ferritin < 30, 3, 0) + if(fatigue_or_pallor = 1, 1, 0)",
   "resultUnit": "Risk Score",

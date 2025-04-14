@@ -1,7 +1,7 @@
 {
-  "id": 154,
+  "id": 501,
   "title": "eGFR Calculator (CKD-EPI 2021)",
-  "category": 4,
+  "category": 5,
   "description": "## eGFR Calculator (CKD-EPI 2021)\n\nThis calculator estimates the **Glomerular Filtration Rate (eGFR)** using the 2021 CKD-EPI equation based on serum creatinine, age, and sex.\n\n### **Required Inputs:**\n- Serum Creatinine (mg/dL)\n- Age (years)\n- Sex\n\n### **Formula (CKD-EPI 2021, creatinine only):**\n\nFor both sexes:\n\n\\[\\text{eGFR} = 142 \\times \\min(\\text{Scr}/\\kappa, 1)^\\alpha \\times \\max(\\text{Scr}/\\kappa, 1)^{-1.200} \\times 0.9938^\\text{Age} \\times (1.012\\text{ if female})\\]\n\nWhere:\n- Scr = Serum Creatinine (mg/dL)\n- κ = 0.7 for females, 0.9 for males\n- α = -0.241 for females, -0.302 for males\n\n### **Note:** Race is not included in this version. Result in mL/min/1.73m².",
   "formula": "142 * (min(serum_creatinine__mg_dl_ / if(sex = 1, 0.9, 0.7), 1))^if(sex = 1, -0.302, -0.241) * (max(serum_creatinine__mg_dl_ / if(sex = 1, 0.9, 0.7), 1))^(-1.200) * (0.9938^age__years_) * if(sex = 0, 1.012, 1)",
   "resultUnit": "mL/min/1.73m²",

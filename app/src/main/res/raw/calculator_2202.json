@@ -1,7 +1,7 @@
 {
-  "id": 815,
+  "id": 2202,
   "title": "Corrected Calcium Calculator",
-  "category": 46,
+  "category": 22,
   "description": "## Corrected Calcium Calculator\n\nCorrected calcium accounts for variations in serum albumin to give a more accurate measure of calcium status. This is particularly important in patients with abnormal albumin levels.\n\n### **Formula:**\nCorrected Calcium = Measured Calcium + 0.8 × (4.0 − Serum Albumin)\n\n> 📌 All values are in mg/dL.",
   "formula": "calcium + 0.8 * (4.0 - albumin)",
   "resultUnit": "mg/dL",

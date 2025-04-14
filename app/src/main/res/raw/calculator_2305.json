@@ -1,7 +1,7 @@
 {
-  "id": 1001,
+  "id": 2305,
   "title": "Ventilator Settings Calculator",
-  "category": 60,
+  "category": 23,
   "description": "## Ventilator Settings Calculator\n\nThis calculator is used to determine the optimal ventilator settings for patients in need of mechanical ventilation. It calculates the tidal volume, respiratory rate, inspiratory pressure, and other settings based on patient characteristics and clinical parameters.",
   "formula": "tidal_volume * respiratory_rate * peep * fio2 * inspiratory_pressure * plateau_pressure",
   "resultUnit": "Ventilator Settings Result",

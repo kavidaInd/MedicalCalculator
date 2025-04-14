@@ -1,7 +1,7 @@
 {
-  "id": 196,
+  "id": 1002,
   "title": "SLEDAI Calculator",
-  "category": 9,
+  "category": 10,
   "description": "## SLEDAI (Systemic Lupus Erythematosus Disease Activity Index) Calculator\n\nThe SLEDAI is a validated scoring system for assessing disease activity in patients with SLE. It assigns weighted scores to 24 clinical and laboratory variables assessed over the past 10 days. Higher scores indicate greater disease activity.\n\n### Scoring System:\nEach item has a defined weight:\n- Seizure, Psychosis, Organic brain syndrome, Visual disturbance, Cranial nerve disorder, Lupus headache, CVA: **8 points each**\n- Vasculitis: **8 points**\n- Arthritis, Myositis: **4 points**\n- Urinary casts, Hematuria, Proteinuria, Pyuria: **4 points each**\n- Rash, Alopecia, Mucosal ulcers, Pleurisy, Pericarditis, Low complement, Increased DNA binding: **2 points each**\n- Fever, Thrombocytopenia, Leukopenia: **1 point each**\n\n### Interpretation:\n- **0**: No activity\n- **1–5**: Mild activity\n- **6–10**: Moderate activity\n- **11–19**: High activity\n- **≥20**: Very high activity",
   "formula": "if(seizure == 1, 8, 0) + if(psychosis == 1, 8, 0) + if(organic_brain_syndrome == 1, 8, 0) + if(visual_disturbance == 1, 8, 0) + if(cranial_nerve_disorder == 1, 8, 0) + if(lupus_headache == 1, 8, 0) + if(cva == 1, 8, 0) + if(vasculitis == 1, 8, 0) + if(arthritis == 1, 4, 0) + if(myositis == 1, 4, 0) + if(urinary_casts == 1, 4, 0) + if(hematuria == 1, 4, 0) + if(proteinuria == 1, 4, 0) + if(pyuria == 1, 4, 0) + if(rash == 1, 2, 0) + if(alopecia == 1, 2, 0) + if(mucosal_ulcers == 1, 2, 0) + if(pleurisy == 1, 2, 0) + if(pericarditis == 1, 2, 0) + if(low_complement == 1, 2, 0) + if(increased_dna_binding == 1, 2, 0) + if(fever == 1, 1, 0) + if(thrombocytopenia == 1, 1, 0) + if(leukopenia == 1, 1, 0)",
   "resultUnit": "SLEDAI Score",

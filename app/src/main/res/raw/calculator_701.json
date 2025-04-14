@@ -1,7 +1,7 @@
 {
-  "id": 168,
+  "id": 701,
   "title": "Hemoglobin Estimator",
-  "category": 4,
+  "category": 7,
   "description": "## Hemoglobin Estimator\n\nThis calculator estimates Hemoglobin (Hb) concentration based on Hematocrit (Hct) value using the standard approximation:\n\n**Hemoglobin (g/dL) = Hematocrit (%) / 3**\n\n> Note: This is an estimate and may not be accurate in all clinical settings. Always confirm with direct Hb measurement when needed.",
   "formula": "hematocrit / 3",
   "resultUnit": "g/dL",

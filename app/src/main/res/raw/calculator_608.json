@@ -1,7 +1,7 @@
 {
-  "id": 167,
+  "id": 608,
   "title": "Gastroesophageal Reflux Score",
-  "category": 4,
+  "category": 6,
   "description": "## Gastroesophageal Reflux Score\n\nThis tool helps assess the severity of gastroesophageal reflux disease (GERD) based on frequency and intensity of typical symptoms.\n\n### **Required Inputs:**\n- Frequency and severity of heartburn, acid regurgitation, and related symptoms over the past week.\n\n> Based on a modified GERD questionnaire. A score ≥ 8 suggests probable GERD.",
   "formula": "heartburn_frequency + heartburn_severity + regurgitation_frequency + regurgitation_severity + sleep_disturbance_from_reflux + antacid_use",
   "resultUnit": "Score",

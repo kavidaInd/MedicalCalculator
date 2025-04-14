@@ -1,5 +1,5 @@
 {
-  "id": 181,
+  "id": 903,
   "title": "HIV Risk Assessment Tool",
   "category": 9,
   "description": "## HIV Risk Assessment Tool\n\nThis tool helps estimate the potential risk of HIV exposure based on behavioral and clinical factors. It is not a diagnostic test but a decision-support aid for counseling and follow-up testing.\n\n### **Included Risk Factors:**\n- History of unprotected sexual intercourse\n- Number of sexual partners\n- Injection drug use\n- Recent diagnosis of other STIs\n- Partner's known HIV-positive status\n\n### **Interpretation Logic:**\n- Each factor adds a specific score to the total risk score.\n- Final score categorizes the patient as **Low**, **Moderate**, or **High Risk** for HIV exposure.\n\n**Note:** Clinical judgment and further testing are essential regardless of risk category.",

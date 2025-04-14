@@ -1,7 +1,7 @@
 {
-  "id": 823,
+  "id": 2210,
   "title": "Sepsis Score Calculator (qSOFA)",
-  "category": 47,
+  "category": 22,
   "description": "## Sepsis Score Calculator (qSOFA)\n\nThe qSOFA score is a rapid bedside assessment tool used to identify patients with suspected infection who are at greater risk for poor outcomes. It includes 3 clinical criteria:\n\n- Respiratory rate ≥ 22/min\n- Altered mental status (GCS < 15)\n- Systolic blood pressure ≤ 100 mmHg\n\n> 📌 A qSOFA score ≥ 2 suggests increased risk of sepsis and need for further evaluation.",
   "formula": "if(respiratory_rate >= 22, 1, 0) + if(glasgow_coma_scale__gcs_ < 15, 1, 0) + if(systolic_bp <= 100, 1, 0)",
   "resultUnit": "qSOFA Score",

@@ -31,7 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vikasbhardwaj.medicalcalculator.R
 import com.vikasbhardwaj.medicalcalculator.presentation.sign_in.components.GoogleSignInButton
-import com.vikasbhardwaj.medicalcalculator.presentation.ui.theme.NewsShoTheme
+import com.vikasbhardwaj.medicalcalculator.presentation.ui.theme.MedCalTheme
 
 @Composable
 fun SignInScreen(
@@ -115,7 +115,7 @@ fun SignInContent(
 @Preview(apiLevel = 33, showBackground = true)
 @Composable
 fun SignInScreenPreview() {
-    NewsShoTheme {
+    MedCalTheme {
         SignInScreen(
             uiState = SignInUiState(),
             onSignInClick = {}

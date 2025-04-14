@@ -1,7 +1,7 @@
 {
-  "id": 819,
+  "id": 2206,
   "title": "Serum Osmolality Calculator",
-  "category": 46,
+  "category": 22,
   "description": "## Serum Osmolality Calculator\n\nEstimates serum osmolality using concentrations of sodium, glucose, and blood urea nitrogen (BUN).\n\n### **Formula:**\nSerum Osmolality = 2 × Na + Glucose / 18 + BUN / 2.8\n\n> Used to assess fluid balance, detect toxins, and evaluate hyponatremia.",
   "formula": "2 * sodium + glucose / 18 + blood_urea_nitrogen__bun_ / 2.8",
   "resultUnit": "mOsm/kg",

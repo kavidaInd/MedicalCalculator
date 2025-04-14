@@ -1,7 +1,7 @@
 {
-  "id": 424,
+  "id": 1304,
   "title": "DLQI (Dermatology Life Quality Index)",
-  "category": 17,
+  "category": 13,
   "description": "## Dermatology Life Quality Index (DLQI)\n\nThe DLQI is a widely used dermatology-specific quality of life questionnaire with 10 questions assessing the impact of skin diseases on different aspects of a patient's life.\n\n### **Each question is scored as:**\n- Very much: 3\n- A lot: 2\n- A little: 1\n- Not at all / Not relevant: 0\n\n### **Total Score Range:** 0–30\n\n> 🧾 Higher scores indicate greater impairment in quality of life.",
   "formula": "symptoms_and_feelings + embarrassment_or_self_consciousness + shopping_or_home_garden_activities + clothing_choice + social_or_leisure_activities + sport + work_or_studying + relationship_or_sexual_difficulties + treatment_difficulties + impact_on_daily_life",
   "resultUnit": "DLQI Score",

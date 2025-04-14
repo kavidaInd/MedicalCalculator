@@ -1,7 +1,7 @@
 {
-  "id": 160,
+  "id": 507,
   "title": "Anion Gap Calculator",
-  "category": 4,
+  "category": 5,
   "description": "## Anion Gap Calculator\n\nThe **anion gap** helps identify the cause of metabolic acidosis by estimating unmeasured anions in the blood.\n\n### **Formula:**\n\\[ \\text{Anion Gap} = [\\text{Na⁺}] - ([\\text{Cl⁻}] + [\\text{HCO₃⁻}]) \\]\n\n### **Inputs:**\n- Sodium (Na⁺) in **mEq/L**\n- Chloride (Cl⁻) in **mEq/L**\n- Bicarbonate (HCO₃⁻) in **mEq/L**\n\n### **Normal Range:**\n- 8 to 16 mEq/L (without potassium)",
   "formula": "sodium__na__ - (chloride__cl__ + bicarbonate__hco___)",
   "resultUnit": "mEq/L",

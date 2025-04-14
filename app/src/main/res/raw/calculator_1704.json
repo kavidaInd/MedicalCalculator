@@ -1,7 +1,7 @@
 {
-  "id": 502,
+  "id": 1704,
   "title": "OSA Risk Assessment Tool",
-  "category": 15,
+  "category": 17,
   "description": "## OSA Risk Assessment Tool\n\nThis tool assesses the risk of obstructive sleep apnea (OSA) based on various factors such as age, BMI, neck circumference, and snoring habits. It is used to help identify individuals at higher risk who may benefit from further evaluation, such as a sleep study.\n\n### **Risk Factors Considered:**\n- **Age**\n- **BMI**\n- **Neck Circumference**\n- **Snoring**\n- **Excessive Daytime Sleepiness**",
   "formula": "if(age >= 50, 3, if(age >= 35, 2, 0)) + if(bmi >= 30, 3, if(bmi >= 25, 2, 0)) + if(neck_circumference >= 40, 3, 0) + if(snoring == 1, 2, if(snoring == 2, 1, 0)) + if(excessive_daytime_sleepiness == 1, 2, 0)",
   "resultUnit": "Risk Score",

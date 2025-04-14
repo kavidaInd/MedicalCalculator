@@ -1,5 +1,5 @@
 {
-  "id": 152,
+  "id": 409,
   "title": "Sleep Apnea Risk Assessment",
   "category": 4,
   "description": "## Sleep Apnea Risk Assessment\n\nThis tool assesses the risk of **Obstructive Sleep Apnea (OSA)** using the STOP-BANG questionnaire.\n\n### **STOP-BANG Components:**\n1. **Snoring** – Do you snore loudly?\n2. **Tiredness** – Do you often feel tired, fatigued, or sleepy during daytime?\n3. **Observed Apnea** – Has anyone observed you stop breathing during your sleep?\n4. **High Blood Pressure** – Do you have or are you being treated for high blood pressure?\n5. **BMI > 35 kg/m²**\n6. **Age > 50 years**\n7. **Neck circumference > 40 cm**\n8. **Gender (Male)**\n\n### **Scoring:**\nEach 'Yes' = 1 point. Total score range: **0 to 8**\n\n### **Risk Interpretation:**\n- **0–2:** Low risk\n- **3–4:** Intermediate risk\n- **5–8:** High risk",

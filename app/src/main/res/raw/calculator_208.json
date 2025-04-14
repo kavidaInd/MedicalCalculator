@@ -1,7 +1,7 @@
 {
   "id": 208,
   "title": "Neuropathy Severity Score Calculator",
-  "category": 1,
+  "category": 2,
   "description": "## Neuropathy Severity Score Calculator\n\nThe **Neuropathy Severity Score (NSS) Calculator** helps assess the severity of peripheral neuropathy based on common symptoms and clinical findings. This score can guide healthcare professionals in diagnosing and managing neuropathic conditions.\n\n### Formula:\n\n\\[ \\text{NSS} = \\text{if}(pain, 2, 0) + \\text{if}(numbness, 2, 0) + \\text{if}(tingling, 1, 0) + \\text{if}(muscle_weakness, 2, 0) + \\text{if}(temperature_sensitivity, 1, 0) \\]\n\n### Note:\nThis tool is for informational purposes only. Consult a healthcare provider for a complete evaluation and diagnosis.",
   "formula": "if(pain, 2, 0) + if(numbness, 2, 0) + if(tingling, 1, 0) + if(muscle_weakness, 2, 0) + if(temperature_sensitivity, 1, 0)",
   "resultUnit": "Severity Score",

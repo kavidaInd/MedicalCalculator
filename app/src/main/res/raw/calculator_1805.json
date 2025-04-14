@@ -1,7 +1,7 @@
 {
-  "id": 517,
+  "id": 1805,
   "title": "HAM-D (Hamilton Depression Rating Scale)",
-  "category": 20,
+  "category": 18,
   "description": "## HAM-D – Hamilton Depression Rating Scale\n\nThe Hamilton Depression Rating Scale (HAM-D) is a multiple-item questionnaire used to provide an indication of depression and as a guide to evaluate recovery. The version below includes 17 core items.\n\n> 🧠 The total score helps to classify the severity of depression. A higher score indicates more severe depression.",
   "formula": "depressed_mood + feelings_of_guilt + suicide + insomnia___early_in_night + insomnia___middle_of_the_night + insomnia___early_hours_of_morning + work_and_activities + psychomotor_retardation + agitation + anxiety___psychic + anxiety___somatic + somatic_symptoms___gastrointestinal + somatic_symptoms___general + genital_symptoms + hypochondriasis + loss_of_weight + insight",
   "resultUnit": "HAM-D Score",

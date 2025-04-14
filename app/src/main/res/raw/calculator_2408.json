@@ -1,9 +1,9 @@
 {
-  "id": 1014,
+  "id": 2408,
   "title": "PERC Rule Calculator",
-  "category": 62,
+  "category": 24,
   "description": "## PERC Rule\n\nThe PERC (Pulmonary Embolism Rule-out Criteria) rule is used to determine whether a patient with suspected pulmonary embolism (PE) can be safely ruled out without further testing. It involves evaluating the following criteria:\n\n### PERC Criteria:\n1. Age < 50 years\n2. Heart rate < 100 bpm\n3. Oxygen saturation > 94%\n4. No prior history of venous thromboembolism\n5. No recent surgery or trauma (within the past 4 weeks)\n6. No hemoptysis\n7. No exogenous estrogen use\n8. No clinical signs of deep vein thrombosis (DVT)\n\nIf all criteria are met, PE can be safely ruled out.",
-  "formula": "age < 50 && heart_rate < 100 && oxygen_saturation > 94 && history_of_vte == 'no' && recent_surgery_trauma == 'no' && hemoptysis == 'no' && exogenous_estrogen == 'no' && clinical_signs_dvt == 'no' ? 0 : 1",
+  "formula": "if(age__years_ < 50 && heart_rate__bpm_ < 100 && oxygen_saturation____ > 94 && history_of_venous_thromboembolism__vte_ == 2 && recent_surgery_or_trauma__within_4_weeks_ == 2 && hemoptysis == 2 && exogenous_estrogen_use == 2 && clinical_signs_of_deep_vein_thrombosis__dvt_ == 2, 0 , 1)",
   "resultUnit": "PE ruled out (0) or requires further testing (1)",
   "fields": [
     {
@@ -30,8 +30,8 @@
       "unit": ["no_unit"],
       "baseUnit": "no_unit",
       "optionsValue": {
-        "Yes": "yes",
-        "No": "no"
+        "Yes": 1,
+        "No": 2
       }
     },
     {
@@ -40,8 +40,8 @@
       "unit": ["no_unit"],
       "baseUnit": "no_unit",
       "optionsValue": {
-        "Yes": "yes",
-        "No": "no"
+        "Yes": 1,
+        "No": 2
       }
     },
     {
@@ -50,8 +50,8 @@
       "unit": ["no_unit"],
       "baseUnit": "no_unit",
       "optionsValue": {
-        "Yes": "yes",
-        "No": "no"
+        "Yes": 1,
+        "No": 2
       }
     },
     {
@@ -60,8 +60,8 @@
       "unit": ["no_unit"],
       "baseUnit": "no_unit",
       "optionsValue": {
-        "Yes": "yes",
-        "No": "no"
+        "Yes": 1,
+        "No": 2
       }
     },
     {
@@ -70,8 +70,8 @@
       "unit": ["no_unit"],
       "baseUnit": "no_unit",
       "optionsValue": {
-        "Yes": "yes",
-        "No": "no"
+        "Yes": 1,
+        "No": 2
       }
     }
   ],

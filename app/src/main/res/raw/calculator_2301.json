@@ -1,7 +1,7 @@
 {
-  "id": 824,
+  "id": 2301,
   "title": "APACHE II Score Calculator",
-  "category": 48,
+  "category": 23,
   "description": "## APACHE II Score Calculator\n\nThe APACHE II score is used to assess the severity of disease in critically ill patients. It includes an evaluation of the patient's acute physiology, age, and chronic health status to estimate the risk of mortality in an ICU setting.\n\n### Parameters include:\n- Acute physiology (such as temperature, heart rate, systolic blood pressure, etc.)\n- Age\n- Chronic health conditions (e.g., chronic liver disease, immunocompromised state, etc.)",
   "formula": "round( (temperature + heart_rate + systolic_blood_pressure + respiratory_rate + paO2 + ph + sodium + potassium + creatinine + hematocrit + white_cell_count + glasgow_coma_scale__gcg_ + age + chronic_health_status), 0 )",
   "resultUnit": "APACHE II Score",

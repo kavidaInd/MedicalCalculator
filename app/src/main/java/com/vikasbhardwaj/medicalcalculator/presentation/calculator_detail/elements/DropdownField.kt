@@ -6,6 +6,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.text.style.TextOverflow
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Field
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailUiState
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailViewModel
@@ -21,6 +22,16 @@ fun DropdownField(
     val key = sanitize(field.name)
     val optionsValue = field.optionsValue ?: emptyMap()
     val options = optionsValue.keys.toList()
+
+    // Handle cases where options are empty
+    if (options.isEmpty()) {
+        Text(
+            text = "No options available",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.error
+        )
+        return
+    }
 
     val currentStoredValue = uiState.inputs[key]
     val selectedOption = optionsValue.entries
@@ -41,14 +52,28 @@ fun DropdownField(
         OutlinedTextField(
             value = selectedOption,
             onValueChange = {},
-            label = { Text(field.name) },
+            label = {
+                Text(
+                    text = field.name,
+                    style = MaterialTheme.typography.labelMedium
+                )
+            },
             readOnly = true,
             modifier = Modifier
                 .menuAnchor()
                 .fillMaxWidth(),
             trailingIcon = {
                 ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded)
-            }
+            },
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.background,
+                unfocusedContainerColor = MaterialTheme.colorScheme.background,
+                focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+                unfocusedIndicatorColor = MaterialTheme.colorScheme.outline,
+                cursorColor = MaterialTheme.colorScheme.primary,
+                focusedLabelColor = MaterialTheme.colorScheme.primary,
+                unfocusedLabelColor = MaterialTheme.colorScheme.onBackground
+            )
         )
 
         ExposedDropdownMenu(
@@ -57,12 +82,20 @@ fun DropdownField(
         ) {
             options.forEach { option ->
                 DropdownMenuItem(
-                    text = { Text(option) },
+                    text = {
+                        Text(
+                            text = option,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    },
                     onClick = {
                         val value = optionsValue[option]?.toString() ?: "0"
                         viewModel.updateInput(key, value)
                         expanded = false
-                    }
+                    },
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
         }

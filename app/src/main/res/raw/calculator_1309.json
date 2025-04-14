@@ -1,7 +1,7 @@
 {
-  "id": 430,
+  "id": 1309,
   "title": "Erythema Nodosum Severity Score",
-  "category": 17,
+  "category": 13,
   "description": "## Erythema Nodosum Severity Score\n\nThis tool helps clinicians assess the severity of **Erythema Nodosum (EN)** based on clinical parameters.\n\n### **Scoring Criteria (each parameter is scored 0–3):**\n- Number of Lesions\n- Size of Lesions\n- Pain Severity\n- Duration\n- Recurrence\n- Systemic Symptoms (e.g., fever, malaise)\n\n**Total Score = Sum of all component scores (0–18)**",
   "formula": "number_of_lesions + size_of_lesions + pain_severity + duration + recurrence + systemic_symptoms",
   "resultUnit": "Severity Score",

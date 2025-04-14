@@ -1,7 +1,7 @@
 {
-  "id": 507,
+  "id": 1708,
   "title": "Nasal Obstruction Symptom Evaluation (NOSE) Score",
-  "category": 18,
+  "category": 17,
   "description": "## Nasal Obstruction Symptom Evaluation (NOSE) Score\n\nThe NOSE score is a self-assessment tool used to evaluate the severity of nasal obstruction symptoms. It assesses the impact of nasal blockage on quality of life, based on five key symptoms.",
   "formula": "nasal_congestion_or_blockage + nasal_discharge__mucus_ + sense_of_smell + cough_or_throat_clearing + difficulty_breathing_through_nose_during_physical_activity",
   "resultUnit": "NOSE Score",

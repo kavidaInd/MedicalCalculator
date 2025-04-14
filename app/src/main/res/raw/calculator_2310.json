@@ -1,7 +1,7 @@
 {
-  "id": 1006,
+  "id": 2310,
   "title": "Anion Gap Calculator",
-  "category": 61,
+  "category": 23,
   "description": "## Anion Gap Calculator\n\nThe Anion Gap (AG) is used to help identify the cause of metabolic acidosis.\n\n### **Formula:**\n**AG** = Na⁺ − (Cl⁻ + HCO₃⁻)\n\n> 🔍 A high anion gap may indicate lactic acidosis, ketoacidosis, or ingestion of toxins.",
   "formula": "sodium - (chloride + bicarbonate)",
   "resultUnit": "mEq/L",

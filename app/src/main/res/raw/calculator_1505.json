@@ -1,7 +1,7 @@
 {
-  "id": 444,
+  "id": 1505,
   "title": "Ankle-Brachial Index (ABI) Calculator",
-  "category": 8,
+  "category": 15,
   "description": "## Ankle-Brachial Index (ABI) Calculator\n\nThe ABI is a simple, non-invasive test used to screen for peripheral artery disease (PAD). It compares the systolic blood pressure at the ankle with the systolic blood pressure at the arm.\n\n### **Formula Used:**\n**ABI = Ankle Systolic Pressure / Brachial Systolic Pressure**\n\n> 🩺 ABI values help identify narrowing or blockage of peripheral arteries.",
   "formula": "ankle_systolic_pressure / brachial_systolic_pressure",
   "resultUnit": "ABI",

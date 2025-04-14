@@ -1,7 +1,7 @@
 {
-  "id": 528,
+  "id": 1906,
   "title": "Opioid Conversion Calculator",
-  "category": 23,
+  "category": 19,
   "description": "## Opioid Conversion Calculator\n\nUse this tool to calculate equianalgesic doses when switching from one opioid to another.\n\n> ⚠️ Always consider cross-tolerance reduction (typically reduce by 25–50%) and consult clinical guidelines when switching opioids.",
   "formula": "(dose * from_opioid) / to_opioid",
   "resultUnit": "Equivalent Dose (mg)",

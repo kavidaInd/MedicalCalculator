@@ -1,7 +1,7 @@
 {
-  "id": 534,
+  "id": 2002,
   "title": "Fluid Resuscitation Calculator",
-  "category": 23,
+  "category": 20,
   "description": "## Fluid Resuscitation Calculator\n\nThis tool estimates initial fluid resuscitation needs based on the clinical context:\n\n- **Parkland Formula** (for burn patients)\n- **Standard Shock Resuscitation** (e.g., 20 mL/kg bolus)\n\nYou can select the method to be used based on the patient's presentation.",
   "formula": "if(method == 1, 4 * weight__kg_ * tbsa_percent, volume_per_kg * weight__kg_)",
   "resultUnit": "mL",

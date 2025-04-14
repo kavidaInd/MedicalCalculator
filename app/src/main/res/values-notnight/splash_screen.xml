@@ -4,6 +4,6 @@
         <item name="windowSplashScreenBackground">@color/white</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/news_logo</item>
         <item name="windowSplashScreenAnimationDuration">1000</item>
-        <item name="postSplashScreenTheme">@style/Theme.NewsSho</item>
+        <item name="postSplashScreenTheme">@style/Theme.MedCalTheme</item>
     </style>
 </resources>

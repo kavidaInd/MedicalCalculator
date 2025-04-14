@@ -1,7 +1,7 @@
 {
-  "id": 515,
+  "id": 1803,
   "title": "CAGE Alcohol Screening",
-  "category": 20,
+  "category": 18,
   "description": "## CAGE Alcohol Screening Questionnaire\n\nThe CAGE questionnaire is a widely used tool to identify potential problems with alcohol. It consists of 4 yes/no questions.\n\n> 🧾 A total score of 2 or more is considered clinically significant for potential alcohol dependence.",
   "formula": "felt_need_to_cut_down_on_drinking + annoyed_by_criticism_of_drinking + felt_guilty_about_drinking + had_a_drink_first_thing_in_the_morning",
   "resultUnit": "CAGE Score",

@@ -1,7 +1,7 @@
 {
-  "id": 1033,
+  "id": 2503,
   "title": "Energy Expenditure Calculator",
-  "category": 63,
+  "category": 25,
   "description": "## Energy Expenditure Calculator\n\nThis tool estimates total daily energy expenditure (TDEE) using the Mifflin-St Jeor Equation, based on sex, weight, height, age, and activity level.\n\n### Mifflin-St Jeor Formula:\n- **Male**: 10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5\n- **Female**: 10 × weight (kg) + 6.25 × height (cm) − 5 × age − 161\n\nTDEE is calculated as BMR × Activity Factor.",
   "formula": "if(sex == 1, (10 * weight) + (6.25 * height) - (5 * age) + 5, (10 * weight) + (6.25 * height) - (5 * age) - 161) * activity_factor",
   "resultUnit": "kcal/day",

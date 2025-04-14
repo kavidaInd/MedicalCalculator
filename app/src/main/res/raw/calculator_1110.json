@@ -1,7 +1,7 @@
 {
-  "id": 217,
+  "id": 1110,
   "title": "Dehydration Severity Calculator",
-  "category": 7,
+  "category": 11,
   "description": "## Dehydration Severity Calculator\n\nEstimates the severity of dehydration in pediatric patients based on clinical signs such as general appearance, eyes, mucous membranes, and skin turgor.\n\n> ⚠️ This tool is meant for quick assessment. Clinical judgment and additional diagnostic tools are essential for accurate diagnosis.",
   "formula": "general_appearance + eyes + mucous_membranes + skin_turgor",
   "resultUnit": "Total Score",

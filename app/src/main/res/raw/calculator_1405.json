@@ -1,7 +1,7 @@
 {
-  "id": 435,
+  "id": 1405,
   "title": "International Prostate Symptom Score (IPSS) Calculator",
-  "category": 5,
+  "category": 14,
   "description": "## International Prostate Symptom Score (IPSS) Calculator\n\nThe IPSS is used to assess the severity of lower urinary tract symptoms (LUTS) related to benign prostatic hyperplasia (BPH).\n\n### **Questions (each scored 0–5):**\n- Incomplete emptying\n- Frequency\n- Intermittency\n- Urgency\n- Weak stream\n- Straining\n- Nocturia\n\nThe total score ranges from 0 to 35 and classifies symptom severity. A separate question evaluates quality of life (QoL).",
   "formula": "incomplete_emptying + frequency + intermittency + urgency + weak_stream + straining + nocturia",
   "resultUnit": "IPSS Score",

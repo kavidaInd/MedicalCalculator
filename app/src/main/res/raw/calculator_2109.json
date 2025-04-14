@@ -1,7 +1,7 @@
 {
-  "id": 712,
+  "id": 2109,
   "title": "Lung Nodule Risk Calculator",
-  "category": 34,
+  "category": 21,
   "description": "## Lung Nodule Risk Calculator\n\nThis tool calculates the risk of malignancy for lung nodules based on various factors, including nodule size, age, smoking history, and other clinical parameters.\n\n> 🧑‍⚕️ This tool helps in assessing whether a lung nodule detected on imaging is likely benign or malignant, aiding in clinical decision-making for further management and follow-up.",
   "formula": "(0.03 * nodule_diameter) + (0.10 * age) + (0.05 * pack_years) - (0.15 * smoking_status) + (0.20 * family_history_of_lung_cancer)",
   "resultUnit": "Risk Percentage",

@@ -1,7 +1,7 @@
 {
-  "id": 164,
+  "id": 601,
   "title": "Child-Pugh Score Calculator",
-  "category": 4,
+  "category": 6,
   "description": "## Child-Pugh Score Calculator\n\nThe Child-Pugh score assesses the prognosis of chronic liver disease, primarily cirrhosis. It is based on five clinical measures of liver disease.\n\n### **Parameters:**\n- **Total Bilirubin** (mg/dL)\n- **Serum Albumin** (g/dL)\n- **INR (International Normalized Ratio)**\n- **Ascites** (None, Mild, Moderate/Severe)\n- **Hepatic Encephalopathy** (None, Grade I–II, Grade III–IV)\n\n### **Scoring:**\nEach parameter is scored from 1 to 3.\n\n### **Child-Pugh Classes:**\n- **Class A:** 5–6 points (well-compensated)\n- **Class B:** 7–9 points (significant functional compromise)\n- **Class C:** 10–15 points (decompensated disease)",
   "formula": "if(total_bilirubin < 2, 1, if(total_bilirubin <= 3, 2, 3)) + if(serum_albumin > 3.5, 1, if(serum_albumin >= 2.8, 2, 3)) + if(inr < 1.7, 1, if(inr <= 2.2, 2, 3)) + ascites + hepatic_encephalopathy",
   "resultUnit": "Child-Pugh Points",

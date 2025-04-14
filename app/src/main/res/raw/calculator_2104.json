@@ -1,7 +1,7 @@
 {
-  "id": 597,
+  "id": 2104,
   "title": "MRI Contrast Dosage Calculator",
-  "category": 29,
+  "category": 21,
   "description": "## MRI Contrast Dosage Calculator\n\nThis tool calculates the recommended dose of MRI contrast agent based on patient weight, age, and kidney function to optimize imaging while minimizing the risk of adverse reactions.\n\n> 🧑‍⚕️ Always consult with a healthcare provider to ensure safe and accurate dosing.",
   "formula": "if(age < 18, weight * 0.1, if(renal_function == 1, weight * 0.2, weight * 0.15))",
   "resultUnit": "Contrast Dose (mL)",

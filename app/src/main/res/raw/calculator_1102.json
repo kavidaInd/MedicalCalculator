@@ -1,5 +1,5 @@
 {
-  "id": 301,
+  "id": 1102,
   "title": "APGAR Score Calculator",
   "category": 7,
   "description": "## APGAR Score Calculator\n\nThe APGAR score is a quick test performed on a newborn at 1 and 5 minutes after birth. It assesses five criteria: Appearance (skin color), Pulse (heart rate), Grimace (reflex irritability), Activity (muscle tone), and Respiration (breathing effort). Each category is scored from 0 to 2, with a maximum score of 10.\n\n### Scoring Criteria:\n- **Appearance (Color):**\n  - 0 = Blue or pale\n  - 1 = Body pink, extremities blue\n  - 2 = Completely pink\n- **Pulse (Heart rate):**\n  - 0 = Absent\n  - 1 = < 100 bpm\n  - 2 = ≥ 100 bpm\n- **Grimace (Reflex):**\n  - 0 = No response\n  - 1 = Grimace\n  - 2 = Cough or sneeze\n- **Activity (Muscle tone):**\n  - 0 = Limp\n  - 1 = Some flexion\n  - 2 = Active motion\n- **Respiration:**\n  - 0 = Absent\n  - 1 = Slow, irregular\n  - 2 = Good, crying\n\n### Interpretation:\n- **7–10**: Normal\n- **4–6**: Moderate difficulty\n- **0–3**: Severe distress",

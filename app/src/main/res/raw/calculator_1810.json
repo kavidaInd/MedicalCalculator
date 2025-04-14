@@ -1,7 +1,7 @@
 {
-  "id": 522,
+  "id": 1810,
   "title": "MINI Psychiatric Interview (Screening)",
-  "category": 20,
+  "category": 18,
   "description": "## MINI Psychiatric Interview (Screening)\n\nThe MINI is a structured diagnostic psychiatric interview for DSM-IV and ICD-10 psychiatric disorders. This version provides a simplified screening format across key psychiatric modules.\n\n> ✔️ **A positive response to a module suggests further detailed assessment is warranted.**",
   "formula": "major_depressive_episode + suicidality + manic_episode + panic_disorder + agoraphobia + social_phobia + obsessive_compulsive_disorder__ocd_ + post_traumatic_stress_disorder__ptsd_ + alcohol_dependence_abuse + drug_abuse_or_dependence + psychotic_disorders + anorexia_nervosa + bulimia_nervosa",
   "resultUnit": "Positive Modules",

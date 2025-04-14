@@ -1,7 +1,7 @@
 {
-  "id": 164,
+  "id": 605,
   "title": "Hepatic Encephalopathy Staging",
-  "category": 4,
+  "category": 6,
   "description": "## Hepatic Encephalopathy Staging (Detailed)\n\nThis tool stages hepatic encephalopathy (HE) using GCS, serum ammonia, and mental status clues based on West Haven criteria.\n\n### **Staging Logic (Simplified):**\n- **Stage 0:** GCS = 15, ammonia < 50, no mental status abnormalities\n- **Stage 1:** GCS = 15, ammonia ≥ 50, or presence of disorientation/slowed cognition\n- **Stage 2:** GCS 13–14 or lethargy\n- **Stage 3:** GCS 9–12 or stupor\n- **Stage 4:** GCS ≤ 8 or coma\n\n> Clinical context is essential for final diagnosis.",
   "formula": "if(coma == 1 || glasgow_coma_scale__gcs_ <= 8, 4, if(stupor == 1 || glasgow_coma_scale__gcs_ <= 12, 3, if(lethargy == 1 || glasgow_coma_scale__gcs_ <= 14, 2, if(disoriented == 1 || slowed_cognition == 1 || ammonia >= 50, 1, 0))))",
   "resultUnit": "West Haven Stage",

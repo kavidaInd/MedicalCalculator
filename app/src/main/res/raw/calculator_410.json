@@ -1,5 +1,5 @@
 {
-  "id": 153,
+  "id": 410,
   "title": "Pulmonary Nodule Risk Calculator",
   "category": 4,
   "description": "## Pulmonary Nodule Risk Calculator (Mayo Clinic Model)\n\nThis tool estimates the probability that a solitary pulmonary nodule is malignant based on the **Mayo Clinic Model**.\n\n### **Required Inputs:**\n- **Age (years)**\n- **Smoking history**\n- **History of cancer**\n- **Nodule diameter (mm)**\n- **Spiculation**\n- **Location in upper lobe**\n\n### **Formula (Logistic Regression):**\nUses a validated model to estimate malignancy:\n\n\\[\\text{p} = \\frac{e^x}{1 + e^x}\\]\n\nWhere:\n\n\\[x = -6.8272 + (0.0391 \\times \\text{Age}) + (0.7917 \\times \\text{Smoking}) + (1.3388 \\times \\text{Cancer History}) + (0.1274 \\times \\text{Diameter}) + (1.0407 \\times \\text{Spiculation}) + (0.7838 \\times \\text{Upper Lobe})\\]\n\n### **Note:** Output is the percentage risk of malignancy.",

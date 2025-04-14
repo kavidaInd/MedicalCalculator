@@ -1,7 +1,7 @@
 {
-  "id": 440,
+  "id": 1501,
   "title": "FRAX Score Calculator",
-  "category": 6,
+  "category": 15,
   "description": "## FRAX Score Calculator\n\nThe FRAX tool estimates a patient’s 10-year probability of hip fracture and major osteoporotic fracture (hip, spine, forearm, or shoulder), using individual risk factors.\n\n> 🦴 **Note:** BMD input is optional but improves accuracy. FRAX is most applicable for patients aged 40–90 years.",
   "formula": "age + sex + weight + height + previous_fracture + parent_fractured_hip + current_smoking + glucocorticoids + rheumatoid_arthritis + secondary_osteoporosis + alcohol___3_units_day + femoral_neck_t_score",
   "resultUnit": "10-Year Fracture Risk (%)",

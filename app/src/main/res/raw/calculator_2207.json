@@ -1,7 +1,7 @@
 {
-  "id": 820,
+  "id": 2207,
   "title": "Liver Function Test (LFT) Interpretation",
-  "category": 47,
+  "category": 22,
   "description": "## Liver Function Test (LFT) Interpretation\n\nLFTs assess liver function by measuring levels of enzymes, proteins, and bilirubin in the blood.\n\nThis tool provides an overview of liver status based on common LFT parameters.\n\n> Abnormal values may suggest hepatocellular injury, cholestasis, or impaired synthetic function.",
   "formula": "if(alt__alanine_aminotransferase_ > 40 || ast__aspartate_aminotransferase_ > 40, 1, 0) + if(alkaline_phosphatase > 120, 1, 0) + if(total_bilirubin > 1.2, 1, 0) + if(albumin < 3.5, 1, 0) + if(inr__international_normalized_ratio_ > 1.2, 1, 0)",
   "resultUnit": "Abnormal LFT Parameters",

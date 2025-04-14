@@ -1,7 +1,7 @@
 {
-  "id": 432,
+  "id": 1402,
   "title": "Prostate Volume Calculator",
-  "category": 5,
+  "category": 14,
   "description": "## Prostate Volume Calculator\n\nThis calculator estimates the volume of the prostate using ultrasound dimensions with the ellipsoid formula:\n\n### **Volume = Width × Height × Length × 0.52**\n\nMeasurements should be taken in the transverse, anteroposterior, and longitudinal planes.\n\n> 🧠 Useful for assessing benign prostatic hyperplasia (BPH), guiding PSA density calculations, and determining treatment options.",
   "formula": "width__transverse_ * height__anteroposterior_ * length__longitudinal_ * 0.52",
   "resultUnit": "mL",

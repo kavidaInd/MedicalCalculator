@@ -1,7 +1,7 @@
 {
-  "id": 594,
+  "id": 2101,
   "title": "CT Dose Index Calculator",
-  "category": 27,
+  "category": 21,
   "description": "## CT Dose Index Calculator\n\nEstimates the radiation dose delivered during a CT scan based on specific parameters. The CT dose index is a key factor in optimizing patient safety and minimizing radiation exposure.\n\n> ⚠️ Always follow local guidelines and consult with a radiologist for proper assessment and risk management.",
   "formula": "ctdi_volume * scan_length * if(patient_size == 1, 1.5, if(patient_size == 2, 1, 0.8))",
   "resultUnit": "mGy·cm",

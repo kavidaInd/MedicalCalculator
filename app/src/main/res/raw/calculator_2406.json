@@ -1,9 +1,9 @@
 {
-  "id": 1012,
+  "id": 2406,
   "title": "Canadian CT Head Rule",
-  "category": 62,
+  "category": 24,
   "description": "## Canadian CT Head Rule\n\nThe Canadian CT Head Rule is used to help determine the need for CT imaging in patients with minor head injuries.\n\n### Criteria for CT scan:\n1. **High-risk** factors for complications:\n   - Glasgow Coma Scale (GCS) score less than 15 at 2 hours after injury\n   - Suspected open or depressed skull fracture\n   - Any sign of basilar skull fracture (e.g., hemotympanum, raccoon eyes, battle's sign, cerebrospinal fluid otorrhea or rhinorrhea)\n2. **Medium-risk** factors for brain injury:\n   - Amnesia (retrograde >30 minutes)\n   - Dangerous mechanism (e.g., pedestrian struck, ejected from vehicle)\n3. **Low-risk** factors to allow safe discharge:\n   - No GCS <15\n   - No signs of skull fracture\n   - No dangerous mechanism\n   - No history of vomiting",
-  "formula": "if(gcs_score < 15 && time_since_injury <= 2 || suspected_skull_fracture == true || basilar_skull_fracture_signs == true || retrograde_amnesia_duration > 30 || dangerous_mechanism == true, 1, 0)",
+  "formula": "if(glasgow_coma_scale__gcs__score < 15 && time_since_injury__hours_ <= 2 || suspected_open_or_depressed_skull_fracture == true || signs_of_basilar_skull_fracture == true || retrograde_amnesia_duration__minutes_ > 30 || dangerous_mechanism == true, 1, 0)",
   "resultUnit": "CT Scan Recommended (1 = Yes, 0 = No)",
   "fields": [
     {

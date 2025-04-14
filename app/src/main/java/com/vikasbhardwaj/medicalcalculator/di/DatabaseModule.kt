@@ -21,13 +21,16 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object DatabaseModule {
 
+    /**
+     * Provides the Room database instance.
+     */
     @Provides
     @Singleton
     fun provideDatabase(
         @ApplicationContext context: Context,
-        fieldConverter: FieldConverter, // ✅ Inject both converters
+        fieldConverter: FieldConverter,
         interpretationConverter: InterpretationConverter
-         ): MedicalCalculatorDatabase {
+    ): MedicalCalculatorDatabase {
         return Room.databaseBuilder(
             context,
             MedicalCalculatorDatabase::class.java,
@@ -39,37 +42,57 @@ object DatabaseModule {
             .build()
     }
 
+    /**
+     * Provides the custom FieldConverter for Room.
+     */
     @Provides
     @Singleton
     fun provideFieldConverter(): FieldConverter = FieldConverter()
 
+    /**
+     * Provides the custom InterpretationConverter for Room.
+     */
     @Provides
     @Singleton
     fun provideInterpretationConverter(): InterpretationConverter = InterpretationConverter()
 
+    /**
+     * Provides the CalculatorDao for accessing calculator-related data.
+     */
     @Provides
     fun provideCalculatorDao(database: MedicalCalculatorDatabase): CalculatorDao {
         return database.calculatorDao()
     }
 
+    /**
+     * Provides the CategoryDao for accessing category-related data.
+     */
     @Provides
     fun provideCategoryDao(database: MedicalCalculatorDatabase): CategoryDao {
         return database.categoryDao()
     }
 
+    /**
+     * Provides the LastUpdateDao for tracking last update timestamps.
+     */
     @Provides
     fun provideLastUpdateDao(database: MedicalCalculatorDatabase): LastUpdateDao {
         return database.lastUpdateDao()
     }
 
+    /**
+     * Provides the BookmarkDao for managing bookmarks.
+     */
     @Provides
     fun provideBookmarkDao(database: MedicalCalculatorDatabase): BookmarkDao {
         return database.bookmarkDao()
     }
 
+    /**
+     * Provides the CalculatorDetailsDao for accessing calculator detail data.
+     */
     @Provides
     fun provideCalculatorDetailsDao(database: MedicalCalculatorDatabase): CalculatorDetailsDao {
         return database.calculatorDetailDao()
     }
-
 }

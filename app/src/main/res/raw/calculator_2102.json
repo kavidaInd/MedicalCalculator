@@ -1,7 +1,7 @@
 {
-  "id": 595,
+  "id": 2102,
   "title": "Radiation Risk Assessment Tool",
-  "category": 27,
+  "category": 21,
   "description": "## Radiation Risk Assessment Tool\n\nThis tool estimates the potential radiation risk based on parameters like age, gender, radiation dose, and type of exposure. It is used to assess the likelihood of radiation-induced health effects such as cancer or other long-term health conditions.\n\n> ⚠️ This tool provides an estimation and should be used alongside professional medical judgment.",
   "formula": "if(age < 18, (radiation_dose * 1.5) * radiation_risk_factor, radiation_dose * radiation_risk_factor)",
   "resultUnit": "Relative Risk",

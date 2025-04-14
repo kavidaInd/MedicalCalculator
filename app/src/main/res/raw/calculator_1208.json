@@ -1,7 +1,7 @@
 {
-  "id": 310,
+  "id": 1208,
   "title": "Amniotic Fluid Index (AFI) Calculator",
-  "category": 18,
+  "category": 12,
   "description": "## Amniotic Fluid Index (AFI) Calculator\n\nThe AFI is calculated by summing the vertical depths (in cm) of the largest amniotic fluid pockets in all four uterine quadrants. It is used to assess amniotic fluid volume in pregnancy.\n\n### Interpretation Ranges:\n- **<5 cm**: Oligohydramnios (Low AFI)\n- **5–24 cm**: Normal\n- **>24 cm**: Polyhydramnios (High AFI)",
   "formula": "quadrant_1 + quadrant_2 + quadrant_3 + quadrant_4",
   "resultUnit": "AFI (cm)",

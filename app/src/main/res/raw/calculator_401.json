@@ -1,5 +1,5 @@
 {
-  "id": 142,
+  "id": 401,
   "title": "Asthma Control Test (ACT)",
   "category": 4,
   "description": "## Asthma Control Test (ACT)\n\nThe **Asthma Control Test (ACT)** is a questionnaire-based tool used to assess asthma control in patients over the past four weeks.\n\n### **Scoring Criteria:**\nEach question is scored from **1 (worst) to 5 (best)**, with a total score range of **5 to 25**.\n\n### **Questions:**\n1. **In the past 4 weeks, how often did your asthma prevent you from getting as much done at work, school, or home?**\n2. **During the past 4 weeks, how often have you had shortness of breath?**\n3. **During the past 4 weeks, how often did your asthma symptoms (wheezing, coughing, shortness of breath, chest tightness, or pain) wake you up at night or earlier than usual in the morning?**\n4. **During the past 4 weeks, how often have you used your rescue inhaler or nebulizer medication (such as albuterol)?**\n5. **How would you rate your asthma control during the past 4 weeks?**\n\n### **Formula:**\n- **ACT Score = Sum of all question scores**\n\n### **Interpretation:**\n- **20 - 25:** Well-controlled asthma\n- **16 - 19:** Not well-controlled asthma\n- **5 - 15:** Very poorly controlled asthma\n\n### **Note:**\n- This tool is not a diagnostic test but a validated measure of asthma control.",

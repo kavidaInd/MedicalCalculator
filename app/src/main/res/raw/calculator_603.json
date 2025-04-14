@@ -1,7 +1,7 @@
 {
-  "id": 166,
+  "id": 603,
   "title": "Glasgow-Blatchford Score",
-  "category": 4,
+  "category": 3,
   "description": "## Glasgow-Blatchford Score (GBS)\n\nThe Glasgow-Blatchford Score helps predict the need for clinical intervention (e.g., transfusion, endoscopy) in patients with upper gastrointestinal bleeding.\n\n### **Parameters:**\n- Hemoglobin (g/dL)\n- Systolic Blood Pressure (mmHg)\n- Pulse (beats/min)\n- Blood Urea Nitrogen (mg/dL)\n- Presentation with melena or syncope\n- History of hepatic disease or heart failure\n\n### **Scoring Criteria:**\n- **BUN (mg/dL):**\n  - 18.2–22.4: 2 pts\n  - 22.4–27.9: 3 pts\n  - 28.0–69.9: 4 pts\n  - ≥70: 6 pts\n- **Hemoglobin (male):**\n  - 12.0–12.9: 1 pt\n  - 10.0–11.9: 3 pts\n  - <10.0: 6 pts\n- **Hemoglobin (female):**\n  - 10.0–11.9: 1 pt\n  - <10.0: 6 pts\n- **Systolic BP (mmHg):**\n  - 100–109: 1 pt\n  - 90–99: 2 pts\n  - <90: 3 pts\n- **Other Criteria:**\n  - Heart Rate ≥ 100: 1 pt\n  - Melena: 1 pt\n  - Syncope: 2 pts\n  - Hepatic Disease: 2 pts\n  - Heart Failure: 2 pts",
   "formula": "if(bun>=70,6,if(bun>=28,4,if(bun>=22.4,3,if(bun>=18.2,2,0))))+if(sex=1,if(hemoglobin <10,6,if(hemoglobin <12,3,if(hemoglobin <13,1,0))),if(hemoglobin<10,6,if(hemoglobin<12,1,0)))+if(systolic_blood_pressure<90,3,if(systolic_blood_pressure<100,2,if(systolic_blood_pressure<110,1,0)))+if(pulse>=100,1,0)+if(melena=1,1,0)+if(syncope=1,2,0)+if(hepatic_disease=1,2,0)+if(heart_failure=1,2,0)",
   "resultUnit": "GBS",

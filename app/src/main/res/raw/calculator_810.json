@@ -1,7 +1,7 @@
 {
-  "id": 192,
+  "id": 810,
   "title": "Cancer Recurrence Risk Estimator",
-  "category": 9,
+  "category": 8,
   "description": "## Cancer Recurrence Risk Estimator\n\nThis tool provides an estimated risk of cancer recurrence based on commonly recognized prognostic factors used across various cancer types.\n\n### **Inputs Considered:**\n- Tumor size\n- Lymph node involvement\n- Tumor grade\n- Surgical margin status\n- Presence of lymphovascular invasion\n\nThe scoring system assigns weighted values to each factor based on their known contribution to recurrence risk. While simplified, this model helps clinicians and patients have an informed discussion on recurrence probability.\n\n> ⚠️ **Disclaimer:** This estimator is **not cancer-type-specific** and is intended for **educational purposes**. For clinical use, validated recurrence tools specific to cancer type (e.g., Oncotype DX for breast cancer) should be used.",
   "formula": "if(tumor_size > 5, 2, if(tumor_size >= 2, 1, 0)) + if(positive_lymph_nodes >= 4, 2, if(positive_lymph_nodes >= 1, 1, 0)) + if(tumor_grade == 3, 2, if(tumor_grade == 2, 1, 0)) + if(surgical_margin_involved == 1, 2, 0) + if(lymphovascular_invasion == 1, 2, 0)",
   "resultUnit": "Risk Score",

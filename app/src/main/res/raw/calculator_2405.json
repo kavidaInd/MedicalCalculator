@@ -1,7 +1,7 @@
 {
-  "id": 1011,
+  "id": 2405,
   "title": "NEXUS Criteria Calculator",
-  "category": 61,
+  "category": 24,
   "description": "## NEXUS Criteria Calculator\n\nThe NEXUS (National Emergency X-Radiography Utilization Study) criteria are used to determine the need for cervical spine imaging in trauma patients.\n\n### Imaging is not necessary if all criteria are **absent**:\n- No midline cervical tenderness\n- No focal neurological deficit\n- Normal alertness\n- No intoxication\n- No painful distracting injuries",
   "formula": "if(no_midline_cervical_tenderness == false || focal_neurological_deficit == true || normal_alertness == false || intoxication == true || painful_distracting_injuries == true, 1, 0)",
   "resultUnit": "C-Spine Imaging Recommended (1 = Yes, 0 = No)",

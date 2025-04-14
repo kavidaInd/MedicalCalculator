@@ -1,7 +1,7 @@
 {
-  "id": 711,
+  "id": 2108,
   "title": "PET-CT SUV Calculator",
-  "category": 33,
+  "category": 21,
   "description": "## PET-CT SUV Calculator\n\nThis tool calculates the Standardized Uptake Value (SUV) in positron emission tomography (PET) imaging, which is used to assess the metabolic activity of tissues, often in the context of cancer diagnosis, treatment planning, and monitoring.\n\n> 🧑‍⚕️ SUV helps in evaluating the intensity of radiotracer uptake by tissues, with higher SUV values often indicating more active metabolism (such as cancerous tissues).",
   "formula": "(activity_of_tissue * body_weight) / (injected_dose_of_tracer * lean_body_mass)",
   "resultUnit": "SUV",

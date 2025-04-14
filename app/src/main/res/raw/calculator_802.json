@@ -1,7 +1,7 @@
 {
-  "id": 176,
+  "id": 802,
   "title": "Breast Cancer Risk Assessment Tool",
-  "category": 5,
+  "category": 8,
   "description": "## Breast Cancer Risk Assessment Tool (Gail Model)\n\nThis tool estimates a woman's risk of developing invasive breast cancer using factors from the Gail Model, developed by the National Cancer Institute (NCI). The estimate is based on a woman's medical history, reproductive history, and family history of breast cancer.\n\n### **Key Risk Factors:**\n- Age\n- Age at first menstrual period\n- Age at first live birth\n- Number of first-degree relatives with breast cancer\n- Number of previous breast biopsies\n- Presence of atypical hyperplasia in biopsy\n- Race/ethnicity\n\n### **Interpretation:**\n- A **5-year risk ≥1.67%** is generally considered above average.\n- The model is best suited for women aged 35–85 years without a personal history of breast cancer or known BRCA mutations.\n\n**Note:** This tool provides a statistical estimate and should not replace personalized clinical assessment.",
   "formula": "0.02 + (age * 0.001) + (if(age_at_menarche <= 11, 0.01, if(age_at_menarche >= 14, 0, 0.005))) + (if(age_at_first_live_birth < 20, 0, if(age_at_first_live_birth <= 24, 0.005, if(age_at_first_live_birth <= 29, 0.01, 0.015)))) + (number_of_previous_breast_biopsies * 0.01) + (if(atypical_hyperplasia_present = 1, 0.02, 0)) + (number_of_first_degree_relatives_with_breast_cancer * 0.02)",
   "resultUnit": "5-Year Risk (%)",

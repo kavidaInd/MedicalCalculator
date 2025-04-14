@@ -1,7 +1,7 @@
 {
-  "id": 503,
+  "id": 1705,
   "title": "Dizziness Handicap Inventory",
-  "category": 15,
+  "category": 17,
   "description": "## Dizziness Handicap Inventory\n\nThe Dizziness Handicap Inventory (DHI) is a tool used to assess the self-reported impact of dizziness on a person's daily life. It evaluates the physical, functional, and emotional effects of dizziness. The DHI helps healthcare providers determine the severity of dizziness and its impact on the patient's quality of life.",
   "formula": "if(physical_symptoms == 1, 4, 0) + if(physical_symptoms == 2, 2, 0) + if(functional_impact == 1, 4, 0) + if(functional_impact == 2, 2, 0) + if(emotional_impact == 1, 4, 0) + if(emotional_impact == 2, 2, 0)",
   "resultUnit": "Total Score",

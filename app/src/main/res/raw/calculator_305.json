@@ -1,7 +1,7 @@
 {
-  "id": 126,
+  "id": 305,
   "title": "Insulin Dosage Calculator",
-  "category": 1,
+  "category": 3,
   "description": "## Insulin Dosage Calculator\n\nThe Insulin Dosage Calculator helps determine the appropriate insulin dose based on blood glucose levels, carbohydrate intake, and insulin sensitivity. It is commonly used by individuals with diabetes for managing blood sugar levels effectively.\n\n### **Formula:**\n\n\\[ Insulin Dose = \\frac{(Current Blood Glucose - Target Blood Glucose)}{Insulin Sensitivity Factor} + \\frac{Carbohydrates (g)}{Insulin to Carb Ratio} \\]\n\n### **Interpretation:**\n- **Calculated insulin dose** represents the number of insulin units to be administered.\n- **Always round to the nearest whole number** or follow healthcare provider instructions.\n- **Consider other factors** such as physical activity, recent meals, and medical history when adjusting insulin dosage.\n\n### **Note:**\nThis calculator provides an estimate only. Insulin dosing should always be determined in consultation with a healthcare provider.",
   "formula": "((current_bg - target_bg) / insulin_sensitivity) + (carbs / insulin_to_carb_ratio)",
   "resultUnit": "units",

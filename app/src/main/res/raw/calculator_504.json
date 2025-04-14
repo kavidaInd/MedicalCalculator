@@ -1,7 +1,7 @@
 {
-  "id": 157,
+  "id": 504,
   "title": "Urine Anion Gap Calculator",
-  "category": 4,
+  "category": 5,
   "description": "## Urine Anion Gap (UAG) Calculator\n\nThe **Urine Anion Gap (UAG)** helps evaluate the cause of **normal anion gap metabolic acidosis**, especially in distinguishing between **renal and non-renal causes**.\n\n### **Formula:**\n\\[ \\text{UAG} = \\text{Urine Na} + \\text{Urine K} - \\text{Urine Cl} \\]\n\n- A **positive UAG** suggests impaired ammonium excretion (e.g., renal tubular acidosis).\n- A **negative UAG** suggests normal renal acidification (e.g., diarrhea-induced acidosis).",
   "formula": "urine_sodium__na__ + urine_potassium__k__ - urine_chloride__cl__",
   "resultUnit": "mEq/L",

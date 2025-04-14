@@ -1,7 +1,7 @@
 {
-  "id": 1008,
+  "id": 2402,
   "title": "Shock Index Calculator",
-  "category": 61,
+  "category": 24,
   "description": "## Shock Index Calculator\n\nThe **Shock Index (SI)** is a quick tool used to assess the severity of shock. It is calculated as:\n\n> **Shock Index = Heart Rate / Systolic Blood Pressure**\n\n🔢 A Shock Index > 0.9 may indicate hemodynamic instability or early shock.",
   "formula": "heart_rate / systolic_blood_pressure",
   "resultUnit": "Shock Index",

@@ -5,11 +5,6 @@ import com.squareup.moshi.JsonAdapter
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.Types
 import com.vikasbhardwaj.medicalcalculator.R
-import com.vikasbhardwaj.medicalcalculator.data.local.dao.CalculatorDao
-import com.vikasbhardwaj.medicalcalculator.data.local.dao.CalculatorDetailsDao
-import com.vikasbhardwaj.medicalcalculator.data.local.dao.CategoryDao
-import com.vikasbhardwaj.medicalcalculator.data.local.dao.LastUpdateDao
-import com.vikasbhardwaj.medicalcalculator.data.local.entity.*
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.CalculatorDetail
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Calculator
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Category

@@ -1,7 +1,7 @@
 {
-  "id": 524,
+  "id": 1902,
   "title": "Local Anesthetic Toxicity Calculator",
-  "category": 22,
+  "category": 19,
   "description": "## Local Anesthetic Toxicity Calculator\n\nThis tool helps assess the potential toxicity of local anesthetics based on the dose administered and the patient's weight. Local anesthetic toxicity can lead to serious complications, including seizures, cardiovascular collapse, and even death.\n\n### **Formula:**\nToxicity Risk = Dose Administered (mg) / Weight (kg)\n\n> ⚠️ Always use the lowest effective dose and monitor the patient closely.",
   "formula": "dose_administered__mg_ / weight__kg_",
   "resultUnit": "Toxicity Risk (mg/kg)",

@@ -1,7 +1,7 @@
 {
-  "id": 520,
+  "id": 1808,
   "title": "BDI (Beck Depression Inventory)",
-  "category": 20,
+  "category": 18,
   "description": "## Beck Depression Inventory (BDI)\n\nThe Beck Depression Inventory is a 21-item, self-report inventory that measures characteristic attitudes and symptoms of depression. Each item is rated on a scale from 0 to 3, with higher total scores indicating more severe depressive symptoms.\n\n> 📋 Total score range: **0–63**\n\n**Severity Interpretation:**\n- 0–13: Minimal\n- 14–19: Mild\n- 20–28: Moderate\n- 29–63: Severe",
   "formula": "sadness + pessimism + past_failure + loss_of_pleasure + guilt_feelings + punishment_feelings + self_dislike + self_criticalness + suicidal_thoughts_or_wishes + crying + agitation + loss_of_interest + indecisiveness + worthlessness + loss_of_energy + changes_in_sleeping_pattern + irritability + changes_in_appetite + concentration_difficulty + tiredness_or_fatigue + loss_of_interest_in_sex",
   "resultUnit": "BDI Score",

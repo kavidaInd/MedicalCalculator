@@ -1,7 +1,7 @@
 {
-  "id": 818,
+  "id": 2205,
   "title": "INR (International Normalized Ratio) Calculator",
-  "category": 46,
+  "category": 22,
   "description": "## INR (International Normalized Ratio) Calculator\n\nINR is used to monitor patients on anticoagulant therapy like warfarin. It standardizes prothrombin time (PT) across different labs.\n\n### **Formula:**\nINR = (Patient PT / Mean Normal PT) ^ ISI\n\n> **ISI**: International Sensitivity Index",
   "formula": "pow(patient_pt / mean_normal_pt, isi)",
   "resultUnit": "INR",

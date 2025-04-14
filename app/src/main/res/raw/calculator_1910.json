@@ -1,7 +1,7 @@
 {
-  "id": 533,
+  "id": 1910,
   "title": "Airway Assessment Score Calculator",
-  "category": 23,
+  "category": 19,
   "description": "## Airway Assessment Score (LEMON)\n\nThis calculator assesses potential difficulty in airway management using the LEMON method:\n\n- **Look externally** (e.g., facial trauma, large incisors, beard, large tongue)\n- **Evaluate 3-3-2 rule**\n- **Mallampati score ≥ 3**\n- **Obstruction** (e.g., epiglottitis, abscess, tumor)\n- **Neck mobility limited**\n\nEach criterion receives 1 point if present. Higher scores suggest more difficult airways.\n\n> 🧾 **Total Score Range**: 0–5",
   "formula": "look_externally + evaluate_3_3_2_rule + mallampati_score___3 + obstruction + limited_neck_mobility",
   "resultUnit": "Airway Score",

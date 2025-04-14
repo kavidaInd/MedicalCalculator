@@ -1,7 +1,7 @@
 {
-  "id": 501,
+  "id": 1703,
   "title": "Tinnitus Handicap Inventory",
-  "category": 15,
+  "category": 17,
   "description": "## Tinnitus Handicap Inventory\n\nThe Tinnitus Handicap Inventory is used to assess the impact of tinnitus on a person's life. It includes questions that evaluate the emotional, functional, and catastrophic effects of tinnitus. The inventory helps gauge the severity of tinnitus and its effect on daily living.\n\n### **Scale Criteria:**\n- The inventory consists of 25 items, scored on a scale of 0 (no handicap) to 4 (severe handicap).",
   "formula": "emotional_handicap__0_4_ + functional_handicap__0_4_ + catastrophic_handicap__0_4_",
   "resultUnit": "Total Tinnitus Handicap Score",

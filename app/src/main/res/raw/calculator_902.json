@@ -1,5 +1,5 @@
 {
-  "id": 180,
+  "id": 902,
   "title": "Fever Workup Tool",
   "category": 9,
   "description": "## Fever Workup Tool\n\nThis tool assists in the initial evaluation of a patient presenting with fever, helping to differentiate between likely viral, bacterial, or other causes based on clinical features and basic lab parameters.\n\n### **Required Inputs:**\n- Duration of fever\n- White blood cell count (WBC)\n- Presence of rigors\n- Travel history\n- Neutrophil percentage\n\n### **Interpretation Rules:**\n- **Likely Viral:** Fever < 2 days AND WBC < 11000 AND Neutrophils < 70% AND No rigors\n- **Likely Bacterial:** Fever ≥ 2 days OR (WBC ≥ 11000 OR Neutrophils ≥ 70% OR Rigors = Yes)\n- **Travel-Related/Other:** If recent travel history is present\n\nThis tool is for triage and does not replace clinical judgment.",

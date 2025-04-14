@@ -1,7 +1,7 @@
 {
-  "id": 309,
+  "id": 1207,
   "title": "Beta-hCG Doubling Time Calculator",
-  "category": 18,
+  "category": 12,
   "description": "## Beta-hCG Doubling Time Calculator\n\nThis calculator estimates the doubling time of beta-hCG levels between two time points. It helps assess early pregnancy viability.\n\n### Formula\n- **Doubling Time (in hours)** = (t2 - t1) × ln(2) / ln(hcg2 / hcg1)\n\n### Interpretation\n- **Normal**: Doubling time of ~48–72 hours in early pregnancy\n- Values significantly outside this range may suggest abnormal pregnancy or require follow-up.",
   "formula": "(time_between_tests * ln(2)) / ln(hcg_level_2 / hcg_level_1)",
   "resultUnit": "Doubling Time (hours)",

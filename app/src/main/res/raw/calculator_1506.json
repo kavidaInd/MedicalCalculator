@@ -1,7 +1,7 @@
 {
-  "id": 445,
+  "id": 1506,
   "title": "Scoliosis Cobb Angle Calculator",
-  "category": 14,
+  "category": 15,
   "description": "## Scoliosis Cobb Angle Calculator\n\nThe Cobb angle is the standard measurement to quantify the degree of spinal deformities such as scoliosis. It is measured between the most tilted vertebrae above and below the curve.\n\n### **Formula Used:**\n**Cobb Angle = |Upper Endplate Angle - Lower Endplate Angle|**\n\n> 📏 Accurate Cobb angle measurement is essential for diagnosis and treatment planning.",
   "formula": "abs(upper_endplate_angle - lower_endplate_angle)",
   "resultUnit": "degrees",

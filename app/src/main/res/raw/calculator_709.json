@@ -1,7 +1,7 @@
 {
-  "id": 132,
+  "id": 709,
   "title": "Ferritin Index Calculator",
-  "category": 1,
+  "category": 7,
   "description": "## Ferritin Index Calculator\n\nThis calculator estimates the Ferritin Index (also known as the Soluble Transferrin Receptor to Ferritin Ratio). It helps in distinguishing between iron deficiency anemia and anemia of chronic disease.\n\n### **Formula:**\n\\[ \\text{Ferritin Index} = \\frac{\\text{Soluble Transferrin Receptor (sTfR)}}{\\log_{10}(\\text{Ferritin})} \\]\n\n- Units:\n  - sTfR in mg/L\n  - Ferritin in ng/mL\n\n### **Interpretation:**\nHigher values may indicate iron deficiency, especially in the context of chronic disease. Clinical correlation is advised.",
   "formula": "soluble_transferrin_receptor__stfr_ / log10(ferritin)",
   "resultUnit": "",

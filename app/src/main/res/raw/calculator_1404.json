@@ -1,7 +1,7 @@
 {
-  "id": 434,
+  "id": 1404,
   "title": "Urinary Tract Infection (UTI) Risk Calculator",
-  "category": 5,
+  "category": 14,
   "description": "## Urinary Tract Infection (UTI) Risk Calculator\n\nThis calculator estimates the likelihood of a **UTI** based on common risk factors.\n\n### **Risk Factors Considered:**\n- Female sex\n- Urinary urgency\n- Urinary frequency\n- Dysuria (painful urination)\n- Suprapubic pain\n- Previous UTI history\n- Diabetes\n\nEach positive response contributes to a total risk score.",
   "formula": "female + urinary_urgency + urinary_frequency + dysuria__painful_urination_ + suprapubic_pain + previous_uti_history + diabetes",
   "resultUnit": "Risk Score",

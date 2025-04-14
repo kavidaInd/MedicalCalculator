@@ -1,5 +1,5 @@
 {
-  "id": 145,
+  "id": 405,
   "title": "Oxygen Flow Rate Calculator",
   "category": 4,
   "description": "## Oxygen Flow Rate Calculator\n\nThis calculator estimates the **FiO₂ (Fraction of Inspired Oxygen)** based on the **oxygen delivery device** and **flow rate** in liters per minute (L/min).\n\n### **Devices Supported:**\n- **Nasal Cannula**: FiO₂ increases approximately by 4% per L/min starting from 24% at 1 L/min.\n- **Simple Face Mask**: Typically provides FiO₂ from 40–60% depending on the flow rate.\n- **Non-Rebreather Mask**: Can deliver up to ~90–100% FiO₂ at higher flow rates (10–15 L/min).\n\n### **Note:**\n- FiO₂ is an estimate and can vary depending on patient’s breathing pattern.\n- This calculator is not a substitute for clinical judgment.",

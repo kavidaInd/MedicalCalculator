@@ -1,7 +1,7 @@
 {
-  "id": 194,
+  "id": 910,
   "title": "Antibiotic Stewardship Guide",
-  "category": 7,
+  "category": 9,
   "description": "## Antibiotic Stewardship Guide\n\nThis clinical decision support tool assists in rational antibiotic prescribing by considering infection site, culture availability, clinical severity, and likelihood of bacterial infection. Designed to promote appropriate antibiotic use, reduce resistance, and improve patient outcomes.\n\n### Parameters Considered:\n- Presence of Fever\n- Site of Infection\n- Diagnostic Support (e.g., positive cultures)\n- Severity of Illness\n- History of Recent Antibiotic Use\n\n> Always consider local antibiogram and resistance patterns before initiating therapy.",
   "formula": "if(fever == 1, 1, 0) + if(site_of_infection == 1 || site_of_infection == 2 || site_of_infection == 3, 1, 0) + if(culture_result == 1, 2, 0) + if(severity_of_illness == 2, 2, if(severity_of_illness == 1, 1, 0)) + if(recent_antibiotic_use__past_90_days_ == 1, -1, 0)",
   "resultUnit": "Stewardship Score",

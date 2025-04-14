@@ -1,7 +1,7 @@
 {
-  "id": 1036,
+  "id": 2506,
   "title": "VO₂ Max Estimator",
-  "category": 65,
+  "category": 25,
   "description": "## VO₂ Max Estimator\n\nEstimates maximal oxygen uptake (VO₂ max) based on user input, which is a measure of aerobic fitness.",
   "formula": "15.3 * (max_heart_rate / resting_heart_rate)",
   "resultUnit": "ml/kg/min",

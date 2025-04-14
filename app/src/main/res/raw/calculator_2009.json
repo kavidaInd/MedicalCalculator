@@ -1,7 +1,7 @@
 {
-  "id": 592,
+  "id": 2009,
   "title": "Anastomotic Leak Risk Calculator",
-  "category": 26,
+  "category": 20,
   "description": "## Anastomotic Leak Risk Calculator\n\nEstimates the risk of postoperative anastomotic leak after gastrointestinal surgery based on clinical risk factors. This helps guide preoperative planning and monitoring.\n\n> ⚠️ This is an estimation tool and should be used alongside clinical judgment.",
   "formula": "if(age > 65, 2, 0) + if(male, 1, 0) + if(serum_albumin < 3.5, 2, 0) + if(smoking, 1, 0) + if(emergency_surgery, 2, 0) + if(diabetes, 1, 0)",
   "resultUnit": "Risk Score",

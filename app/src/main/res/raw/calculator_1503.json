@@ -1,7 +1,7 @@
 {
-  "id": 442,
+  "id": 1503,
   "title": "Bone Mineral Density (BMD) T-Score Calculator",
-  "category": 6,
+  "category": 15,
   "description": "## Bone Mineral Density (BMD) T-Score Calculator\n\nThis calculator computes the **T-score** for bone mineral density, comparing the patient's BMD to the average peak BMD of a young healthy adult.\n\n### **Formula Used:**\n**T-score = (Patient BMD − Young Adult Mean BMD) / Standard Deviation (SD)**\n\n> 📌 The T-score helps diagnose osteoporosis or osteopenia and estimate fracture risk.",
   "formula": "(patient_bmd - young_adult_mean_bmd) / standard_deviation__sd_",
   "resultUnit": "T-score",

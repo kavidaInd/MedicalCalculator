@@ -57,6 +57,8 @@ class CustomPathParser {
                 val result = listValue.map { it.toString() }.contains(valueToCheck)
                 Timber.d("\"$valueToCheck\" in $variableName: $result")
                 return result
+            } else {
+                Timber.w("Variable $variableName is not a list or is missing in variables.")
             }
         }
 
@@ -121,10 +123,12 @@ class CustomPathParser {
         val result = exp.calculate()
 
         if (!result.isFinite()) {
-            throw IllegalArgumentException("Invalid mathematical operation in expression: $expression")
+            throw CustomPathParserException("Invalid mathematical operation in expression: $expression")
         }
 
         Timber.d("Result: $result")
         return result
     }
+
+    class CustomPathParserException(message: String) : Exception(message)
 }

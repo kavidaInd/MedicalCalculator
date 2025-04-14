@@ -1,5 +1,5 @@
 {
-  "id": 144,
+  "id": 403,
   "title": "Spirometry Interpretation Calculator",
   "category": 4,
   "description": "## Spirometry Interpretation Calculator\n\nThis calculator helps interpret spirometry results based on key pulmonary function parameters.\n\n### **Required Inputs:**\n- **FEV1 (% predicted)** – Forced Expiratory Volume in 1 second\n- **FVC (% predicted)** – Forced Vital Capacity\n- **FEV1/FVC ratio (%)** – Ratio of FEV1 to FVC\n\n### **Interpretation Rules:**\n- **Obstructive Pattern:** FEV1/FVC < 70%\n  - Mild: FEV1 ≥ 80%\n  - Moderate: FEV1 50–79%\n  - Severe: FEV1 < 50%\n- **Restrictive Pattern:** FEV1/FVC ≥ 70% and FVC < 80%\n- **Normal Pattern:** FEV1/FVC ≥ 70% and FVC ≥ 80%\n\n### **Note:**\n- Interpretation depends on pre-bronchodilator or post-bronchodilator values.\n- Confirm restrictive patterns with lung volume testing.",

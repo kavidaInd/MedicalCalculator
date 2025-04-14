@@ -1,7 +1,7 @@
 {
-  "id": 500,
+  "id": 1702,
   "title": "Hearing Handicap Inventory",
-  "category": 15,
+  "category": 17,
   "description": "## Hearing Handicap Inventory\n\nThe Hearing Handicap Inventory is a self-assessment tool used to determine the degree to which a person perceives their hearing loss affects their daily life. The inventory includes questions on social, emotional, and physical limitations due to hearing impairment.\n\n### **Scale Criteria:**\n- The inventory consists of 25 items, each scored on a scale of 0 (no handicap) to 4 (severe handicap).",
   "formula": "social_handicap__0_4 + emotional_handicap__0_4 + physical_handicap__0_4",
   "resultUnit": "Total Hearing Handicap Score",

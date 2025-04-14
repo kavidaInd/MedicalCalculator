@@ -1,7 +1,7 @@
 {
-  "id": 1032,
+  "id": 2502,
   "title": "Hydration Status Calculator",
-  "category": 63,
+  "category": 25,
   "description": "## Hydration Status Calculator\n\nThis tool estimates hydration status based on clinical and laboratory parameters such as weight loss, mucous membrane dryness, urine output, and hematocrit.\n\nIt is used to help assess whether a patient is dehydrated, adequately hydrated, or overhydrated.",
   "formula": "percent_weight_loss + mucous_membranes_score + urine_output_score + hematocrit_score",
   "resultUnit": "Hydration Score",

@@ -1,7 +1,7 @@
 {
-  "id": 536,
+  "id": 2004,
   "title": "Surgical APACHE II Score Calculator",
-  "category": 21,
+  "category": 20,
   "description": "## Surgical APACHE II Score\n\nThe APACHE II (Acute Physiology and Chronic Health Evaluation II) score is used to assess the severity of disease in adult ICU patients and predict mortality.\n\n> It includes 12 physiological variables, age points, and chronic health status points.",
   "formula": "temperature_score + mean_arterial_pressure_score + heart_rate_score + respiratory_rate_score + oxygenation_score + arterial_ph_score + serum_sodium_score + serum_potassium_score + serum_creatinine_score + hematocrit_score + white_blood_cell_count_score + gcs_score + age_score + chronic_health_score",
   "resultUnit": "APACHE II Score",

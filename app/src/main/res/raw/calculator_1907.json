@@ -1,7 +1,7 @@
 {
-  "id": 530,
+  "id": 1907,
   "title": "Pediatric Anesthesia Dosing Calculator",
-  "category": 23,
+  "category": 19,
   "description": "## Pediatric Anesthesia Dosing Calculator\n\nThis tool provides weight-based dosing estimates for common anesthetic medications in pediatric patients.\n\n> ⚠️ Always confirm with institutional protocols before use.",
   "formula": "weight * medicine",
   "resultUnit": "Dose",

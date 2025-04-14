@@ -1,7 +1,7 @@
 {
-  "id": 512,
+  "id": 1710,
   "title": "Bell's Palsy Severity Score",
-  "category": 18,
+  "category": 17,
   "description": "## Bell's Palsy Severity Score\n\nBell's Palsy Severity Score is used to assess the severity of facial nerve dysfunction in individuals with Bell's palsy. The score includes several components, including facial weakness, loss of taste, and the degree of facial paralysis.",
   "formula": "facial_weakness + loss_of_taste + facial_paralysis + eyelid_closure + eyebrow_movement + nasolabial_fold",
   "resultUnit": "Bell's Palsy Severity Score",

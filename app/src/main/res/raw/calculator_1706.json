@@ -1,7 +1,7 @@
 {
-  "id": 505,
+  "id": 1706,
   "title": "Sinusitis Severity Score",
-  "category": 18,
+  "category": 17,
   "description": "## Sinusitis Severity Score\n\nThe Sinusitis Severity Score (SSS) is a clinical tool used to evaluate the severity of sinusitis symptoms. It helps in assessing the intensity of symptoms such as nasal congestion, facial pain, and purulent nasal discharge, which are characteristic of sinusitis.",
   "formula": "nasal_congestion + facial_pain + purulent_nasal_discharge + loss_of_sense_of_smell + fever",
   "resultUnit": "Sinusitis Severity Score",

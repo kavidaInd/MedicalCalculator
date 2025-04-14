@@ -1,5 +1,5 @@
 {
-  "id": 146,
+  "id": 405,
   "title": "Pulmonary Embolism Severity Index (PESI)",
   "category": 4,
   "description": "## Pulmonary Embolism Severity Index (PESI)\n\nThe **PESI score** is a clinical prediction rule used to estimate the **30-day mortality risk** in patients with **pulmonary embolism (PE)**.\n\n### **Scoring Criteria:**\nPoints are assigned based on patient demographics, comorbidities, and clinical findings.\n\n### **Interpretation:**\n- **Class I (Very low risk):** ≤65\n- **Class II (Low risk):** 66–85\n- **Class III (Intermediate risk):** 86–105\n- **Class IV (High risk):** 106–125\n- **Class V (Very high risk):** >125\n\n### **Note:**\n- A lower score indicates a better prognosis.\n- Can be used to guide treatment decisions such as outpatient management.",

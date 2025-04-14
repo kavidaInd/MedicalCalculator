@@ -1,7 +1,7 @@
 {
-  "id": 527,
+  "id": 1905,
   "title": "Neuromuscular Blockade Reversal Calculator",
-  "category": 23,
+  "category": 19,
   "description": "## Neuromuscular Blockade Reversal Calculator\n\nThis tool helps guide the dosing of reversal agents such as **Neostigmine** and **Sugammadex** based on the degree of neuromuscular blockade (usually measured by TOF count) and patient weight.\n\n### **Common Protocols:**\n- **Neostigmine:**\n  - For TOF 2–4: 0.04–0.07 mg/kg\n  - Max dose: 5 mg\n- **Sugammadex:**\n  - TOF 2+: 2 mg/kg\n  - TOF 0 (post-tetanic count 1–2): 4 mg/kg\n  - Immediate reversal (3 minutes post-rocuronium): 16 mg/kg",
   "formula": "if(agent == 1, if(tof_count == 0, 4 * weight, if(tof_count >= 2, 2 * weight, 0)), min(0.07 * weight, 5))",
   "resultUnit": "Dose (mg)",

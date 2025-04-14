@@ -1,7 +1,7 @@
 {
-  "id": 448,
+  "id": 1509,
   "title": "DVT Wells Score Calculator",
-  "category": 14,
+  "category": 15,
   "description": "## Deep Vein Thrombosis (DVT) Wells Score Calculator\n\nThe DVT Wells Score estimates the probability of a deep vein thrombosis based on clinical features and risk factors.\n\n### **Scoring Criteria:**\n- Active cancer (treatment ongoing, within 6 months, or palliative): +1\n- Paralysis, paresis, or recent plaster immobilization of the lower extremities: +1\n- Recently bedridden > 3 days or major surgery within 12 weeks: +1\n- Localized tenderness along the deep venous system: +1\n- Entire leg swollen: +1\n- Calf swelling ≥3 cm compared to the other leg: +1\n- Pitting edema confined to symptomatic leg: +1\n- Collateral superficial veins (non-varicose): +1\n- Previous DVT: +1\n- Alternative diagnosis at least as likely as DVT: –2",
   "formula": "active_cancer + paralysis_or_recent_immobilization + recently_bedridden_or_major_surgery + localized_tenderness + entire_leg_swollen + calf_swelling__3_cm + pitting_edema__symptomatic_leg_only_ + collateral_superficial_veins + previous_dvt + alternative_diagnosis_as_likely_or_more_likely",
   "resultUnit": "Wells Score",

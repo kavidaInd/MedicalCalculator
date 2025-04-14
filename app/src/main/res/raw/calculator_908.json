@@ -1,7 +1,7 @@
 {
-  "id": 192,
+  "id": 908,
   "title": "Malaria Diagnosis Support Tool",
-  "category": 7,
+  "category": 9,
   "description": "## Malaria Diagnosis Support Tool\n\nThis tool helps estimate the likelihood of malaria based on clinical presentation and recent travel or exposure history. It is designed to aid in decision-making for ordering diagnostic tests (e.g., thick/thin smear, RDT) and initiating treatment. This is not a diagnostic test.\n\n### Parameters Considered:\n- Fever\n- Travel to malaria-endemic areas\n- Chills and rigors\n- Headache and body aches\n- Nausea or vomiting\n- Splenomegaly\n\n> **Clinical Note:** A high score should prompt immediate malaria testing and empiric treatment depending on the local protocol.",
   "formula": "if(fever == 1, 2, 0) + if(travel_to_endemic_area == 1, 3, 0) + if(chills == 1, 1, 0) + if(headache == 1, 1, 0) + if(nausea_vomiting == 1, 1, 0) + if(splenomegaly == 1, 2, 0)",
   "resultUnit": "Risk Score",

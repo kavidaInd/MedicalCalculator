@@ -1,7 +1,7 @@
 {
-  "id": 169,
+  "id": 702,
   "title": "ANC Calculator",
-  "category": 4,
+  "category": 7,
   "description": "## Absolute Neutrophil Count (ANC) Calculator\n\nThis calculator estimates the absolute neutrophil count (ANC), which is a key indicator in assessing infection risk in immunocompromised patients.\n\n**Formula:**\nANC = WBC × (Neutrophils% + Bands%) / 100\n\nWhere:\n- **WBC** is the total white blood cell count (×10⁹/L)\n- **Neutrophils%** and **Bands%** are the percentage values from differential count",
   "formula": "wbc * (neutrophils + bands) / 100",
   "resultUnit": "×10⁹/L",

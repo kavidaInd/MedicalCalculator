@@ -1,7 +1,7 @@
 {
-  "id": 447,
+  "id": 1508,
   "title": "Pelvic Fracture Classification Calculator",
-  "category": 14,
+  "category": 15,
   "description": "## Pelvic Fracture Classification Calculator\n\nThis calculator helps classify pelvic fractures based on the **Young-Burgess classification**, which categorizes injuries by the mechanism of force and instability pattern.\n\n### **Classification Types:**\n- **APC (Anteroposterior Compression)**\n- **LC (Lateral Compression)**\n- **VS (Vertical Shear)**\n- **CM (Combined Mechanism)**\n\nEach type has subtypes that reflect the severity of the fracture and associated ligamentous disruption.",
   "formula": "pelvic_fracture_type",
   "resultUnit": "Fracture Type",

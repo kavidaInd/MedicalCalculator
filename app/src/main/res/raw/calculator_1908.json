@@ -1,7 +1,7 @@
 {
-  "id": 531,
+  "id": 1908,
   "title": "Fluid Management Calculator",
-  "category": 23,
+  "category": 19,
   "description": "## Pediatric Fluid Maintenance Calculator\n\nThis calculator estimates daily and hourly maintenance fluid requirements using the 4-2-1 rule:\n\n- 4 mL/kg/h for the first 10 kg\n- 2 mL/kg/h for the next 10 kg (10–20 kg)\n- 1 mL/kg/h for each kg >20 kg\n\n### Total Daily Fluid = Hourly Rate × 24\n\n> 💡 Use clinical judgment and consider other fluid losses or needs.",
   "formula": "if(weight <= 10, weight * 4, if(weight <= 20, 40 + (weight - 10) * 2, 60 + (weight - 20) * 1))",
   "resultUnit": "mL/hour",

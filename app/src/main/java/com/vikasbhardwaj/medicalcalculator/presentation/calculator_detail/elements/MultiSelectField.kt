@@ -9,6 +9,7 @@ import androidx.compose.ui.unit.dp
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Field
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailUiState
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailViewModel
+import com.vikasbhardwaj.medicalcalculator.presentation.ui.theme.MedCalTheme
 import com.vikasbhardwaj.medicalcalculator.presentation.util.sanitize
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -18,72 +19,98 @@ fun MultiSelectField(
     uiState: CalculatorDetailUiState,
     viewModel: CalculatorDetailViewModel
 ) {
-    val key = sanitize(field.name)
-    val optionsMap = field.optionsValue ?: emptyMap()
-    val options = optionsMap.keys.toList()
+    MedCalTheme {
+        val key = sanitize(field.name)
+        val optionsMap = field.optionsValue ?: emptyMap()
+        val options = optionsMap.keys.toList()
 
-    var expanded by remember { mutableStateOf(false) }
+        var expanded by remember { mutableStateOf(false) }
 
-    val selectedValues = remember(uiState.inputs[key]) {
-        mutableStateListOf<String>().apply {
-            val current = uiState.inputs[key]?.split(",")?.map { it.trim() } ?: emptyList()
-            current.forEach { value ->
-                val keyLabel = optionsMap.entries.find { it.value.toString() == value }?.key
-                if (keyLabel != null) add(keyLabel)
+        val selectedValues = remember(uiState.inputs[key]) {
+            mutableStateListOf<String>().apply {
+                val current = uiState.inputs[key]?.split(",")?.map { it.trim() } ?: emptyList()
+                current.forEach { value ->
+                    val keyLabel = optionsMap.entries.find { it.value.toString() == value }?.key
+                    if (keyLabel != null) add(keyLabel)
+                }
             }
         }
-    }
 
-    Column(modifier = Modifier
-        .fillMaxWidth()
-        .padding(vertical = 8.dp)) {
-
-        Text(text = field.name, style = MaterialTheme.typography.labelLarge)
-
-        ExposedDropdownMenuBox(
-            expanded = expanded,
-            onExpandedChange = { expanded = it },
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp)
         ) {
-            OutlinedTextField(
-                value = selectedValues.joinToString(", "),
-                onValueChange = {},
-                readOnly = true,
-                modifier = Modifier
-                    .menuAnchor()
-                    .fillMaxWidth(),
-                trailingIcon = {
-                    ExposedDropdownMenuDefaults.TrailingIcon(expanded)
-                }
+            Text(
+                text = field.name,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface
             )
 
-            ExposedDropdownMenu(
+            ExposedDropdownMenuBox(
                 expanded = expanded,
-                onDismissRequest = { expanded = false }
+                onExpandedChange = { expanded = it },
             ) {
-                options.forEach { option ->
-                    val isSelected = selectedValues.contains(option)
-
-                    DropdownMenuItem(
-                        text = {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                Checkbox(
-                                    checked = isSelected,
-                                    onCheckedChange = null
-                                )
-                                Spacer(modifier = Modifier.width(8.dp))
-                                Text(option)
-                            }
-                        },
-                        onClick = {
-                            if (isSelected) {
-                                selectedValues.remove(option)
-                            } else {
-                                selectedValues.add(option)
-                            }
-                            val selectedMapped = selectedValues.mapNotNull { optionsMap[it]?.toString() }
-                            viewModel.updateInput(key, selectedMapped.joinToString(","))
-                        }
+                OutlinedTextField(
+                    value = selectedValues.joinToString(", "),
+                    onValueChange = {},
+                    readOnly = true,
+                    modifier = Modifier
+                        .menuAnchor()
+                        .fillMaxWidth(),
+                    trailingIcon = {
+                        ExposedDropdownMenuDefaults.TrailingIcon(expanded)
+                    },
+                    colors = TextFieldDefaults.colors(
+                        focusedContainerColor = MaterialTheme.colorScheme.background,
+                        unfocusedContainerColor = MaterialTheme.colorScheme.background,
+                        focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+                        unfocusedIndicatorColor = MaterialTheme.colorScheme.outline,
+                        errorIndicatorColor = MaterialTheme.colorScheme.error,
+                        cursorColor = MaterialTheme.colorScheme.primary,
+                        focusedLabelColor = MaterialTheme.colorScheme.primary,
+                        unfocusedLabelColor = MaterialTheme.colorScheme.onBackground,
+                        errorLabelColor = MaterialTheme.colorScheme.error
                     )
+                )
+
+                ExposedDropdownMenu(
+                    expanded = expanded,
+                    onDismissRequest = { expanded = false }
+                ) {
+                    options.forEach { option ->
+                        val isSelected = selectedValues.contains(option)
+
+                        DropdownMenuItem(
+                            text = {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Checkbox(
+                                        checked = isSelected,
+                                        onCheckedChange = null,
+                                        colors = CheckboxDefaults.colors(
+                                            checkedColor = MaterialTheme.colorScheme.primary,
+                                            uncheckedColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(
+                                        text = option,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                }
+                            },
+                            onClick = {
+                                if (isSelected) {
+                                    selectedValues.remove(option)
+                                } else {
+                                    selectedValues.add(option)
+                                }
+                                val selectedMapped = selectedValues.mapNotNull { optionsMap[it]?.toString() }
+                                viewModel.updateInput(key, selectedMapped.joinToString(","))
+                            }
+                        )
+                    }
                 }
             }
         }

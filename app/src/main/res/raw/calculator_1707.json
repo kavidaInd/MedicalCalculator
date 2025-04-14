@@ -1,7 +1,7 @@
 {
-  "id": 506,
+  "id": 1707,
   "title": "Voice Handicap Index",
-  "category": 18,
+  "category": 17,
   "description": "## Voice Handicap Index (VHI)\n\nThe Voice Handicap Index (VHI) is a tool used to assess the emotional, functional, and physical impact of voice disorders. It helps to evaluate the severity of voice problems and their effect on a person's quality of life.",
   "formula": "emotional_impact + functional_impact + physical_impact",
   "resultUnit": "VHI Score",

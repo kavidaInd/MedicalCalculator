@@ -1,7 +1,7 @@
 {
-  "id": 449,
+  "id": 1510,
   "title": "Muscle Strength Grading Calculator",
-  "category": 16,
+  "category": 15,
   "description": "## Muscle Strength Grading Calculator\n\nThis tool helps assess muscle strength based on the **Medical Research Council (MRC) grading system**, ranging from 0 (no contraction) to 5 (normal strength).\n\n### **Grading Criteria:**\n- **Grade 0:** No contraction\n- **Grade 1:** Flicker or trace of contraction\n- **Grade 2:** Active movement with gravity eliminated\n- **Grade 3:** Active movement against gravity\n- **Grade 4:** Active movement against gravity and some resistance\n- **Grade 5:** Normal strength\n\nSelect the muscle group and assign a strength grade based on examination findings.",
   "formula": "muscle_grade",
   "resultUnit": "MRC Grade",

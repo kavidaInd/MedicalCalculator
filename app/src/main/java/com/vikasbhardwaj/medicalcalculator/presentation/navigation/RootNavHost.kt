@@ -1,7 +1,9 @@
 package com.vikasbhardwaj.medicalcalculator.presentation.navigation
 
+import android.os.Build
 import android.util.Log
 import android.widget.Toast
+import androidx.annotation.RequiresApi
 import androidx.compose.animation.*
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.WindowInsets
@@ -16,6 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -37,11 +41,12 @@ import com.vikasbhardwaj.medicalcalculator.presentation.util.findActivity
 import com.vikasbhardwaj.medicalcalculator.presentation.welcome.WelcomeScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.welcome.WelcomeViewModel
 
+@RequiresApi(Build.VERSION_CODES.O)
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalAnimationApi::class)
 @Composable
 fun RootNavHost(navController: NavHostController, startDestination: String) {
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = remember { derivedStateOf { currentBackStackEntry?.destination?.route } }
+    val currentRoute = currentBackStackEntry?.destination?.route.orEmpty()
 
     var appBarTitle by rememberSaveable { mutableStateOf("Medical Calculator") }
     var selectedItem by rememberSaveable { mutableIntStateOf(0) }
@@ -55,13 +60,8 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
     val hideTopBarRoutes = setOf(Screens.Welcome.route, Screens.SignIn.route)
     val hideBottomBarRoutes = setOf(Screens.Welcome.route, Screens.SignIn.route)
 
-    val showTopBar by remember(currentRoute.value) {
-        derivedStateOf { currentRoute.value !in hideTopBarRoutes }
-    }
-
-    val showBottomBar by remember(currentRoute.value) {
-        derivedStateOf { currentRoute.value !in hideBottomBarRoutes }
-    }
+    val showTopBar = currentRoute !in hideTopBarRoutes
+    val showBottomBar = currentRoute !in hideBottomBarRoutes
 
     val titleMap = mapOf(
         Screens.Categories.route to "Medical Calculator",
@@ -70,26 +70,30 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
         Screens.Bookmark.route to "Bookmarks"
     )
 
-    LaunchedEffect(currentRoute.value) {
-        currentRoute.value?.let { route ->
-            Log.d("ScreenTracker", "Navigated to: $route")
+    LaunchedEffect(currentRoute) {
+        Log.d("ScreenTracker", "Navigated to: $currentRoute")
+
+        if (!currentRoute.contains("calculator_detail_screen")) {
+            appBarTitle = titleMap[currentRoute] ?: "Medical Calculator"
         }
 
-        if (!currentRoute.value.orEmpty().contains("calculator_detail_screen")) {
-            appBarTitle = titleMap[currentRoute.value] ?: "Medical Calculator"
-        }
-
-        selectedItem = bottomNavItems.indexOfFirst { it.route == currentRoute.value }
+        selectedItem = bottomNavItems.indexOfFirst { it.route == currentRoute }
             .takeIf { it != -1 } ?: 0
     }
 
     Scaffold(
         topBar = {
             if (showTopBar) {
-                TopAppBar(
-                    title = { Text(appBarTitle) },
+                CenterAlignedTopAppBar(
+                    title = {
+                        Text(
+                            text = appBarTitle,
+                            fontFamily = FontFamily.Default,
+                            fontWeight = FontWeight.Bold
+                        )
+                    },
                     navigationIcon = {
-                        if (currentRoute.value != Screens.Categories.route) {
+                        if (currentRoute.toString() != Screens.Categories.route) {
                             IconButton(onClick = { navController.popBackStack() }) {
                                 Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
                             }
@@ -102,10 +106,12 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                 )
             }
         },
+
         bottomBar = {
             if (showBottomBar) {
                 NavigationBar {
                     bottomNavItems.forEachIndexed { index, screen ->
+                        val selected = selectedItem == index
                         NavigationBarItem(
                             icon = {
                                 Icon(
@@ -114,13 +120,16 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                                 )
                             },
                             label = { Text(stringResource(id = screen.label)) },
-                            selected = selectedItem == index,
+                            selected = selected,
                             onClick = {
-                                selectedItem = index
-                                navController.navigate(screen.route) {
-                                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
+                                if (!selected) {
+                                    navController.navigate(screen.route) {
+                                        popUpTo(navController.graph.findStartDestination().id) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
+                                    }
                                 }
                             }
                         )
@@ -134,11 +143,24 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
             navController = navController,
             startDestination = startDestination,
             modifier = Modifier.padding(innerPadding),
-            enterTransition = { fadeIn(tween(300)) + slideInHorizontally(tween(300)) },
-            exitTransition = { fadeOut(tween(300)) + slideOutHorizontally(tween(300)) },
-            popEnterTransition = { fadeIn(tween(300)) + slideInHorizontally(tween(300)) },
-            popExitTransition = { fadeOut(tween(300)) + slideOutHorizontally(tween(300)) }
+            enterTransition = {
+                fadeIn(animationSpec = tween(300)) +
+                        slideInHorizontally(animationSpec = tween(300)) { it }
+            },
+            exitTransition = {
+                fadeOut(animationSpec = tween(300)) +
+                        slideOutHorizontally(animationSpec = tween(300)) { -it }
+            },
+            popEnterTransition = {
+                fadeIn(animationSpec = tween(300)) +
+                        slideInHorizontally(animationSpec = tween(300)) { -it }
+            },
+            popExitTransition = {
+                fadeOut(animationSpec = tween(300)) +
+                        slideOutHorizontally(animationSpec = tween(300)) { it }
+            }
         ) {
+            // Screens...
             composable(Screens.Welcome.route) {
                 val welcomeViewModel: WelcomeViewModel = hiltViewModel()
                 WelcomeScreen(

@@ -1,7 +1,7 @@
 {
-  "id": 189,
+  "id": 807,
   "title": "Survival Rate Estimator",
-  "category": 9,
+  "category": 8,
   "description": "## Survival Rate Estimator\n\nThis calculator provides an estimate of the 5-year survival rate based on patient-specific risk factors. It uses a baseline 5-year survival rate and deducts weighted penalties based on risk indicators.\n\n### **Inputs Considered:**\n- **Age**\n- **Sex**\n- **Cancer Stage**\n- **Comorbidities** (Diabetes, Heart Disease, COPD)\n- **Performance Status** (ECOG Scale)\n\n> ⚠️ This is a simplified estimation tool and **should not** replace clinical judgment or disease-specific risk models. Always consult with specialists and use validated prediction tools where appropriate.\n\n### **Calculation Logic:**\nStarts from a base 5-year survival rate of 85% and subtracts weighted scores based on risk factors.",
   "formula": "85 - (if(age > 70, 10, 0)) - (if(sex == 1, 0, 2)) - (if(cancer_stage == 1, 5, if(cancer_stage == 2, 10, if(cancer_stage == 3, 20, if(cancer_stage == 4, 35, 0))))) - (if(diabetes == 1, 5, 0)) - (if(heart_disease == 1, 7, 0)) - (if(copd == 1, 5, 0)) - (performance_status__ecog_ * 3)",
   "resultUnit": "% 5-year survival",

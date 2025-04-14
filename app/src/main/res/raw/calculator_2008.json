@@ -1,7 +1,7 @@
 {
-  "id": 591,
+  "id": 2008,
   "title": "Wound Healing Time Estimator",
-  "category": 26,
+  "category": 20,
   "description": "## Wound Healing Time Estimator\n\nEstimates approximate healing time for various types of wounds based on patient-related modifiers such as age, nutritional status, and comorbidities.\n\n> ⏱️ This is an estimate. Healing varies by individual and should be monitored clinically.",
   "formula": "wound_type * age_modifier * nutritional_status * comorbidity_modifier",
   "resultUnit": "Estimated Days to Heal",

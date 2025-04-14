@@ -1,7 +1,7 @@
 {
-  "id": 126,
+  "id": 302,
   "title": "A1C Calculator",
-  "category": 1,
+  "category": 3,
   "description": "## A1C Calculator\n\nThis calculator estimates the **average blood glucose level** from the Hemoglobin A1C (HbA1c) percentage.\n\n### **Conversion Formula:**\n\n\\[ Estimated Average Glucose (mg/dL) = (28.7 \\times A1C) - 46.7 \\]\n\n\\[ Estimated Average Glucose (mmol/L) = \\frac{(28.7 \\times A1C) - 46.7}{18} \\]\n\n### **A1C Ranges:**\n- **Normal:** Below 5.7%\n- **Prediabetes:** 5.7% to 6.4%\n- **Diabetes:** 6.5% or higher\n\n### **Note:**\nA1C provides a long-term view of blood sugar levels over the past **2–3 months**. Always consult a healthcare provider for proper diabetes management.",
   "formula": "(28.7 * a1c____) - 46.7",
   "resultUnit": "mg/dl \n Estimated Average Glucose",

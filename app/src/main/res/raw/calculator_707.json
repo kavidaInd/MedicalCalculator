@@ -1,7 +1,7 @@
 {
-  "id": 174,
+  "id": 707,
   "title": "Bleeding Risk Score (HAS-BLED)",
-  "category": 4,
+  "category": 7,
   "description": "## Bleeding Risk Score (HAS-BLED)\n\nThe HAS-BLED score is used to estimate the 1-year risk of major bleeding in patients with atrial fibrillation, especially those on anticoagulation therapy.\n\n### **HAS-BLED Criteria:**\n- **H** – Hypertension (SBP >160 mmHg)\n- **A** – Abnormal liver or renal function (1 point each)\n- **S** – Stroke history\n- **B** – Bleeding history or predisposition\n- **L** – Labile INR\n- **E** – Elderly (age >65)\n- **D** – Drugs/alcohol use (1 point each)\n\n### **Interpretation:**\n- **0–1 points:** Low risk\n- **2 points:** Moderate risk\n- **≥3 points:** High risk\n\n**Note:** A high HAS-BLED score is not a reason to withhold anticoagulation but to address modifiable risk factors.",
   "formula": "hypertension__sbp__160_mmhg_ + abnormal_renal_function + abnormal_liver_function + stroke_history + bleeding_history_or_predisposition + labile_inr + age__65_years + drug_use__e_g___nsaids__antiplatelets_ + alcohol_use___8_drinks_week_",
   "resultUnit": "points",

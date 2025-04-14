@@ -1,113 +1,13 @@
 [
   {
-    "id": "1",
-    "name": "Cardiology",
-    "slug": "cardiology"
-  },
-  {
-    "id": "2",
-    "name": "Neurology",
-    "slug": "neurology"
-  },
-  {
-    "id": "3",
-    "name": "Endocrinology",
-    "slug": "endocrinology"
-  },
-  {
-    "id": "4",
-    "name": "Pulmonology",
-    "slug": "pulmonology"
-  },
-  {
-    "id": "5",
-    "name": "Nephrology",
-    "slug": "nephrology"
-  },
-  {
-    "id": "6",
-    "name": "Gastro Enterology",
-    "slug": "gastroenterology"
-  },
-  {
-    "id": "7",
-    "name": "Hematology",
-    "slug": "hematology"
-  },
-  {
-    "id": "8",
-    "name": "Oncology",
-    "slug": "oncology"
-  },
-  {
-    "id": "9",
-    "name": "Infectious Disease",
-    "slug": "infectious"
-  },
-  {
-    "id": "10",
-    "name": "Rheumatology",
-    "slug": "rheumatology"
-  },
-  {
-    "id": "11",
-    "name": "Pediatrics",
-    "slug": "pediatrics"
-  },
-  {
-    "id": "12",
-    "name": "Obstetrics and Gynecology",
-    "slug": "obstetrics"
-  },
-  {
-    "id": "13",
-    "name": "Dermatology",
-    "slug": "dermatology"
-  },
-  {
-    "id": "14",
-    "name": "Urology",
-    "slug": "urology"
-  },
-  {
-    "id": "15",
-    "name": "Orthopedics",
-    "slug": "orthopedics"
-  },
-  {
-    "id": "16",
-    "name": "Ophthalmology",
-    "slug": "ophthalmology"
-  },
-  {
-    "id": "17",
-    "name": "Otolaryngology",
-    "slug": "otolaryngology"
-  },
-  {
-    "id": "18",
-    "name": "Psychiatry",
-    "slug": "psychiatry"
-  },
-  {
     "id": "19",
     "name": "Anesthesiology",
     "slug": "anesthesiology"
   },
   {
-    "id": "20",
-    "name": "General Surgery",
-    "slug": "surgery"
-  },
-  {
-    "id": "21",
-    "name": "Radiology",
-    "slug": "radiology"
-  },
-  {
-    "id": "22",
-    "name": "Pathology",
-    "slug": "pathology"
+    "id": "1",
+    "name": "Cardiology",
+    "slug": "cardiology"
   },
   {
     "id": "23",
@@ -115,13 +15,113 @@
     "slug": "critical"
   },
   {
+    "id": "13",
+    "name": "Dermatology",
+    "slug": "dermatology"
+  },
+  {
+    "id": "3",
+    "name": "Endocrinology",
+    "slug": "endocrinology"
+  },
+  {
     "id": "24",
     "name": "Emergency Medicine",
     "slug": "emergency"
   },
   {
+    "id": "6",
+    "name": "Gastro Enterology",
+    "slug": "gastroenterology"
+  },
+  {
+    "id": "20",
+    "name": "General Surgery",
+    "slug": "surgery"
+  },
+  {
+    "id": "7",
+    "name": "Hematology",
+    "slug": "hematology"
+  },
+  {
+    "id": "9",
+    "name": "Infectious Disease",
+    "slug": "infectious"
+  },
+  {
+    "id": "5",
+    "name": "Nephrology",
+    "slug": "nephrology"
+  },
+  {
+    "id": "2",
+    "name": "Neurology",
+    "slug": "neurology"
+  },
+  {
+    "id": "12",
+    "name": "Obstetrics and Gynecology",
+    "slug": "obstetrics"
+  },
+  {
+    "id": "16",
+    "name": "Ophthalmology",
+    "slug": "ophthalmology"
+  },
+  {
+    "id": "8",
+    "name": "Oncology",
+    "slug": "oncology"
+  },
+  {
+    "id": "15",
+    "name": "Orthopedics",
+    "slug": "orthopedics"
+  },
+  {
+    "id": "17",
+    "name": "Otolaryngology",
+    "slug": "otolaryngology"
+  },
+  {
+    "id": "22",
+    "name": "Pathology",
+    "slug": "pathology"
+  },
+  {
+    "id": "11",
+    "name": "Pediatrics",
+    "slug": "pediatrics"
+  },
+  {
+    "id": "4",
+    "name": "Pulmonology",
+    "slug": "pulmonology"
+  },
+  {
+    "id": "18",
+    "name": "Psychiatry",
+    "slug": "psychiatry"
+  },
+  {
+    "id": "21",
+    "name": "Radiology",
+    "slug": "radiology"
+  },
+  {
+    "id": "10",
+    "name": "Rheumatology",
+    "slug": "rheumatology"
+  },
+  {
     "id": "25",
     "name": "Sports Medicine",
     "slug": "sports"
+  },
+  {
+    "id": "14",
+    "name": "Urology",
+    "slug": "urology"
   }
 ]

@@ -1,7 +1,7 @@
 {
-  "id": 308,
+  "id": 1205,
   "title": "Preeclampsia Risk Calculator",
-  "category": 18,
+  "category": 12,
   "description": "## Preeclampsia Risk Calculator\n\nThis calculator helps assess a pregnant individual's risk of developing preeclampsia based on established high-risk and moderate-risk factors from clinical guidelines.\n\n### High-Risk Factors (each +2 points):\n- History of preeclampsia\n- Chronic hypertension\n- Diabetes\n- Kidney disease\n- Autoimmune disorders (e.g., lupus, antiphospholipid syndrome)\n\n### Moderate-Risk Factors (each +1 point):\n- First pregnancy\n- Obesity (BMI ≥ 30)\n- Family history of preeclampsia\n- Maternal age ≥ 35\n- Multiple gestation\n\n**Interpretation** is based on total risk score.",
   "formula": "history_of_preeclampsia + chronic_hypertension + diabetes + kidney_disease + autoimmune_disorder + first_pregnancy + obesity__bmi___30_ + family_history_of_preeclampsia + age___35 + multiple_gestation",
   "resultUnit": "Risk Score",

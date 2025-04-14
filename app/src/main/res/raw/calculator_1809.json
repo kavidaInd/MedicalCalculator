@@ -1,7 +1,7 @@
 {
-  "id": 521,
+  "id": 1809,
   "title": "GCS (Glasgow Coma Scale)",
-  "category": 20,
+  "category": 18,
   "description": "## Glasgow Coma Scale (GCS)\n\nThe Glasgow Coma Scale is a neurological scale that aims to give a reliable and objective way of recording the conscious state of a person. It is used to assess a patient’s level of consciousness after a head injury.\n\n🧠 **Total Score = Eye Response + Verbal Response + Motor Response**\n\n- **Maximum score:** 15 (fully alert)\n- **Minimum score:** 3 (deep coma or death)\n\n**Interpretation:**\n- 13–15: Mild brain injury\n- 9–12: Moderate brain injury\n- 3–8: Severe brain injury",
   "formula": "eye + verbal + motor",
   "resultUnit": "GCS Score",

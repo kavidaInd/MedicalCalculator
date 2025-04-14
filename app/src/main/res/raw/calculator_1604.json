@@ -1,7 +1,7 @@
 {
-  "id": 453,
+  "id": 1604,
   "title": "Retinal Detachment Risk Calculator",
-  "category": 15,
+  "category": 16,
   "description": "## Retinal Detachment Risk Calculator\n\nThis tool helps assess the risk of retinal detachment based on established risk factors such as **age**, **family history**, **previous eye injury**, and **myopia**. The calculation is based on clinical data and helps identify individuals at higher risk who may benefit from closer monitoring.",
   "formula": "(age + myopia_severity + previous_eye_injury + family_history_of_retinal_detachment)",
   "resultUnit": "Risk Score",

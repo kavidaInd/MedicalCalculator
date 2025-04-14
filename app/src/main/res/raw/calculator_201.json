@@ -1,7 +1,7 @@
 {
   "id": 201,
   "title": "Stroke Risk Calculator",
-  "category": 1,
+  "category": 2,
   "description": "## Stroke Risk Calculator\n\nThe **Stroke Risk Calculator** estimates the likelihood of stroke based on common risk factors such as age, blood pressure, smoking status, diabetes, and atrial fibrillation.\n\n### Formula:\n\nThe risk score is calculated using a combination of weighted risk factors:\n\n\\[ \\text{Stroke Risk Score} = (\\text{Age Factor}) + (\\text{Blood Pressure Factor}) + (\\text{Smoking Factor}) + (\\text{Diabetes Factor}) + (\\text{Atrial Fibrillation Factor}) \\]\n\nWhere:\n- **Age Factor:** +2 points if age > 65\n- **Blood Pressure Factor:** +2 points if SBP > 140 mmHg\n- **Smoking Factor:** +2 points if smoker\n- **Diabetes Factor:** +2 points if diabetic\n- **Atrial Fibrillation Factor:** +3 points if AFib present\n\n### Interpretation:\n- **Low Risk (0-3 points):** Minimal risk of stroke\n- **Moderate Risk (4-6 points):** Increased risk, consult a doctor\n- **High Risk (7+ points):** High stroke risk, medical intervention recommended\n\n### Note:\nThis tool provides an estimation only. Always consult a healthcare provider for a full risk assessment.",
   "formula": "if(age > 65, 2, 0) + if(systolic_blood_pressure > 140, 2, 0) + if(smoking, 2, 0) + if(diabetes, 2, 0) + if(atrial_fibrillation, 3, 0)",
   "resultUnit": "Risk Score",

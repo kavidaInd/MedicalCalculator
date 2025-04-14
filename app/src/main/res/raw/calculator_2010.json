@@ -1,7 +1,7 @@
 {
-  "id": 593,
+  "id": 2010,
   "title": "Gallstone Probability Calculator",
-  "category": 26,
+  "category": 20,
   "description": "## Gallstone Probability Calculator\n\nEstimates the likelihood of gallstones in patients with upper abdominal symptoms using common clinical features. Useful in deciding whether to pursue imaging or surgical consultation.\n\n> ⚠️ This is an estimation tool. Always correlate with imaging and clinical judgment.",
   "formula": "if(age > 40, 1, 0) + if(female, 1, 0) + if(bmi >= 30, 1, 0) + if(right_upper_quadrant_pain, 2, 0) + if(pain_after_fatty_meals, 1, 0) + if(nausea_or_vomiting, 1, 0)",
   "resultUnit": "Risk Score",

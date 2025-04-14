@@ -1,7 +1,7 @@
 {
-  "id": 125,
+  "id": 304,
   "title": "Free Androgen Index (FAI) Calculator",
-  "category": 1,
+  "category": 3,
   "description": "## Free Androgen Index (FAI) Calculator\n\nThe Free Androgen Index (FAI) is used to estimate the level of free testosterone in the bloodstream, particularly useful in diagnosing androgen-related disorders such as polycystic ovary syndrome (PCOS) and hirsutism.\n\n### **Formula:**\n\n\\[ FAI = \\frac{Total Testosterone (nmol/L)}{Sex Hormone Binding Globulin (SHBG) (nmol/L)} \\times 100 \\]\n\n### **Interpretation:**\n- **Normal Range:**\n  - Males: 30 - 150\n  - Females: 0.7 - 6.0\n- **High FAI:** Suggests androgen excess, which may indicate conditions like PCOS.\n- **Low FAI:** May indicate androgen deficiency or increased SHBG levels.\n\n### **Note:**\nFAI is a useful screening tool but should not be used as the sole diagnostic criterion. Consult a physician for further evaluation.",
   "formula": "(total_testosterone / sex_hormone_binding_globulin__shbg_) * 100",
   "resultUnit": "",

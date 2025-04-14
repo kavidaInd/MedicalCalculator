@@ -1,7 +1,7 @@
 {
-  "id": 301,
+  "id": 1007,
   "title": "RA Disease Activity Calculator",
-  "category": 18,
+  "category": 10,
   "description": "## RA Disease Activity Calculator (DAS28)\n\nThis tool calculates the Disease Activity Score for Rheumatoid Arthritis using either ESR or CRP along with tender/swollen joint counts and patient global assessment.\n\n### DAS28 Interpretation:\n- **>5.1**: High disease activity\n- **3.2–5.1**: Moderate disease activity\n- **2.6–3.2**: Low disease activity\n- **<2.6**: Remission\n\n### Formula:\n- **ESR-based**: DAS28 = 0.56 × √(Tender Joint Count) + 0.28 × √(Swollen Joint Count) + 0.70 × ln(ESR) + 0.014 × Patient Global Assessment\n- **CRP-based**: DAS28 = 0.56 × √(Tender Joint Count) + 0.28 × √(Swollen Joint Count) + 0.36 × ln(CRP + 1) + 0.014 × Patient Global Assessment + 0.96",
   "formula": "if(inflammatory_marker_type == 1, 0.56 * sqrt(tender_joint_count) + 0.28 * sqrt(swollen_joint_count) + 0.70 * ln(esr) + 0.014 * patient_global_assessment, 0.56 * sqrt(tender_joint_count) + 0.28 * sqrt(swollen_joint_count) + 0.36 * ln(crp + 1) + 0.014 * patient_global_assessment + 0.96)",
   "resultUnit": "DAS28 Score",

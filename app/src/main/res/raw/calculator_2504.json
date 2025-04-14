@@ -1,7 +1,7 @@
 {
-  "id": 1034,
+  "id": 2504,
   "title": "Injury Risk Assessment Tool",
-  "category": 64,
+  "category": 25,
   "description": "## Injury Risk Assessment Tool\n\nThis tool helps estimate the risk of injury based on various contributing factors such as physical condition, activity type, previous injuries, and safety practices.",
   "formula": "age_factor + activity_type + previous_injury + fatigue_level + safety_equipment + warmup_done",
   "resultUnit": "Risk Score",

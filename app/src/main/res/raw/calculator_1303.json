@@ -1,7 +1,7 @@
 {
-  "id": 423,
+  "id": 1303,
   "title": "Body Surface Area (BSA) Calculator",
-  "category": 7,
+  "category": 13,
   "description": "## Body Surface Area (BSA) Calculator\n\nThis calculator estimates **Body Surface Area (BSA)**, which is used in clinical dosing (e.g., chemotherapy, pediatric dosing). It uses the **Mosteller formula**:\n\n### **Formula:**\n**BSA (m²) = √[(Height(cm) × Weight(kg)) / 3600]**\n\n> 🧮 Widely used for simplicity and reasonable accuracy.",
   "formula": "sqrt((height * weight) / 3600)",
   "resultUnit": "m²",

@@ -1,7 +1,7 @@
 {
-  "id": 305,
+  "id": 1101,
   "title": "Pediatric Growth Chart",
-  "category": 21,
+  "category": 11,
   "description": "## Pediatric Growth Chart\n\nThis calculator estimates a child's growth parameters (height, weight, and head circumference) based on age and sex, and compares them to standard percentiles using growth charts from the WHO or CDC. It can help identify growth disorders and nutritional issues.\n\n> **Note:** This tool provides estimates and should be used alongside clinical judgment and official growth chart data.",
   "formula": "0",
   "resultUnit": "Percentile",

@@ -1,7 +1,7 @@
 {
-  "id": 1003,
+  "id": 2307,
   "title": "Acute Kidney Injury (AKI) Risk Calculator",
-  "category": 60,
+  "category": 23,
   "description": "## Acute Kidney Injury (AKI) Risk Calculator\n\nThis calculator estimates the risk of developing Acute Kidney Injury (AKI) based on common clinical risk factors. It helps clinicians identify high-risk patients for early intervention.\n\n> 🚨 Higher scores are associated with increased AKI risk.",
   "formula": "if(age >= 65, 2, 0) + if(diabetes == 1, 2, 0) + if(hypertension == 1, 1, 0) + if(heart_failure == 1, 2, 0) + if(chronic_kidney_disease == 1, 3, 0) + if(sepsis == 1, 2, 0) + if(use_of_nephrotoxic_drugs == 1, 1, 0)",
   "resultUnit": "AKI Risk Score",

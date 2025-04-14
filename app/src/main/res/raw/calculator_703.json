@@ -1,7 +1,7 @@
 {
-  "id": 170,
+  "id": 703,
   "title": "Reticulocyte Production Index (RPI) Calculator",
-  "category": 4,
+  "category": 7,
   "description": "## Reticulocyte Production Index (RPI) Calculator\n\nThe Reticulocyte Production Index (RPI) is used to assess the adequacy of bone marrow response to anemia. It adjusts the reticulocyte count based on the hematocrit and degree of anemia.\n\n**Formula:**\nRPI = (Reticulocyte % × (Patient Hct / Normal Hct)) / Maturation Factor\n\n- Normal Hct is typically **45%**\n- Maturation factor depends on hematocrit:\n  - Hct ≥ 40%: 1.0\n  - Hct 30–39%: 1.5\n  - Hct 20–29%: 2.0\n  - Hct < 20%: 2.5",
   "formula": "reticulocyte * (hematocrit / 45) / if(hematocrit >= 40, 1, if(hematocrit >= 30, 1.5, if(hematocrit >= 20, 2, 2.5)))",
   "resultUnit": "",

@@ -1,7 +1,7 @@
 {
-  "id": 179,
+  "id": 805,
   "title": "Colorectal Cancer Screening Calculator",
-  "category": 5,
+  "category": 8,
   "description": "## Colorectal Cancer Screening Calculator\n\nThis tool helps identify individuals eligible for colorectal cancer screening and estimate relative risk based on clinical and familial risk factors. Screening guidelines vary depending on age, sex, family history, and medical history.\n\n### **Guideline Highlights:**\n- **Average-risk adults** aged **45–75** should begin regular screening.\n- **Earlier screening** may be warranted if there's a **family history** or **personal history** of high-risk conditions (e.g., IBD, polyps).\n- Colonoscopy is generally repeated every **10 years** if normal; other tests (FIT, sigmoidoscopy) have different intervals.\n\nThis calculator can aid in determining when to initiate screening and assess high-risk profiles. Always refer to regional and specialty guidelines for final recommendations.",
   "formula": "if(age >= 45 && age <= 75, 1, 0) + if(family_history_of_colorectal_cancer == 1, 2, 0) + if(personal_history_of_polyps == 1, 2, 0) + if(inflammatory_bowel_disease__crohn_s_uc_ == 1, 2, 0) + if(black_race == 1, 1, 0)",
   "resultUnit": "Screening Recommendation Score",

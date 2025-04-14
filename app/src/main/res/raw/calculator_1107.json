@@ -1,7 +1,7 @@
 {
-  "id": 211,
+  "id": 1107,
   "title": "Maintenance Fluid Calculator",
-  "category": 7,
+  "category": 11,
   "description": "## Maintenance Fluid Calculator\n\nThis calculator estimates daily maintenance fluid requirements for pediatric patients using the Holliday-Segar method:\n\n- **100 mL/kg** for the first 10 kg\n- **50 mL/kg** for the next 10 kg (10–20 kg)\n- **20 mL/kg** for weight above 20 kg\n\n### Formula Logic\nThe formula calculates daily fluid requirements based on body weight, then divides it by 24 to get hourly rate.\n\n> ⚠️ Always adjust for specific clinical conditions such as renal impairment or dehydration status.",
   "formula": "if(weight <= 10, weight * 100, if(weight <= 20, (1000 + ((weight - 10) * 50)), (1500 + ((weight - 20) * 20))))",
   "resultUnit": "mL/day",

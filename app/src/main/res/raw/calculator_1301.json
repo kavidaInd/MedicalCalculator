@@ -1,7 +1,7 @@
 {
-  "id": 421,
+  "id": 1301,
   "title": "Psoriasis Area and Severity Index (PASI)",
-  "category": 10,
+  "category": 13,
   "description": "## Psoriasis Area and Severity Index (PASI)\n\nThe PASI is used to assess the severity and extent of psoriasis. It combines the assessment of lesion severity (erythema, induration, and scaling) and the area affected across four body regions.\n\n### **Body Regions Evaluated:**\n- **Head** (10% of total score)\n- **Upper Limbs** (20%)\n- **Trunk** (30%)\n- **Lower Limbs** (40%)\n\nEach region is scored based on:\n- **Erythema** (redness)\n- **Induration** (thickness)\n- **Scaling** (desquamation)\n- **Area Involvement** (% of region affected)\n\nFinal PASI Score = Weighted sum of all region scores (0–72).",
   "formula": "((head_area_score * (head_erythema + head_induration + head_scaling) * 0.1) + (upper_area_score * (upper_erythema + upper_induration + upper_scaling) * 0.2) + (trunk_area_score * (trunk_erythema + trunk_induration + trunk_scaling) * 0.3) + (lower_area_score * (lower_erythema + lower_induration + lower_scaling) * 0.4))",
   "resultUnit": "PASI Score",

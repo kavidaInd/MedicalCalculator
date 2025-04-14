@@ -32,6 +32,8 @@
     <string name="bookmark_icon">Bookmark icon</string>
     <string name="search_icon">Search Icon</string>
     <string name="refresh">Refresh</string>
+    <string name="open_calculator">Open Calculator</string>
+    <string name="no_calculators_available">No Calculator available in Category</string>
     <string name="arrowback_icon">ArrowBack icon</string>
     <string name="close_icon">Close icon</string>
     <string name="search_placeholder_text">Type your search query</string>

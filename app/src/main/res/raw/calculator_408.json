@@ -1,5 +1,5 @@
 {
-  "id": 151,
+  "id": 408,
   "title": "Peak Flow Prediction Calculator",
   "category": 4,
   "description": "## Peak Flow Prediction Calculator\n\nThis calculator estimates the **Predicted Peak Expiratory Flow Rate (PEFR)** based on age, height, and sex.\n\n### **Formulas:**\n- **Male:** PEFR = (0.553 × height in cm) − (0.013 × age in years) − 1.24\n- **Female:** PEFR = (0.433 × height in cm) − (0.008 × age in years) − 1.58\n\n### **Note:**\n- PEFR is measured in **liters per second (L/s)**.\n- These are predicted values. Measured PEFR can be compared to predicted for assessing lung function.",

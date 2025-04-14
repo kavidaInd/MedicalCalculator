@@ -1,7 +1,7 @@
 {
-  "id": 202,
+  "id": 905,
   "title": "CURB-65 Score",
-  "category": 6,
+  "category": 9,
   "description": "## CURB-65 Score\n\nThe CURB-65 score is a clinical prediction rule used to assess the severity of pneumonia and determine whether patients should be treated as inpatients or outpatients.\n\n**CURB-65 Criteria:**\n- **Confusion**: New disorientation to person, place, or time.\n- **Urea**: Blood urea nitrogen (BUN) > 7 mmol/L (~20 mg/dL).\n- **Respiratory Rate**: ≥ 30 breaths/min.\n- **Blood Pressure**: Systolic < 90 mmHg or Diastolic ≤ 60 mmHg.\n- **Age**: ≥ 65 years.\n\nEach criterion scores 1 point. Total score ranges from 0 to 5.\n\n### Risk Interpretation:\n- **0–1**: Low risk – Outpatient treatment\n- **2**: Moderate risk – Consider short hospital stay or supervised outpatient\n- **3–5**: High risk – Hospitalization or intensive care",
   "formula": "if(confusion == 1, 1, 0) + if(bun > 20, 1, 0) + if(respiratory_rate >= 30, 1, 0) + if(systolic_bp < 90 || diastolic_bp <= 60, 1, 0) + if(age >= 65, 1, 0)",
   "resultUnit": "points",

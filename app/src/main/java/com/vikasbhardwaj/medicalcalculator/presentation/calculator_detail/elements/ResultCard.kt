@@ -13,8 +13,10 @@ import com.vikasbhardwaj.medicalcalculator.presentation.util.parseColor
 
 @Composable
 fun ResultCard(result: String, interpretation: Interpretation?) {
-    val cardColor = interpretation?.let { parseColor(it.color) }
-        ?: MaterialTheme.colorScheme.primaryContainer
+    val resolvedColor = runCatching { parseColor(interpretation?.color.orEmpty()) }.getOrNull()
+    val cardColor = resolvedColor
+        ?: if (interpretation == null) MaterialTheme.colorScheme.surfaceVariant
+        else MaterialTheme.colorScheme.primaryContainer
     val textColor = MaterialTheme.colorScheme.onPrimaryContainer
 
     Card(
@@ -60,7 +62,10 @@ fun ResultCard(result: String, interpretation: Interpretation?) {
                     fontSize = 16.sp
                 ),
                 color = interpretation?.let { textColor }
-                    ?: MaterialTheme.colorScheme.onSurfaceVariant
+                    ?: MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.CenterHorizontally),
             )
         }
     }

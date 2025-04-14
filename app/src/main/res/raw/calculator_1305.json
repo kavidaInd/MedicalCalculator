@@ -1,7 +1,7 @@
 {
-  "id": 425,
+  "id": 1305,
   "title": "Melanoma Risk Calculator",
-  "category": 17,
+  "category": 13,
   "description": "## Melanoma Risk Calculator\n\nThis calculator estimates the risk of cutaneous melanoma based on common clinical and demographic risk factors. It is **not diagnostic** but can help guide clinical attention and screening frequency.\n\n### **Risk Factors Considered:**\n- Personal or family history of melanoma\n- Fair skin type (Fitzpatrick I–II)\n- Presence of dysplastic (atypical) nevi\n- >50 total moles\n- History of sunburns\n- Immunosuppression\n- Age and gender\n\n> 🧴 **Note:** This tool is for educational purposes and does not replace clinical judgment.",
   "formula": "personal_history_of_melanoma + family_history_of_melanoma + fair_skin__fitzpatrick_i_ii_ + atypical_nevi__dysplastic_moles_ + more_than_50_moles + history_of__5_sunburns + immunosuppression + age___60 + male_gender",
   "resultUnit": "Risk Score",

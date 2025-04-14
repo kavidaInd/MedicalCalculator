@@ -1,7 +1,7 @@
 {
-  "id": 532,
+  "id": 1909,
   "title": "Postoperative Nausea and Vomiting (PONV) Risk Calculator",
-  "category": 23,
+  "category": 19,
   "description": "## Postoperative Nausea and Vomiting (PONV) Risk Calculator\n\nThis calculator uses the **Apfel Score**, a simple 4-point risk score for predicting the likelihood of postoperative nausea and vomiting.\n\n### **Scoring Criteria (1 point each):**\n- Female gender\n- History of PONV or motion sickness\n- Non-smoker\n- Use of postoperative opioids\n\n> 🎯 Total score ranges from 0 to 4.\n\n> 🔍 Higher scores indicate increased risk of PONV.",
   "formula": "female_gender + history_of_ponv_or_motion_sickness + non_smoker + postoperative_opioids",
   "resultUnit": "PONV Risk Score",

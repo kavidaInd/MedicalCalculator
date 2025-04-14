@@ -1,7 +1,7 @@
 {
-  "id": 134,
+  "id": 313,
   "title": "Fractional Excretion of Calcium (FeCa) Calculator",
-  "category": 2,
+  "category": 3,
   "description": "## Fractional Excretion of Calcium (FeCa) Calculator\n\nThe **Fractional Excretion of Calcium (FeCa)** helps assess renal calcium handling and differentiate between causes of hypercalcemia, such as **primary hyperparathyroidism** and **familial hypocalciuric hypercalcemia (FHH)**.\n\n### **Formula:**\n- **FeCa (%) = [(Urine Ca × Plasma Cr) / (Plasma Ca × Urine Cr)] × 100**\n\nWhere:\n- **Urine Ca** = Urinary Calcium (mg/dL or mmol/L)\n- **Plasma Ca** = Serum Calcium (mg/dL or mmol/L)\n- **Urine Cr** = Urinary Creatinine (mg/dL or mmol/L)\n- **Plasma Cr** = Serum Creatinine (mg/dL or mmol/L)\n\n### **Interpretation:**\n- **FeCa < 1%** → Suggests **Familial Hypocalciuric Hypercalcemia (FHH)**\n- **FeCa ≥ 2%** → Suggests **Primary Hyperparathyroidism**\n\n### **Note:**\n- Ensure consistent units for calcium and creatinine (e.g., mg/dL or mmol/L).\n- This calculator provides an estimate. Clinical judgment is required for diagnosis.",
   "formula": "((urine_calcium * plasma_creatinine) / (plasma_calcium * urine_creatinine)) * 100",
   "resultUnit": "%",

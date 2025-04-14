@@ -1,7 +1,7 @@
 {
-  "id": 600,
+  "id": 2105,
   "title": "Bone Age Assessment Tool",
-  "category": 30,
+  "category": 21,
   "description": "## Bone Age Assessment Tool\n\nThis tool estimates a patient's bone age based on X-ray images of the left hand and wrist, comparing skeletal maturity with standard reference data.\n\n> 🧑‍⚕️ This is a general estimation tool. Clinical assessment and comparison with standard reference data should be done for a more accurate diagnosis.",
   "formula": "if(patient_sex == 1, bone_age_female_reference * 1.05, bone_age_male_reference * 1.05)",
   "resultUnit": "Bone Age (years)",

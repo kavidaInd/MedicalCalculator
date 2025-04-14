@@ -1,7 +1,7 @@
 {
-  "id": 129,
+  "id": 308,
   "title": "Hypoalbuminemia Corrected Calcium Calculator",
-  "category": 1,
+  "category": 3,
   "description": "## Hypoalbuminemia Corrected Calcium Calculator\n\nThis calculator adjusts the serum calcium level based on the albumin concentration, providing a more accurate estimate of biologically active calcium in patients with hypoalbuminemia.\n\n### **Formula:**\n**Corrected Calcium (mg/dL) = Measured Calcium (mg/dL) + 0.8 × (4.0 - Albumin (g/dL))**\n\n### **Clinical Use:**\n- Calcium binds to albumin; low albumin levels can cause falsely low serum calcium readings.\n- This correction accounts for hypoalbuminemia and gives a better indication of calcium status.\n\n### **Note:**\nThis correction is an estimate. Ionized calcium measurement is preferred in critical conditions.",
   "formula": "calcium + 0.8 * (4.0 - albumin)",
   "resultUnit": "mg/dL",

@@ -9,16 +9,19 @@ import timber.log.Timber
 import java.io.IOException
 
 @HiltAndroidApp
-class NewsShoApp : Application() {
+class MedCalApp : Application() {
     override fun onCreate() {
         super.onCreate()
 
         // Initialize Firebase
-        if (FirebaseApp.getApps(this).isEmpty()) {
-            FirebaseApp.initializeApp(this)
+        try {
+            if (FirebaseApp.getApps(this).isEmpty()) {
+                FirebaseApp.initializeApp(this)
+            }
+            FirebaseCrashlytics.getInstance().isCrashlyticsCollectionEnabled = true
+        } catch (e: Exception) {
+            Timber.e(e, "Firebase initialization failed")
         }
-
-        FirebaseCrashlytics.getInstance().isCrashlyticsCollectionEnabled = true
 
         // Initialize Timber
         if (BuildConfig.DEBUG) {
@@ -27,8 +30,10 @@ class NewsShoApp : Application() {
             Timber.plant(CrashReportingTree())
         }
 
-        LeakCanary.config = LeakCanary.config.run { copy(dumpHeap = true) }
-
+        // Initialize LeakCanary for non-release builds
+        if (BuildConfig.DEBUG) {
+            LeakCanary.config = LeakCanary.config.run { copy(dumpHeap = true) }
+        }
     }
 }
 
@@ -43,11 +48,16 @@ class CrashReportingTree : Timber.Tree() {
             return
         }
 
-        // Send logs to Firebase Crashlytics
+        // Sanitize log message (if needed) before sending to Crashlytics
+        val sanitizedMessage = sanitizeMessage(message)
+
+        // Set custom Crashlytics keys
         crashlytics.setCustomKey("App_Version", BuildConfig.VERSION_NAME)
         crashlytics.setCustomKey("Device_Model", android.os.Build.MODEL)
         crashlytics.setCustomKey("OS_Version", android.os.Build.VERSION.RELEASE)
-        crashlytics.log(message)
+        crashlytics.log(sanitizedMessage)
+
+        // Record exceptions
         t?.let {
             if (it is IOException) {
                 Timber.e(it, "Network Error")
@@ -55,5 +65,13 @@ class CrashReportingTree : Timber.Tree() {
                 crashlytics.recordException(it)
             }
         }
+    }
+
+    /**
+     * Sanitize log messages to remove sensitive information in release builds
+     */
+    private fun sanitizeMessage(message: String?): String {
+        // Add logic to sanitize sensitive data, if needed
+        return message ?: "No message"
     }
 }

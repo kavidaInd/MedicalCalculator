@@ -1,7 +1,7 @@
 {
   "id": 124,
   "title": "Carotid Stenosis Risk Calculator",
-  "category": 1,
+  "category": 2,
   "description": "## Carotid Stenosis Risk Calculator\n\nCarotid stenosis is a narrowing of the carotid arteries, increasing the risk of stroke. This calculator estimates the risk based on common risk factors.\n\n### **Formula:**\n\n\\[ Risk Score = if(age > 65, 2, 0) + if(hypertension, 2, 0) + if(smoking, 3, 0) + if(diabetes, 2, 0) + if(hyperlipidemia, 2, 0) + if(heart_disease, 2, 0) \\]\n\n### **Risk Categories:**\n- **Low Risk (0-3 points)**: Minimal risk of carotid stenosis.\n- **Moderate Risk (4-6 points)**: Consider further screening.\n- **High Risk (7+ points)**: Increased likelihood of carotid stenosis.\n\n### **Note:**\nThis calculator provides an estimate only. Consult a physician for proper diagnosis and management.",
   "formula": "if(age > 65, 2, 0) + if(hypertension, 2, 0) + if(smoking, 3, 0) + if(diabetes, 2, 0) + if(hyperlipidemia, 2, 0) + if(heart_disease, 2, 0)",
   "resultUnit": "points",

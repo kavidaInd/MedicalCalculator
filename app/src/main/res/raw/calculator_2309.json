@@ -1,7 +1,7 @@
 {
-  "id": 1005,
+  "id": 2309,
   "title": "Fluid Resuscitation Calculator",
-  "category": 60,
+  "category": 23,
   "description": "## Fluid Resuscitation Calculator\n\nEstimates fluid requirements for burn or trauma patients. The Parkland formula is commonly used for initial fluid resuscitation in burn patients.\n\n> 💧 *Parkland Formula:* 4 mL × body weight (kg) × %TBSA burned\n\n- 50% of total volume is given in the first 8 hours\n- Remaining 50% is given over the next 16 hours",
   "formula": "4 * weight * tbsa",
   "resultUnit": "mL (first 24h)",

@@ -31,7 +31,7 @@ import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.LottieConstants
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.vikasbhardwaj.medicalcalculator.R
-import com.vikasbhardwaj.medicalcalculator.presentation.ui.theme.NewsShoTheme
+import com.vikasbhardwaj.medicalcalculator.presentation.ui.theme.MedCalTheme
 import com.vikasbhardwaj.medicalcalculator.presentation.welcome.components.PagingIndicatorAndButtonControllers
 import com.vikasbhardwaj.medicalcalculator.util.Constants.ONBOARDING_TOTAL_PAGES
 
@@ -125,7 +125,7 @@ fun OnboardingPage(
 @Preview(showBackground = true, apiLevel = 33)
 @Composable
 fun WelcomeScreenPreview() {
-    NewsShoTheme {
+    MedCalTheme {
         WelcomeScreen(
             onDoneClicked = {}
         )

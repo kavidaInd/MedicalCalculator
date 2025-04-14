@@ -1,7 +1,7 @@
 {
-  "id": 191,
+  "id": 809,
   "title": "Lymphoma Prognosis Calculator",
-  "category": 9,
+  "category": 8,
   "description": "## Lymphoma Prognosis Calculator\n\nThis calculator estimates the prognosis of a patient diagnosed with **Non-Hodgkin or Hodgkin Lymphoma** based on known risk factors. The score is modeled after the **International Prognostic Index (IPI)** for aggressive Non-Hodgkin Lymphoma and considers key prognostic indicators:\n\n### **Inputs Considered:**\n- Age > 60 years\n- Serum LDH levels\n- ECOG performance status\n- Ann Arbor Stage\n- Extranodal involvement\n\nEach risk factor contributes 1 point. The total score stratifies patients into different risk categories, which correlate with estimated overall survival.\n\n> ⚠️ This tool is for **educational purposes** and should not replace clinical judgment or formal prognostic scoring systems.",
   "formula": "if(age > 60, 1, 0) + if(ldh_elevated == 1, 1, 0) + if(ecog_performance_status >= 2, 1, 0) + if(ann_arbor_stage >= 3, 1, 0) + if(number_of_extranodal_sites >= 2, 1, 0)",
   "resultUnit": "Prognostic Score",

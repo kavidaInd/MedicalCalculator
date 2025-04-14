@@ -1,7 +1,7 @@
 {
-  "id": 159,
+  "id": 506,
   "title": "Serum Osmolality Calculator",
-  "category": 4,
+  "category": 5,
   "description": "## Serum Osmolality Calculator\n\nThis calculator estimates the **serum osmolality** using the following laboratory values:\n\n### **Formula:**\n\\[ \\text{Serum Osmolality (mOsm/kg)} = 2 \\times \\text{[Na⁺]} + \\frac{\\text{Glucose}}{18} + \\frac{\\text{BUN}}{2.8} \\]\n\nThis formula provides an estimated serum osmolality, commonly used to assess electrolyte and fluid balance, and to evaluate potential toxic alcohol ingestion.\n\n### **Inputs:**\n- Sodium (Na⁺) in **mEq/L**\n- Glucose in **mg/dL**\n- Blood Urea Nitrogen (BUN) in **mg/dL**\n\n### **Normal Range:**\n- 275 to 295 mOsm/kg",
   "formula": "2 * sodium__na__ + glucose / 18 + blood_urea_nitrogen / 2.8",
   "resultUnit": "mOsm/kg",

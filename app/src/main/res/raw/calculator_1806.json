@@ -1,7 +1,7 @@
 {
-  "id": 518,
+  "id": 1806,
   "title": "Y-BOCS (Obsessive Compulsive Severity Scale)",
-  "category": 20,
+  "category": 18,
   "description": "## Y-BOCS – Yale-Brown Obsessive Compulsive Scale\n\nThe Y-BOCS is a clinician-rated scale used to assess the severity of obsessive-compulsive disorder (OCD). It consists of 10 items—5 related to obsessions and 5 to compulsions—rated on a scale from 0 to 4.\n\n> 🧠 The total score helps to assess overall severity of OCD symptoms. Higher scores indicate greater severity.",
   "formula": "obsession_time_spent + obsession_interference + obsession_distress + obsession_resistance + obsession_control + compulsion_time_spent + compulsion_interference + compulsion_distress + compulsion_resistance + compulsion_control",
   "resultUnit": "Y-BOCS Score",

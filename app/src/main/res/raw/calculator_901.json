@@ -1,7 +1,7 @@
 {
-  "id": 193,
+  "id": 901,
   "title": "Sepsis Risk Calculator",
-  "category": 10,
+  "category": 9,
   "description": "## Sepsis Risk Calculator\n\nThis calculator estimates the risk of sepsis in a hospitalized or emergency setting using clinical criteria similar to the **qSOFA (quick Sequential Organ Failure Assessment)** and other vital signs.\n\n### **Criteria Used:**\n- **Respiratory Rate** ≥ 22 breaths/min\n- **Systolic Blood Pressure** ≤ 100 mmHg\n- **Altered Mental Status** (GCS < 15)\n- **Temperature Abnormality** (< 36°C or > 38.3°C)\n- **Heart Rate** > 90 bpm\n- **White Blood Cell Count Abnormality** (< 4 or > 12 x10⁹/L)\n\nEach parameter contributes to the total risk score. A higher score indicates a greater likelihood of sepsis, which requires urgent medical attention.\n\n> ⚠️ **Note:** This tool is not a substitute for clinical judgment and should be used in conjunction with other diagnostic criteria for sepsis such as SOFA score and SIRS.",
   "formula": "if(respiratory_rate >= 22, 1, 0) + if(systolic_bp <= 100, 1, 0) + if(glasgow_coma_scale__gcs_ < 15, 1, 0) + if((temperature < 36 || temperature > 38.3), 1, 0) + if(heart_rate > 90, 1, 0) + if((wbc < 4 || wbc > 12), 1, 0)",
   "resultUnit": "Sepsis Risk Score",

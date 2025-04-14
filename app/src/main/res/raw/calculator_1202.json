@@ -1,5 +1,5 @@
 {
-  "id": 211,
+  "id": 1202,
   "title": "Due Date Calculator",
   "category": 12,
   "description": "## Due Date Calculator\n\nEstimate the expected delivery date (EDD) based on the last menstrual period (LMP) and average cycle length. The tool uses **Naegle’s Rule**, which assumes a 28-day cycle, but allows adjustments via cycle length.\n\n### **Formula Used:**\n**EDD = LMP + 280 days + (Cycle Length - 28 days)**\n\n> 🍼 This is a clinical estimation and should be confirmed by ultrasound or provider.",

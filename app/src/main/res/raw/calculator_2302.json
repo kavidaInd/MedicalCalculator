@@ -1,7 +1,7 @@
 {
-  "id": 825,
+  "id": 2302,
   "title": "SOFA Score Calculator",
-  "category": 48,
+  "category": 23,
   "description": "## SOFA Score Calculator\n\nThe SOFA (Sequential Organ Failure Assessment) score is used to assess and track organ function or failure in critically ill patients. It evaluates six different organ systems: respiratory, coagulation, liver, cardiovascular, renal, and neurological.\n\nThe score helps in assessing the severity of organ failure and can be used to estimate mortality in intensive care unit (ICU) patients.",
   "formula": "round((paO2_fiO2_ratio + platelet_count + bilirubin + mean_arterial_pressure__map_ + creatinine + glasgow_coma_scale__gcs_), 0)",
   "resultUnit": "SOFA Score",

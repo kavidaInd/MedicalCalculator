@@ -1,7 +1,7 @@
 {
-  "id": 134,
+  "id": 801,
   "title": "TNM Staging Calculator",
-  "category": 1,
+  "category": 8,
   "description": "## TNM Staging Calculator\n\nThis calculator helps determine the cancer stage using the TNM classification system:\n- **T (Tumor):** Size and extent of the primary tumor\n- **N (Nodes):** Involvement of regional lymph nodes\n- **M (Metastasis):** Distant metastasis\n\n### **Staging Criteria:**\n- **Stage I:** T1, N0, M0\n- **Stage II:** T2, N0, M0\n- **Stage III:** T3 or N1, M0\n- **Stage IV:** Any T, Any N, M1\n\nThis staging system aids treatment decisions and prognosis estimation.",
   "formula": "if(metastasis__m_ == 1, 4, if(tumor__t_ == 3 || nodes__n_ == 1, 3, if(tumor__t_ == 2 && nodes__n_ == 0, 2, if(tumor__t_ == 1 && nodes__n_ == 0, 1, 0))))",
   "resultUnit": "Stage",
