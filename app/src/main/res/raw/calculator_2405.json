@@ -1,0 +1,54 @@
+{
+  "id": 1011,
+  "title": "NEXUS Criteria Calculator",
+  "category": 61,
+  "description": "## NEXUS Criteria Calculator\n\nThe NEXUS (National Emergency X-Radiography Utilization Study) criteria are used to determine the need for cervical spine imaging in trauma patients.\n\n### Imaging is not necessary if all criteria are **absent**:\n- No midline cervical tenderness\n- No focal neurological deficit\n- Normal alertness\n- No intoxication\n- No painful distracting injuries",
+  "formula": "if(no_midline_cervical_tenderness == false || focal_neurological_deficit == true || normal_alertness == false || intoxication == true || painful_distracting_injuries == true, 1, 0)",
+  "resultUnit": "C-Spine Imaging Recommended (1 = Yes, 0 = No)",
+  "fields": [
+    {
+      "name": "No midline cervical tenderness",
+      "type": "switch",
+      "unit": ["boolean"],
+      "baseUnit": "boolean"
+    },
+    {
+      "name": "Focal neurological deficit",
+      "type": "switch",
+      "unit": ["boolean"],
+      "baseUnit": "boolean"
+    },
+    {
+      "name": "Normal alertness",
+      "type": "switch",
+      "unit": ["boolean"],
+      "baseUnit": "boolean"
+    },
+    {
+      "name": "Intoxication",
+      "type": "switch",
+      "unit": ["boolean"],
+      "baseUnit": "boolean"
+    },
+    {
+      "name": "Painful distracting injuries",
+      "type": "switch",
+      "unit": ["boolean"],
+      "baseUnit": "boolean"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "C-Spine imaging not required",
+      "min": 0,
+      "max": 0,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "C-Spine imaging recommended",
+      "min": 1,
+      "max": 1,
+      "color": "#F44336"
+    }
+  ]
+}

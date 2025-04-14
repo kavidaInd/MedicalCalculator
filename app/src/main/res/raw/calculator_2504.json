@@ -1,0 +1,96 @@
+{
+  "id": 1034,
+  "title": "Injury Risk Assessment Tool",
+  "category": 64,
+  "description": "## Injury Risk Assessment Tool\n\nThis tool helps estimate the risk of injury based on various contributing factors such as physical condition, activity type, previous injuries, and safety practices.",
+  "formula": "age_factor + activity_type + previous_injury + fatigue_level + safety_equipment + warmup_done",
+  "resultUnit": "Risk Score",
+  "fields": [
+    {
+      "name": "Age factor",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "<18": 1,
+        "18–35": 2,
+        "36–50": 3,
+        ">50": 4
+      }
+    },
+    {
+      "name": "Activity type",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Low impact": 1,
+        "Moderate impact": 2,
+        "High impact": 3
+      }
+    },
+    {
+      "name": "Previous injury",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "None": 0,
+        "Minor": 1,
+        "Major": 2
+      }
+    },
+    {
+      "name": "Fatigue level",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Well rested": 0,
+        "Slightly fatigued": 1,
+        "Very fatigued": 2
+      }
+    },
+    {
+      "name": "Safety equipment",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Always used": 0,
+        "Sometimes used": 1,
+        "Never used": 2
+      }
+    },
+    {
+      "name": "Warmup done",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes": 0,
+        "No": 2
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low risk",
+      "min": 0,
+      "max": 4,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate risk",
+      "min": 5,
+      "max": 8,
+      "color": "#FFC107"
+    },
+    {
+      "label": "High risk",
+      "min": 9,
+      "max": 12,
+      "color": "#F44336"
+    }
+  ]
+}

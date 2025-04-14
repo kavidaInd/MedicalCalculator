@@ -1,0 +1,60 @@
+{
+  "id": 1031,
+  "title": "Concussion Assessment Tool",
+  "category": 63,
+  "description": "## Concussion Assessment Tool\n\nThis tool helps in the evaluation of a potential concussion by assessing several clinical domains, including symptoms, cognitive function, and physical signs. It is commonly used in sports medicine and emergency settings.\n\n### **Domains Assessed:**\n1. **Symptoms:** Headache, nausea, dizziness, blurred vision, etc.\n2. **Cognitive Function:** Orientation, immediate memory, concentration.\n3. **Physical Signs:** Loss of consciousness, balance issues.\n4. **Glasgow Coma Scale (GCS):** Eye, verbal, and motor responses.\n\nThis tool is **not diagnostic** but helps guide decisions regarding further evaluation and management.",
+  "formula": "number_of_reported_symptoms + orientation_score_0_5 + immediate_memory_score_0_15 + concentration_score_0_5 + physical_signs_score_0_2 + gcs_score_3_15",
+  "resultUnit": "Total Score",
+  "fields": [
+    {
+      "name": "Number of reported symptoms",
+      "type": "number",
+      "unit": ["count"],
+      "baseUnit": "count"
+    },
+    {
+      "name": "Orientation score (0–5)",
+      "type": "number",
+      "unit": ["score"],
+      "baseUnit": "score"
+    },
+    {
+      "name": "Immediate memory score (0–15)",
+      "type": "number",
+      "unit": ["score"],
+      "baseUnit": "score"
+    },
+    {
+      "name": "Concentration score (0–5)",
+      "type": "number",
+      "unit": ["score"],
+      "baseUnit": "score"
+    },
+    {
+      "name": "Physical signs score (0–2)",
+      "type": "number",
+      "unit": ["score"],
+      "baseUnit": "score"
+    },
+    {
+      "name": "GCS score (3–15)",
+      "type": "number",
+      "unit": ["score"],
+      "baseUnit": "score"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Possible concussion – further evaluation needed",
+      "min": 0,
+      "max": 27,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Likely no concussion",
+      "min": 28,
+      "max": 47,
+      "color": "#4CAF50"
+    }
+  ]
+}

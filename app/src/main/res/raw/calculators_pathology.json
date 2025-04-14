@@ -48,12 +48,6 @@
     "categoryId": "22"
   },
   {
-    "id": "2209",
-    "name": "LDH Isoenzyme Calculator",
-    "description": "Interpret lactate dehydrogenase (LDH) isoenzymes for tissue damage assessment.",
-    "categoryId": "22"
-  },
-  {
     "id": "2210",
     "name": "Sepsis Score Calculator",
     "description": "Calculate sepsis severity using various clinical parameters.",

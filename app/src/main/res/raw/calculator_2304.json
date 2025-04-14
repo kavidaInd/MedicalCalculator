@@ -1,0 +1,96 @@
+{
+  "id": 927,
+  "title": "Ranson's Criteria Calculator",
+  "category": 50,
+  "description": "## Ranson's Criteria Calculator\n\nRanson's criteria is a system used to assess the severity of acute pancreatitis. It involves a set of clinical and laboratory findings at admission and within the first 48 hours. A score is assigned based on these findings, and a higher score indicates a greater likelihood of severe pancreatitis and mortality.",
+  "formula": "age + wbc_count + glucose + ldh + ast + hematocrit_drop + bun_increase + serum_calcium + base_deficit + arterial_po2",
+  "resultUnit": "Ranson's Criteria Score",
+  "fields": [
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "WBC Count",
+      "type": "number",
+      "unit": ["cells_per_uL"],
+      "baseUnit": "cells_per_uL"
+    },
+    {
+      "name": "Glucose",
+      "type": "number",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL"
+    },
+    {
+      "name": "LDH",
+      "type": "number",
+      "unit": ["IU/L"],
+      "baseUnit": "IU/L"
+    },
+    {
+      "name": "AST",
+      "type": "number",
+      "unit": ["IU/L"],
+      "baseUnit": "IU/L"
+    },
+    {
+      "name": "Hematocrit Drop",
+      "type": "number",
+      "unit": ["percent"],
+      "baseUnit": "percent"
+    },
+    {
+      "name": "BUN Increase",
+      "type": "number",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL"
+    },
+    {
+      "name": "Serum Calcium",
+      "type": "number",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL"
+    },
+    {
+      "name": "Base Deficit",
+      "type": "number",
+      "unit": ["mEq/L"],
+      "baseUnit": "mEq/L"
+    },
+    {
+      "name": "Arterial PO2",
+      "type": "number",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Mild Pancreatitis (0–3 points)",
+      "min": 0,
+      "max": 3,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Pancreatitis (4–6 points)",
+      "min": 4,
+      "max": 6,
+      "color": "#FFEB3B"
+    },
+    {
+      "label": "Severe Pancreatitis (7–10 points)",
+      "min": 7,
+      "max": 10,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Very Severe Pancreatitis (11–15 points)",
+      "min": 11,
+      "max": 15,
+      "color": "#F44336"
+    }
+  ]
+}

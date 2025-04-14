@@ -1,0 +1,42 @@
+{
+  "id": 817,
+  "title": "Mean Corpuscular Volume (MCV) Calculator",
+  "category": 46,
+  "description": "## Mean Corpuscular Volume (MCV) Calculator\n\nMCV is a measure of the average volume of a red blood cell. It helps classify types of anemia (microcytic, normocytic, macrocytic).\n\n### **Formula:**\nMCV (fL) = (Hematocrit × 10) ÷ RBC Count",
+  "formula": "(hematocrit * 10) / rbc_count",
+  "resultUnit": "fL",
+  "fields": [
+    {
+      "name": "Hematocrit",
+      "type": "number",
+      "unit": ["%"],
+      "baseUnit": "%"
+    },
+    {
+      "name": "RBC Count",
+      "type": "number",
+      "unit": ["million/µL"],
+      "baseUnit": "million/µL"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Microcytic (<80 fL)",
+      "min": 0,
+      "max": 79.9,
+      "color": "#F44336"
+    },
+    {
+      "label": "Normocytic (80–100 fL)",
+      "min": 80,
+      "max": 100,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Macrocytic (>100 fL)",
+      "min": 100.1,
+      "max": 130,
+      "color": "#2196F3"
+    }
+  ]
+}

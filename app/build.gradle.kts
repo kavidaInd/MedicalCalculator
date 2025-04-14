@@ -31,8 +31,8 @@ android {
             load(project.rootProject.file("local.properties").inputStream())
         }
 
-//        buildConfigField("String", "NEWS_API_KEY", properties.getProperty("NEWS_API_KEY").quote())
         buildConfigField("String", "NEWS_BASE_URL", properties.getProperty("NEWS_BASE_URL", "http://10.0.2.2/wordpress/wp-json/calculator/v1/").quote())
+        signingConfig = signingConfigs.getByName("debug")
     }
 
     buildTypes {
@@ -54,6 +54,7 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+        viewBinding = true
     }
     composeOptions {
         kotlinCompilerExtensionVersion = libs.versions.compose.get() // Fetch from BOM
@@ -63,6 +64,11 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+    dependenciesInfo {
+        includeInApk = true
+        includeInBundle = true
+    }
+    buildToolsVersion = "35.0.0"
 }
 
 dependencies {

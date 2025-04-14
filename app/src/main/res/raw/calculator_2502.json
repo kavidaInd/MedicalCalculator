@@ -1,0 +1,75 @@
+{
+  "id": 1032,
+  "title": "Hydration Status Calculator",
+  "category": 63,
+  "description": "## Hydration Status Calculator\n\nThis tool estimates hydration status based on clinical and laboratory parameters such as weight loss, mucous membrane dryness, urine output, and hematocrit.\n\nIt is used to help assess whether a patient is dehydrated, adequately hydrated, or overhydrated.",
+  "formula": "percent_weight_loss + mucous_membranes_score + urine_output_score + hematocrit_score",
+  "resultUnit": "Hydration Score",
+  "fields": [
+    {
+      "name": "Percent weight loss",
+      "type": "number",
+      "unit": ["percent"],
+      "baseUnit": "percent"
+    },
+    {
+      "name": "Mucous membranes score",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Moist": 0,
+        "Slightly dry": 1,
+        "Very dry": 2
+      }
+    },
+    {
+      "name": "Urine output score",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Normal": 0,
+        "Reduced": 1,
+        "Minimal/Absent": 2
+      }
+    },
+    {
+      "name": "Hematocrit score",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Normal": 0,
+        "Mildly elevated": 1,
+        "Highly elevated": 2
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal hydration",
+      "min": 0,
+      "max": 2,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Mild dehydration",
+      "min": 3,
+      "max": 5,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Moderate dehydration",
+      "min": 6,
+      "max": 7,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Severe dehydration",
+      "min": 8,
+      "max": 10,
+      "color": "#F44336"
+    }
+  ]
+}

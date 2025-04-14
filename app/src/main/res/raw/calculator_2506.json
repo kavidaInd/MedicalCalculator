@@ -1,0 +1,48 @@
+{
+  "id": 1036,
+  "title": "VO₂ Max Estimator",
+  "category": 65,
+  "description": "## VO₂ Max Estimator\n\nEstimates maximal oxygen uptake (VO₂ max) based on user input, which is a measure of aerobic fitness.",
+  "formula": "15.3 * (max_heart_rate / resting_heart_rate)",
+  "resultUnit": "ml/kg/min",
+  "fields": [
+    {
+      "name": "Max heart rate",
+      "type": "number",
+      "unit": ["bpm"],
+      "baseUnit": "bpm"
+    },
+    {
+      "name": "Resting heart rate",
+      "type": "number",
+      "unit": ["bpm"],
+      "baseUnit": "bpm"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Excellent aerobic fitness",
+      "min": 50,
+      "max": 100,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Good fitness",
+      "min": 40,
+      "max": 49.9,
+      "color": "#8BC34A"
+    },
+    {
+      "label": "Average fitness",
+      "min": 30,
+      "max": 39.9,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Poor fitness",
+      "min": 0,
+      "max": 29.9,
+      "color": "#F44336"
+    }
+  ]
+}

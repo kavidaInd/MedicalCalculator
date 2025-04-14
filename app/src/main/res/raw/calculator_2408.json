@@ -1,0 +1,92 @@
+{
+  "id": 1014,
+  "title": "PERC Rule Calculator",
+  "category": 62,
+  "description": "## PERC Rule\n\nThe PERC (Pulmonary Embolism Rule-out Criteria) rule is used to determine whether a patient with suspected pulmonary embolism (PE) can be safely ruled out without further testing. It involves evaluating the following criteria:\n\n### PERC Criteria:\n1. Age < 50 years\n2. Heart rate < 100 bpm\n3. Oxygen saturation > 94%\n4. No prior history of venous thromboembolism\n5. No recent surgery or trauma (within the past 4 weeks)\n6. No hemoptysis\n7. No exogenous estrogen use\n8. No clinical signs of deep vein thrombosis (DVT)\n\nIf all criteria are met, PE can be safely ruled out.",
+  "formula": "age < 50 && heart_rate < 100 && oxygen_saturation > 94 && history_of_vte == 'no' && recent_surgery_trauma == 'no' && hemoptysis == 'no' && exogenous_estrogen == 'no' && clinical_signs_dvt == 'no' ? 0 : 1",
+  "resultUnit": "PE ruled out (0) or requires further testing (1)",
+  "fields": [
+    {
+      "name": "Age (years)",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Heart rate (bpm)",
+      "type": "number",
+      "unit": ["bpm"],
+      "baseUnit": "bpm"
+    },
+    {
+      "name": "Oxygen saturation (%)",
+      "type": "number",
+      "unit": ["percent"],
+      "baseUnit": "percent"
+    },
+    {
+      "name": "History of venous thromboembolism (VTE)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes": "yes",
+        "No": "no"
+      }
+    },
+    {
+      "name": "Recent surgery or trauma (within 4 weeks)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes": "yes",
+        "No": "no"
+      }
+    },
+    {
+      "name": "Hemoptysis",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes": "yes",
+        "No": "no"
+      }
+    },
+    {
+      "name": "Exogenous estrogen use",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes": "yes",
+        "No": "no"
+      }
+    },
+    {
+      "name": "Clinical signs of deep vein thrombosis (DVT)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Yes": "yes",
+        "No": "no"
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "PE ruled out (0)",
+      "min": 0,
+      "max": 0,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Requires further testing (1)",
+      "min": 1,
+      "max": 1,
+      "color": "#FFC107"
+    }
+  ]
+}

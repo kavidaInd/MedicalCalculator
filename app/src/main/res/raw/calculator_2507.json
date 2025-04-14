@@ -1,0 +1,69 @@
+{
+  "id": 1038,
+  "title": "Muscle Recovery Time Estimator",
+  "category": 65,
+  "description": "## Muscle Recovery Time Estimator\n\nEstimates the time needed for muscle recovery based on workout intensity, muscle group size, age, and nutrition status.",
+  "formula": "24 + workout_intensity + muscle_group_size - if(age > 40, 4, 0) - nutrition_status",
+  "resultUnit": "hours",
+  "fields": [
+    {
+      "name": "Workout intensity",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Low": 0,
+        "Moderate": 12,
+        "High": 24
+      }
+    },
+    {
+      "name": "Muscle group size",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Small (e.g. biceps)": 0,
+        "Medium (e.g. chest)": 8,
+        "Large (e.g. legs)": 16
+      }
+    },
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Nutrition status",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Poor": 0,
+        "Average": 4,
+        "Good": 8
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Quick Recovery (<24 hrs)",
+      "min": 0,
+      "max": 23,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Recovery (24–48 hrs)",
+      "min": 24,
+      "max": 48,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Slow Recovery (>48 hrs)",
+      "min": 49,
+      "max": 100,
+      "color": "#F44336"
+    }
+  ]
+}

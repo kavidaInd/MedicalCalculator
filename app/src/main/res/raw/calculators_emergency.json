@@ -12,12 +12,6 @@
     "categoryId": "24"
   },
   {
-    "id": "2403",
-    "name": "ABG Analyzer",
-    "description": "Interpret arterial blood gas (ABG) values for clinical decision-making.",
-    "categoryId": "24"
-  },
-  {
     "id": "2404",
     "name": "Anion Gap Calculator",
     "description": "Calculate the anion gap to diagnose metabolic acidosis.",

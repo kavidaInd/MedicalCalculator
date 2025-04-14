@@ -1,0 +1,48 @@
+{
+  "id": 818,
+  "title": "INR (International Normalized Ratio) Calculator",
+  "category": 46,
+  "description": "## INR (International Normalized Ratio) Calculator\n\nINR is used to monitor patients on anticoagulant therapy like warfarin. It standardizes prothrombin time (PT) across different labs.\n\n### **Formula:**\nINR = (Patient PT / Mean Normal PT) ^ ISI\n\n> **ISI**: International Sensitivity Index",
+  "formula": "pow(patient_pt / mean_normal_pt, isi)",
+  "resultUnit": "INR",
+  "fields": [
+    {
+      "name": "Patient PT",
+      "type": "number",
+      "unit": ["seconds"],
+      "baseUnit": "seconds"
+    },
+    {
+      "name": "Mean Normal PT",
+      "type": "number",
+      "unit": ["seconds"],
+      "baseUnit": "seconds"
+    },
+    {
+      "name": "ISI (International Sensitivity Index)",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Below therapeutic range (<2.0)",
+      "min": 0,
+      "max": 1.99,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Therapeutic range (2.0–3.0)",
+      "min": 2.0,
+      "max": 3.0,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "High risk of bleeding (>3.0)",
+      "min": 3.01,
+      "max": 10,
+      "color": "#F44336"
+    }
+  ]
+}

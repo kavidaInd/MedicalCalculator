@@ -1,0 +1,75 @@
+{
+  "id": 926,
+  "title": "Glasgow Coma Scale (GCS) Calculator",
+  "category": 49,
+  "description": "## Glasgow Coma Scale (GCS) Calculator\n\nThe Glasgow Coma Scale (GCS) is used to assess a patient's level of consciousness after a brain injury. It evaluates three aspects of responsiveness: Eye Opening (E), Verbal Response (V), and Motor Response (M). Each category is scored separately, and the total score ranges from 3 (deep coma or death) to 15 (fully awake).",
+  "formula": "eye_opening__e_ + verbal_response__v_ + motor_response__m_",
+  "resultUnit": "GCS Score",
+  "fields": [
+    {
+      "name": "Eye Opening (E)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Spontaneous": 4,
+        "To speech": 3,
+        "To pain": 2,
+        "None": 1
+      }
+    },
+    {
+      "name": "Verbal Response (V)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Oriented": 5,
+        "Confused": 4,
+        "Inappropriate words": 3,
+        "Incomprehensible sounds": 2,
+        "None": 1
+      }
+    },
+    {
+      "name": "Motor Response (M)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Obeys commands": 6,
+        "Localizes pain": 5,
+        "Withdraws from pain": 4,
+        "Abnormal flexion (decorticate posturing)": 3,
+        "Abnormal extension (decerebrate posturing)": 2,
+        "None": 1
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal (13–15)",
+      "min": 13,
+      "max": 15,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Impairment (9–12)",
+      "min": 9,
+      "max": 12,
+      "color": "#FFEB3B"
+    },
+    {
+      "label": "Severe Impairment (3–8)",
+      "min": 3,
+      "max": 8,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Coma or Death (3)",
+      "min": 3,
+      "max": 3,
+      "color": "#F44336"
+    }
+  ]
+}

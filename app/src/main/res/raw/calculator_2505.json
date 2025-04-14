@@ -1,0 +1,90 @@
+{
+  "id": 1035,
+  "title": "Return to Play Calculator",
+  "category": 64,
+  "description": "## Return to Play Calculator\n\nHelps clinicians assess whether an athlete is ready to safely return to sport following an injury based on recovery metrics and risk evaluation.",
+  "formula": "pain_level + strength_recovery + range_of_motion + psychological_readiness + functional_testing",
+  "resultUnit": "Readiness Score",
+  "fields": [
+    {
+      "name": "Pain level",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No pain": 0,
+        "Mild pain": 1,
+        "Moderate pain": 2,
+        "Severe pain": 3
+      }
+    },
+    {
+      "name": "Strength recovery",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Full strength": 0,
+        "Slight weakness": 1,
+        "Moderate weakness": 2,
+        "Severe weakness": 3
+      }
+    },
+    {
+      "name": "Range of motion",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Full range": 0,
+        "Slightly limited": 1,
+        "Moderately limited": 2,
+        "Severely limited": 3
+      }
+    },
+    {
+      "name": "Psychological readiness",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Fully confident": 0,
+        "Somewhat confident": 1,
+        "Unsure": 2,
+        "Fearful": 3
+      }
+    },
+    {
+      "name": "Functional testing",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Passed all tests": 0,
+        "Minor deficits": 1,
+        "Moderate deficits": 2,
+        "Major deficits": 3
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Ready to return",
+      "min": 0,
+      "max": 3,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Caution advised",
+      "min": 4,
+      "max": 7,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Not ready",
+      "min": 8,
+      "max": 15,
+      "color": "#F44336"
+    }
+  ]
+}

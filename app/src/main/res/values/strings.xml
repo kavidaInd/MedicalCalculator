@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">NewsSho</string>
+    <string name="app_name">MedCal</string>
     <string name="first_onboarding_title">Get the latest news from reliable sources</string>
     <string name="second_onboarding_title">Get actual news from around the world</string>
     <string name="third_onboarding_title">Sport, politics, healthy, &amp; anything</string>
@@ -61,7 +61,6 @@
     <string name="empty_bookmarks_message">You don\'t have any bookmarks yet</string>
     <string name="delete_bookmarks_alert_dialog_title">Are you sure you want to delete your bookmarks?</string>
     <string name="unknown">Unknown</string>
-
     <string name="search_placeholder" translatable="false">Search calculators...</string>
     <string name="no_results" translatable="false">No results found.</string>
     <string name="no_description">No description available</string>

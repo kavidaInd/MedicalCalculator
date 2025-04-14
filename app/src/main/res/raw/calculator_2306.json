@@ -1,0 +1,42 @@
+{
+  "id": 1002,
+  "title": "Shock Index Calculator",
+  "category": 60,
+  "description": "## Shock Index Calculator\n\nThe Shock Index (SI) is a clinical tool used to assess the severity of shock in patients by calculating a ratio of heart rate to systolic blood pressure. A higher Shock Index indicates greater severity.",
+  "formula": "heart_rate / systolic_blood_pressure",
+  "resultUnit": "Shock Index",
+  "fields": [
+    {
+      "name": "Heart Rate",
+      "type": "number",
+      "unit": ["beats_per_min"],
+      "baseUnit": "beats_per_min"
+    },
+    {
+      "name": "Systolic Blood Pressure",
+      "type": "number",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal (SI < 0.7)",
+      "min": 0,
+      "max": 0.7,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Mild Shock (SI 0.7–1.0)",
+      "min": 0.7,
+      "max": 1.0,
+      "color": "#FFEB3B"
+    },
+    {
+      "label": "Severe Shock (SI > 1.0)",
+      "min": 1.0,
+      "max": 10,
+      "color": "#F44336"
+    }
+  ]
+}

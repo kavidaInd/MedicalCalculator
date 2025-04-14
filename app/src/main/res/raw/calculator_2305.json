@@ -1,0 +1,66 @@
+{
+  "id": 1001,
+  "title": "Ventilator Settings Calculator",
+  "category": 60,
+  "description": "## Ventilator Settings Calculator\n\nThis calculator is used to determine the optimal ventilator settings for patients in need of mechanical ventilation. It calculates the tidal volume, respiratory rate, inspiratory pressure, and other settings based on patient characteristics and clinical parameters.",
+  "formula": "tidal_volume * respiratory_rate * peep * fio2 * inspiratory_pressure * plateau_pressure",
+  "resultUnit": "Ventilator Settings Result",
+  "fields": [
+    {
+      "name": "Tidal Volume",
+      "type": "number",
+      "unit": ["mL"],
+      "baseUnit": "mL"
+    },
+    {
+      "name": "Respiratory Rate",
+      "type": "number",
+      "unit": ["breaths_per_min"],
+      "baseUnit": "breaths_per_min"
+    },
+    {
+      "name": "PEEP",
+      "type": "number",
+      "unit": ["cmH2O"],
+      "baseUnit": "cmH2O"
+    },
+    {
+      "name": "FiO2",
+      "type": "number",
+      "unit": ["percent"],
+      "baseUnit": "percent"
+    },
+    {
+      "name": "Inspiratory Pressure",
+      "type": "number",
+      "unit": ["cmH2O"],
+      "baseUnit": "cmH2O"
+    },
+    {
+      "name": "Plateau Pressure",
+      "type": "number",
+      "unit": ["cmH2O"],
+      "baseUnit": "cmH2O"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal Settings (Optimal)",
+      "min": 1,
+      "max": 4,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Suboptimal Settings (Review)",
+      "min": 5,
+      "max": 7,
+      "color": "#FFEB3B"
+    },
+    {
+      "label": "Critical Settings (Requires Immediate Adjustment)",
+      "min": 8,
+      "max": 10,
+      "color": "#F44336"
+    }
+  ]
+}

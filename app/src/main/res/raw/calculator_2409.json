@@ -1,0 +1,42 @@
+{
+  "id": 1020,
+  "title": "qSOFA Score Calculator",
+  "category": 62,
+  "description": "## qSOFA Score\n\nThe quick Sepsis-related Organ Failure Assessment (qSOFA) score is a simplified tool used to assess the likelihood of sepsis. It evaluates three clinical parameters to determine if a patient is at risk of developing sepsis or sepsis-related organ failure.\n\n### **The qSOFA criteria are:**\n1. **Respiratory rate** ≥ 22 breaths per minute\n2. **Altered mental status** (Glasgow Coma Scale < 15)\n3. **Systolic blood pressure** ≤ 100 mmHg\n\nIf a patient meets **2 or more** of these criteria, they are considered to be at higher risk for sepsis.",
+  "formula": "if(respiratory_rate >= 22 && gcs < 15 && systolic_bp <= 100, 2, 0)",
+  "resultUnit": "qSOFA Score",
+  "fields": [
+    {
+      "name": "Respiratory rate (breaths/min)",
+      "type": "number",
+      "unit": ["breaths_per_minute"],
+      "baseUnit": "breaths_per_minute"
+    },
+    {
+      "name": "Glasgow Coma Scale (GCS)",
+      "type": "number",
+      "unit": ["score"],
+      "baseUnit": "score"
+    },
+    {
+      "name": "Systolic blood pressure (mmHg)",
+      "type": "number",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "No risk (0)",
+      "min": 0,
+      "max": 0,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "High risk (2)",
+      "min": 2,
+      "max": 2,
+      "color": "#FF9800"
+    }
+  ]
+}

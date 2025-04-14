@@ -1,0 +1,85 @@
+{
+  "id": 1030,
+  "title": "APGAR Score Calculator",
+  "category": 63,
+  "description": "## APGAR Score\n\nThe APGAR score is a quick and simple method used to assess the health of a newborn baby immediately after birth. It is based on five criteria, each scored from 0 to 2, and the sum of these scores gives a total score from 0 to 10.\n\n### **Criteria for APGAR Score:**\n1. **Appearance (skin color):**\n   - 0 = Blue or pale\n   - 1 = Body pink, extremities blue\n   - 2 = Completely pink\n2. **Pulse (heart rate):**\n   - 0 = Absent\n   - 1 = Below 100 bpm\n   - 2 = Above 100 bpm\n3. **Grimace (reflex response):**\n   - 0 = No response\n   - 1 = Grimace (facial movement)\n   - 2 = Cry or active withdrawal\n4. **Activity (muscle tone):**\n   - 0 = Limp\n   - 1 = Some flexion of arms and legs\n   - 2 = Active motion\n5. **Respiration (breathing rate):**\n   - 0 = Absent\n   - 1 = Slow or irregular\n   - 2 = Good, crying\n\n### **Total Score Range:** 0–10\n\n> 🧾 A score of 7 or higher is generally considered normal. A score below 7 indicates that the baby may need medical assistance.",
+  "formula": "appearance__skin_color_ + pulse__heart_rate_ + grimace__reflex_response_ + activity__muscle tone_ + respiration__breathing_rate_",
+  "resultUnit": "APGAR Score",
+  "fields": [
+    {
+      "name": "Appearance (skin color)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Blue or pale": 0,
+        "Body pink, extremities blue": 1,
+        "Completely pink": 2
+      }
+    },
+    {
+      "name": "Pulse (heart rate)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Absent": 0,
+        "Below 100 bpm": 1,
+        "Above 100 bpm": 2
+      }
+    },
+    {
+      "name": "Grimace (reflex response)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No response": 0,
+        "Grimace (facial movement)": 1,
+        "Cry or active withdrawal": 2
+      }
+    },
+    {
+      "name": "Activity (muscle tone)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Limp": 0,
+        "Some flexion of arms and legs": 1,
+        "Active motion": 2
+      }
+    },
+    {
+      "name": "Respiration (breathing rate)",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Absent": 0,
+        "Slow or irregular": 1,
+        "Good, crying": 2
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal (7–10)",
+      "min": 7,
+      "max": 10,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Needs medical assistance (4–6)",
+      "min": 4,
+      "max": 6,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Critical (0–3)",
+      "min": 0,
+      "max": 3,
+      "color": "#F44336"
+    }
+  ]
+}

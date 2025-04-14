@@ -1,0 +1,59 @@
+{
+  "id": 1033,
+  "title": "Energy Expenditure Calculator",
+  "category": 63,
+  "description": "## Energy Expenditure Calculator\n\nThis tool estimates total daily energy expenditure (TDEE) using the Mifflin-St Jeor Equation, based on sex, weight, height, age, and activity level.\n\n### Mifflin-St Jeor Formula:\n- **Male**: 10 × weight (kg) + 6.25 × height (cm) − 5 × age + 5\n- **Female**: 10 × weight (kg) + 6.25 × height (cm) − 5 × age − 161\n\nTDEE is calculated as BMR × Activity Factor.",
+  "formula": "if(sex == 1, (10 * weight) + (6.25 * height) - (5 * age) + 5, (10 * weight) + (6.25 * height) - (5 * age) - 161) * activity_factor",
+  "resultUnit": "kcal/day",
+  "fields": [
+    {
+      "name": "Sex",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Male": 1,
+        "Female": 2
+      }
+    },
+    {
+      "name": "Weight",
+      "type": "number",
+      "unit": ["kg"],
+      "baseUnit": "kg"
+    },
+    {
+      "name": "Height",
+      "type": "number",
+      "unit": ["cm"],
+      "baseUnit": "cm"
+    },
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Activity factor",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Sedentary (little or no exercise)": 1.2,
+        "Lightly active (light exercise/sports 1-3 days/week)": 1.375,
+        "Moderately active (moderate exercise/sports 3-5 days/week)": 1.55,
+        "Very active (hard exercise/sports 6-7 days/week)": 1.725,
+        "Extra active (very hard exercise/physical job)": 1.9
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Estimated Energy Expenditure",
+      "min": 0,
+      "max": 10000,
+      "color": "#2196F3"
+    }
+  ]
+}

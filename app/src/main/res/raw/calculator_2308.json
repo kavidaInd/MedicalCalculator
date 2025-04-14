@@ -1,0 +1,30 @@
+{
+  "id": 1004,
+  "title": "Tidal Volume Calculator",
+  "category": 60,
+  "description": "## Tidal Volume Calculator\n\nThis calculator estimates the recommended tidal volume for mechanical ventilation based on the patient's ideal body weight (IBW). Tidal volume is typically set at 6–8 mL/kg of IBW.\n\n> 🫁 Helps guide lung-protective ventilation strategies in critical care.",
+  "formula": "ideal_body_weight * tidal_volume_per_kg",
+  "resultUnit": "mL",
+  "fields": [
+    {
+      "name": "Ideal Body Weight",
+      "type": "number",
+      "unit": ["kg"],
+      "baseUnit": "kg"
+    },
+    {
+      "name": "Tidal Volume per kg",
+      "type": "number",
+      "unit": ["mL/kg"],
+      "baseUnit": "mL/kg"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "May indicate lung-protective ventilation if 6–8 mL/kg IBW",
+      "min": 0,
+      "max": 10000,
+      "color": "#2196F3"
+    }
+  ]
+}

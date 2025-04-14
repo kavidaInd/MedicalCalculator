@@ -1,0 +1,48 @@
+{
+  "id": 819,
+  "title": "Serum Osmolality Calculator",
+  "category": 46,
+  "description": "## Serum Osmolality Calculator\n\nEstimates serum osmolality using concentrations of sodium, glucose, and blood urea nitrogen (BUN).\n\n### **Formula:**\nSerum Osmolality = 2 × Na + Glucose / 18 + BUN / 2.8\n\n> Used to assess fluid balance, detect toxins, and evaluate hyponatremia.",
+  "formula": "2 * sodium + glucose / 18 + blood_urea_nitrogen__bun_ / 2.8",
+  "resultUnit": "mOsm/kg",
+  "fields": [
+    {
+      "name": "Sodium",
+      "type": "number",
+      "unit": ["mmol/L"],
+      "baseUnit": "mmol/L"
+    },
+    {
+      "name": "Glucose",
+      "type": "number",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL"
+    },
+    {
+      "name": "Blood Urea Nitrogen (BUN)",
+      "type": "number",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Osmolality (<275 mOsm/kg)",
+      "min": 0,
+      "max": 274,
+      "color": "#2196F3"
+    },
+    {
+      "label": "Normal Osmolality (275–295 mOsm/kg)",
+      "min": 275,
+      "max": 295,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "High Osmolality (>295 mOsm/kg)",
+      "min": 296,
+      "max": 400,
+      "color": "#F44336"
+    }
+  ]
+}

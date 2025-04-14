@@ -1,0 +1,72 @@
+{
+  "id": 820,
+  "title": "Liver Function Test (LFT) Interpretation",
+  "category": 47,
+  "description": "## Liver Function Test (LFT) Interpretation\n\nLFTs assess liver function by measuring levels of enzymes, proteins, and bilirubin in the blood.\n\nThis tool provides an overview of liver status based on common LFT parameters.\n\n> Abnormal values may suggest hepatocellular injury, cholestasis, or impaired synthetic function.",
+  "formula": "if(alt__alanine_aminotransferase_ > 40 || ast__aspartate_aminotransferase_ > 40, 1, 0) + if(alkaline_phosphatase > 120, 1, 0) + if(total_bilirubin > 1.2, 1, 0) + if(albumin < 3.5, 1, 0) + if(inr__international_normalized_ratio_ > 1.2, 1, 0)",
+  "resultUnit": "Abnormal LFT Parameters",
+  "fields": [
+    {
+      "name": "ALT (Alanine Aminotransferase)",
+      "type": "number",
+      "unit": ["U/L"],
+      "baseUnit": "U/L"
+    },
+    {
+      "name": "AST (Aspartate Aminotransferase)",
+      "type": "number",
+      "unit": ["U/L"],
+      "baseUnit": "U/L"
+    },
+    {
+      "name": "Alkaline Phosphatase",
+      "type": "number",
+      "unit": ["U/L"],
+      "baseUnit": "U/L"
+    },
+    {
+      "name": "Total Bilirubin",
+      "type": "number",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL"
+    },
+    {
+      "name": "Albumin",
+      "type": "number",
+      "unit": ["g/dL"],
+      "baseUnit": "g/dL"
+    },
+    {
+      "name": "INR (International Normalized Ratio)",
+      "type": "number",
+      "unit": ["ratio"],
+      "baseUnit": "ratio"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal LFTs",
+      "min": 0,
+      "max": 0,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Mild abnormalities (1–2 parameters abnormal)",
+      "min": 1,
+      "max": 2,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Moderate abnormalities (3–4 parameters abnormal)",
+      "min": 3,
+      "max": 4,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Severe abnormalities (5+ parameters abnormal)",
+      "min": 5,
+      "max": 6,
+      "color": "#F44336"
+    }
+  ]
+}

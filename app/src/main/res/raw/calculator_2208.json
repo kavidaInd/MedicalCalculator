@@ -1,0 +1,64 @@
+{
+  "id": 821,
+  "title": "Creatinine Clearance Calculator",
+  "category": 47,
+  "description": "## Creatinine Clearance (CrCl) Calculator\n\nEstimates creatinine clearance using the **Cockcroft-Gault equation**, helping to assess renal function and guide drug dosing.\n\n> ⚠️ Always interpret with clinical context, especially in elderly, malnourished, or edematous patients.",
+  "formula": "if(sex == 2, ((140 - age) * weight) / (72 * serum_creatinine) * 0.85, ((140 - age) * weight) / (72 * serum_creatinine))",
+  "resultUnit": "mL/min",
+  "fields": [
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Weight",
+      "type": "number",
+      "unit": ["kg"],
+      "baseUnit": "kg"
+    },
+    {
+      "name": "Serum Creatinine",
+      "type": "number",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL"
+    },
+    {
+      "name": "Sex",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "Male": 1,
+        "Female": 2
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Normal kidney function (>90 mL/min)",
+      "min": 90,
+      "max": 10000,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Mild impairment (60–89 mL/min)",
+      "min": 60,
+      "max": 89,
+      "color": "#FFC107"
+    },
+    {
+      "label": "Moderate impairment (30–59 mL/min)",
+      "min": 30,
+      "max": 59,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Severe impairment (<30 mL/min)",
+      "min": 0,
+      "max": 29,
+      "color": "#F44336"
+    }
+  ]
+}

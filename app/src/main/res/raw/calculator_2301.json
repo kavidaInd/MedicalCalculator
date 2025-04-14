@@ -1,0 +1,124 @@
+{
+  "id": 824,
+  "title": "APACHE II Score Calculator",
+  "category": 48,
+  "description": "## APACHE II Score Calculator\n\nThe APACHE II score is used to assess the severity of disease in critically ill patients. It includes an evaluation of the patient's acute physiology, age, and chronic health status to estimate the risk of mortality in an ICU setting.\n\n### Parameters include:\n- Acute physiology (such as temperature, heart rate, systolic blood pressure, etc.)\n- Age\n- Chronic health conditions (e.g., chronic liver disease, immunocompromised state, etc.)",
+  "formula": "round( (temperature + heart_rate + systolic_blood_pressure + respiratory_rate + paO2 + ph + sodium + potassium + creatinine + hematocrit + white_cell_count + glasgow_coma_scale__gcg_ + age + chronic_health_status), 0 )",
+  "resultUnit": "APACHE II Score",
+  "fields": [
+    {
+      "name": "Temperature",
+      "type": "number",
+      "unit": ["°C"],
+      "baseUnit": "°C"
+    },
+    {
+      "name": "Heart Rate",
+      "type": "number",
+      "unit": ["beats/min"],
+      "baseUnit": "beats/min"
+    },
+    {
+      "name": "Systolic Blood Pressure",
+      "type": "number",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg"
+    },
+    {
+      "name": "Respiratory Rate",
+      "type": "number",
+      "unit": ["breaths/min"],
+      "baseUnit": "breaths/min"
+    },
+    {
+      "name": "PaO2",
+      "type": "number",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg"
+    },
+    {
+      "name": "pH",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    },
+    {
+      "name": "Sodium",
+      "type": "number",
+      "unit": ["mmol/L"],
+      "baseUnit": "mmol/L"
+    },
+    {
+      "name": "Potassium",
+      "type": "number",
+      "unit": ["mmol/L"],
+      "baseUnit": "mmol/L"
+    },
+    {
+      "name": "Creatinine",
+      "type": "number",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL"
+    },
+    {
+      "name": "Hematocrit",
+      "type": "number",
+      "unit": ["%"],
+      "baseUnit": "%"
+    },
+    {
+      "name": "White Cell Count",
+      "type": "number",
+      "unit": ["cells/mm³"],
+      "baseUnit": "cells/mm³"
+    },
+    {
+      "name": "Glasgow Coma Scale (GCS)",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    },
+    {
+      "name": "Age",
+      "type": "number",
+      "unit": ["years"],
+      "baseUnit": "years"
+    },
+    {
+      "name": "Chronic Health Status",
+      "type": "select",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit",
+      "optionsValue": {
+        "No chronic disease": 0,
+        "Chronic disease present": 1
+      }
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Mild Risk (0–10)",
+      "min": 0,
+      "max": 10,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Risk (11–20)",
+      "min": 11,
+      "max": 20,
+      "color": "#FFEB3B"
+    },
+    {
+      "label": "High Risk (21–30)",
+      "min": 21,
+      "max": 30,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Very High Risk (31+)",
+      "min": 31,
+      "max": 99,
+      "color": "#F44336"
+    }
+  ]
+}

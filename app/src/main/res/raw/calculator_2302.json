@@ -1,0 +1,72 @@
+{
+  "id": 825,
+  "title": "SOFA Score Calculator",
+  "category": 48,
+  "description": "## SOFA Score Calculator\n\nThe SOFA (Sequential Organ Failure Assessment) score is used to assess and track organ function or failure in critically ill patients. It evaluates six different organ systems: respiratory, coagulation, liver, cardiovascular, renal, and neurological.\n\nThe score helps in assessing the severity of organ failure and can be used to estimate mortality in intensive care unit (ICU) patients.",
+  "formula": "round((paO2_fiO2_ratio + platelet_count + bilirubin + mean_arterial_pressure__map_ + creatinine + glasgow_coma_scale__gcs_), 0)",
+  "resultUnit": "SOFA Score",
+  "fields": [
+    {
+      "name": "PaO2/FiO2 Ratio",
+      "type": "number",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg"
+    },
+    {
+      "name": "Platelet Count",
+      "type": "number",
+      "unit": ["cells/mm³"],
+      "baseUnit": "cells/mm³"
+    },
+    {
+      "name": "Bilirubin",
+      "type": "number",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL"
+    },
+    {
+      "name": "Mean Arterial Pressure (MAP)",
+      "type": "number",
+      "unit": ["mmHg"],
+      "baseUnit": "mmHg"
+    },
+    {
+      "name": "Creatinine",
+      "type": "number",
+      "unit": ["mg/dL"],
+      "baseUnit": "mg/dL"
+    },
+    {
+      "name": "Glasgow Coma Scale (GCS)",
+      "type": "number",
+      "unit": ["no_unit"],
+      "baseUnit": "no_unit"
+    }
+  ],
+  "interpretations": [
+    {
+      "label": "Low Risk (0–6)",
+      "min": 0,
+      "max": 6,
+      "color": "#4CAF50"
+    },
+    {
+      "label": "Moderate Risk (7–12)",
+      "min": 7,
+      "max": 12,
+      "color": "#FFEB3B"
+    },
+    {
+      "label": "High Risk (13–18)",
+      "min": 13,
+      "max": 18,
+      "color": "#FF9800"
+    },
+    {
+      "label": "Very High Risk (19+)",
+      "min": 19,
+      "max": 99,
+      "color": "#F44336"
+    }
+  ]
+}
