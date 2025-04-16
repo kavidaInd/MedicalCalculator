@@ -24,7 +24,19 @@ class SignInViewModel @Inject constructor(
         _uiState.update { state ->
             state.copy(
                 isLoggedIn = result.userData != null,
+                isGuest = false,
                 errorMessage = result.error,
+                isLoading = false
+            )
+        }
+    }
+
+    fun signInAsGuest() {
+        _uiState.update {
+            it.copy(
+                isLoggedIn = true,
+                isGuest = true,
+                errorMessage = null,
                 isLoading = false
             )
         }

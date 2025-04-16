@@ -19,8 +19,8 @@ android {
         applicationId = "com.vikasbhardwaj.medicalcalculator"
         minSdk = 24
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -32,18 +32,18 @@ android {
         }
 
         buildConfigField("String", "NEWS_BASE_URL", properties.getProperty("NEWS_BASE_URL", "http://10.0.2.2/wordpress/wp-json/calculator/v1/").quote())
-        signingConfig = signingConfigs.getByName("debug")
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true // Enable ProGuard for release builds
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
@@ -62,6 +62,9 @@ android {
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
+            excludes += "/META-INF/DEPENDENCIES"
+            excludes += "/META-INF/LICENSE"
+            excludes += "/META-INF/NOTICE"
         }
     }
     dependenciesInfo {
@@ -153,8 +156,6 @@ dependencies {
 
     implementation(libs.timber)
     debugImplementation(libs.leakcanary.android)
-//    implementation(libs.billing.ktx)
 }
 
-// Utility function to quote strings for BuildConfig
 fun String.quote() = "\"$this\""

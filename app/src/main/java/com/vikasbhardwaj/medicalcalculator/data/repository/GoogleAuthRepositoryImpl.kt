@@ -1,7 +1,6 @@
 package com.vikasbhardwaj.medicalcalculator.data.repository
 
 import android.content.Context
-import android.util.Log
 import androidx.credentials.ClearCredentialStateRequest
 import androidx.credentials.CredentialManager
 import androidx.credentials.GetCredentialRequest
@@ -137,5 +136,23 @@ class GoogleAuthRepositoryImpl @Inject constructor(
             name = displayName,
             imageUrl = photoUrl?.toString()
         )
+    }
+
+    override suspend fun signInAnonymously(): SignInResult {
+        return try {
+            val result = auth.signInAnonymously().await()
+            SignInResult(
+                userData = result.user?.let { user ->
+                    UserData(
+                        id = user.uid,
+                        name = "Guest",
+                        imageUrl = null
+                    )
+                },
+                error = null
+            )
+        } catch (e: Exception) {
+            SignInResult(userData = null, error = e.message)
+        }
     }
 }

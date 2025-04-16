@@ -191,7 +191,13 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
 
                 SignInScreen(
                     uiState = uiState,
-                    onSignInClick = { signInViewModel.signInWithGoogle(activity) }
+                    onSignInClick = { signInViewModel.signInWithGoogle(activity) },
+                    onGuestClick = {
+                        signInViewModel.signInAsGuest()
+                        navController.navigate(Screens.Categories.route) {
+                            popUpTo(navController.graph.findStartDestination().id) { inclusive = true }
+                        }
+                    }
                 )
             }
 

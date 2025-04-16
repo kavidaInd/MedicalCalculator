@@ -16,6 +16,7 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -36,9 +37,9 @@ import com.vikasbhardwaj.medicalcalculator.presentation.ui.theme.MedCalTheme
 @Composable
 fun SignInScreen(
     uiState: SignInUiState,
-    onSignInClick: () -> Unit
+    onSignInClick: () -> Unit,
+    onGuestClick: () -> Unit
 ) {
-
     val snackbarHostState = remember { SnackbarHostState() }
 
     LaunchedEffect(key1 = uiState.errorMessage) {
@@ -58,16 +59,19 @@ fun SignInScreen(
         SignInContent(
             uiState = uiState,
             onSignInClick = onSignInClick,
+            onGuestClick = onGuestClick,
             modifier = Modifier.padding(innerPadding)
         )
     }
 }
+
 
 @Composable
 fun SignInContent(
     uiState: SignInUiState,
     modifier: Modifier = Modifier,
     onSignInClick: () -> Unit,
+    onGuestClick: () -> Unit = {},
 ) {
     Box(
         modifier = modifier
@@ -102,15 +106,31 @@ fun SignInContent(
                 color = MaterialTheme.colorScheme.secondary
             )
         }
-        GoogleSignInButton(
-            isLoading = uiState.isLoading,
-            onSignInClick = onSignInClick,
+
+        Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(bottom = 40.dp)
-        )
+                .padding(bottom = 24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            GoogleSignInButton(
+                isLoading = uiState.isLoading,
+                onSignInClick = onSignInClick,
+                modifier = Modifier
+                    .padding(bottom = 8.dp)
+            )
+            TextButton(onClick = onGuestClick) {
+                Text(
+                    text = "Continue as Guest",
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                )
+            }
+        }
     }
 }
+
 
 @Preview(apiLevel = 33, showBackground = true)
 @Composable
@@ -118,7 +138,8 @@ fun SignInScreenPreview() {
     MedCalTheme {
         SignInScreen(
             uiState = SignInUiState(),
-            onSignInClick = {}
+            onSignInClick = {},
+            onGuestClick = {}
         )
     }
 }

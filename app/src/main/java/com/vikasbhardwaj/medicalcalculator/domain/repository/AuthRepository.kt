@@ -42,4 +42,7 @@ interface AuthRepository {
      * Deletes the current user's account.
      */
     suspend fun deleteAccount()
+
+    suspend fun signInAnonymously(): SignInResult
+
 }

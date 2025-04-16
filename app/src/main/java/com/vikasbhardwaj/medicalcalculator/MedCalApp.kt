@@ -4,7 +4,6 @@ import android.app.Application
 import com.google.firebase.FirebaseApp
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import dagger.hilt.android.HiltAndroidApp
-import leakcanary.LeakCanary
 import timber.log.Timber
 import java.io.IOException
 
@@ -31,9 +30,9 @@ class MedCalApp : Application() {
         }
 
         // Initialize LeakCanary for non-release builds
-        if (BuildConfig.DEBUG) {
-            LeakCanary.config = LeakCanary.config.run { copy(dumpHeap = true) }
-        }
+//        if (BuildConfig.DEBUG) {
+//            LeakCanary.config = LeakCanary.config.run { copy(dumpHeap = true) }
+//        }
     }
 }
 
