@@ -19,16 +19,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.vikasbhardwaj.medicalcalculator.data.local.entity.CalculatorEntity
 
+import androidx.compose.foundation.clickable
+
 @Composable
 fun CalculatorListItem(
     calculator: CalculatorEntity,
     isBookmarked: Boolean,
-    onBookmarkClick: (CalculatorEntity) -> Unit
+    onBookmarkClick: (CalculatorEntity) -> Unit,
+    onItemClick: (CalculatorEntity) -> Unit
 ) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp),
+            .padding(8.dp)
+            .clickable { onItemClick(calculator) }, // ✅ Make card clickable
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
         Row(

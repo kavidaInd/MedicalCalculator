@@ -259,7 +259,7 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
             }
 
             composable(Screens.Bookmark.route) {
-                BookmarkScreen()
+                BookmarkScreen(navController = navController)
             }
         }
     }

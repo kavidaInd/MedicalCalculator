@@ -2,7 +2,7 @@
   "id": 1006,
   "title": "VAS Pain Score",
   "category": 10,
-  "description": "## Visual Analog Scale (VAS) for Pain\n\nThe VAS Pain Score is a simple, widely-used tool for assessing a patient's level of pain. Patients are asked to rate their pain intensity on a scale from **0 (no pain)** to **10 (worst imaginable pain)**. The score helps in monitoring pain progression and evaluating treatment effectiveness.\n\nThis tool is subjective and relies on patient self-reporting. It is often presented as a 10 cm line on paper, but digital versions use numerical input.\n\n### Interpretation:\n- **0**: No pain\n- **1–3**: Mild pain\n- **4–6**: Moderate pain\n- **7–10**: Severe pain",
+  "description": "## Visual Analog Scale (VAS) for Pain\n\nThe **Visual Analog Scale (VAS)** is a widely used, **subjective tool** for assessing a patient’s pain intensity. Patients are asked to rate their current pain on a scale from **0 (no pain)** to **10 (worst imaginable pain)**.\n\nThis tool is simple, effective, and commonly used in both clinical and research settings to:\n- Track pain progression over time\n- Evaluate treatment effectiveness\n\nWhile traditionally a 10 cm horizontal line is used on paper, **digital implementations** accept numerical input.\n\n---\n\n### 📊 Interpretation of Scores\n| **VAS Score** | **Interpretation**     |\n|---------------|------------------------|\n| 0             | No pain                |\n| 1–3           | Mild pain              |\n| 4–6           | Moderate pain          |\n| 7–10          | Severe pain            |\n\n---\n\n> 📌 **Note**: VAS is a self-reported measure, and should be interpreted within the clinical context.",
   "formula": "pain_score",
   "resultUnit": "VAS Score (0–10)",
   "fields": [

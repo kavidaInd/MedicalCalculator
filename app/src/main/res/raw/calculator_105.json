@@ -4,6 +4,7 @@
   "category": 1,
   "formula": "(systolic_bp + 2 * diastolic_bp) / 3",
   "resultUnit": "mmHg",
+  "description": "## 🩺 Mean Arterial Pressure (MAP) Calculator\n\n**Mean Arterial Pressure (MAP)** is the average blood pressure in a person's arteries during a single cardiac cycle.\n\n### 🧮 Formula\n```MAP = (Systolic BP + 2 × Diastolic BP) / 3```\n- **Systolic BP**: Pressure during heart contraction\n- **Diastolic BP**: Pressure during heart relaxation\n\n### 🎯 Normal Range\n- **70 to 100 mmHg** is considered optimal for adequate organ perfusion.\n\n### ⚠️ Clinical Significance\n- **< 70 mmHg** → May indicate insufficient perfusion to vital organs (e.g., in shock states).\n- **> 100 mmHg** → May suggest hypertension or elevated cardiovascular risk.\n\n> 📌 MAP is commonly used in ICU settings, anesthesia, and critical care to guide therapeutic decisions.",
   "fields": [
     {
       "name": "Systolic BP",
@@ -37,6 +38,5 @@
       "max": 200,
       "color": "#FFA07A"
     }
-  ],
-  "description": "The Mean Arterial Pressure (MAP) represents the average blood pressure in a person's arteries during one cardiac cycle.\n\nIt is calculated using the formula:\n\nMAP = (Systolic BP + 2 × Diastolic BP) / 3\n\nMAP is an important indicator of perfusion pressure in organs. Normal values typically range between **70 to 100 mmHg**. A MAP below 70 mmHg may indicate inadequate blood flow, while a MAP above 100 mmHg can suggest hypertension or other cardiovascular concerns."
+  ]
 }

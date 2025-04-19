@@ -3,6 +3,7 @@
   "title": "Cardiac Output Calculator",
   "category": 1,
   "formula": "heart_rate * stroke_volume",
+  "description": "## 🫀 Cardiac Output Calculator\n\n**Cardiac Output (CO)** is the volume of blood the heart pumps per minute. It is an essential metric for assessing cardiovascular efficiency and function.\n\n### 🧮 Formula\n```CO = Heart Rate × Stroke Volume```\n- **Heart Rate (HR)**: Beats per minute (bpm)\n- **Stroke Volume (SV)**: Blood ejected from the left ventricle per beat (mL)\n\n> 🔁 The result is expressed in **liters per minute (L/min)**.\n\n### 📊 Interpretation\n- 🟩 **Normal:** 4.0 – 8.0 L/min  \n- 🩷 **Low:** < 4.0 L/min → May suggest heart failure, hypovolemia, or cardiogenic shock  \n- 🟨 **High:** > 8.0 L/min → May be due to hyperthyroidism, fever, anemia, or sepsis\n\n### 🏥 Clinical Relevance\nCardiac output is a critical parameter in:\n- ICU and emergency care\n- Heart failure monitoring\n- Volume status assessment\n\n> 📌 Monitoring CO helps guide fluid management, inotrope use, and hemodynamic support.",
   "resultUnit": "L/min",
   "fields": [
     {
@@ -37,6 +38,5 @@
       "max": 20.0,
       "color": "#FFD700"
     }
-  ],
-  "description": "## Cardiac Output Calculation\n\nCardiac output (CO) is the amount of blood the heart pumps through the circulatory system in a minute. It is calculated using the following formula:\n\n```CO = Heart Rate (bpm) * Stroke Volume (mL)```\n- **Heart Rate (HR)**: Number of heartbeats per minute.\n- **Stroke Volume (SV)**: The amount of blood pumped out of the left ventricle with each beat.\n\n### Interpretation:\n- **Normal Cardiac Output:** Typically ranges from **4.0 to 8.0 L/min** in adults.\n- **Low Cardiac Output:** May indicate heart failure, hypovolemia, or cardiogenic shock.\n- **High Cardiac Output:** Could be due to hyperthyroidism, fever, or sepsis.\n\n### Clinical Use:\nCardiac output is a critical measurement in assessing a patient's cardiovascular health. Regular monitoring is essential in patients with cardiac disease or during intensive care."
+  ]
 }

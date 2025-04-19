@@ -37,16 +37,16 @@ class BookmarkViewModel @Inject constructor(
      */
     private fun loadBookmarks() {
         viewModelScope.launch {
-            _isLoading.value = true // Start loading
+            _isLoading.value = true
             try {
                 repository.getBookmarks().collectLatest { bookmarkList ->
                     _bookmarks.value = bookmarkList
+                    _isLoading.value = false
                 }
             } catch (e: Exception) {
                 Timber.e(e, "Error loading bookmarks")
                 _errorMessage.value = "Failed to load bookmarks. Please try again."
-            } finally {
-                _isLoading.value = false // End loading
+                _isLoading.value = false
             }
         }
     }

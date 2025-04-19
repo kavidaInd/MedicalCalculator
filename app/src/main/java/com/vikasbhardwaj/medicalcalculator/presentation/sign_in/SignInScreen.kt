@@ -86,7 +86,7 @@ fun SignInContent(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Image(
-                painter = painterResource(id = R.drawable.news_icon),
+                painter = painterResource(id = R.drawable.ic_launcher),
                 contentDescription = stringResource(id = R.string.news_icon),
                 modifier = Modifier.size(230.dp)
             )

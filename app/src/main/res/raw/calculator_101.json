@@ -2,7 +2,7 @@
   "id": 101,
   "title": "BMI Calculator",
   "category": 1,
-  "description": "Calculate your Body Mass Index (BMI).",
+  "description": "## Body Mass Index (BMI) Calculator\n\nThis calculator estimates your **Body Mass Index (BMI)** using your height and weight. BMI is a widely used indicator to classify underweight, normal weight, overweight, and obesity in adults.\n\n### Formula:\nBMI = weight / (height²)  \n*Note: Height must be in meters for the formula.*\n\n### Interpretation:\n- **< 18.5**: Underweight\n- **18.5 – 24.9**: Normal weight\n- **25 – 29.9**: Overweight\n- **≥ 30**: Obese\n\n### References:\n- World Health Organization. [BMI Classification](https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight)\n- Centers for Disease Control and Prevention. [About Adult BMI](https://www.cdc.gov/healthyweight/assessing/bmi/adult_bmi/index.html)",
   "formula": "weight / (height ^ 2)",
   "resultUnit": "kg/m2",
   "fields": [

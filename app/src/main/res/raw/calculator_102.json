@@ -2,7 +2,7 @@
   "id": 102,
   "title": "BMR Calculator",
   "category": 1,
-  "description": "Calculate your Basal Metabolic Rate (BMR).",
+  "description": "## Basal Metabolic Rate (BMR) Calculator\n\nThis calculator estimates your **Basal Metabolic Rate (BMR)**—the number of calories your body burns at rest to maintain vital functions like breathing, circulation, and cell production. It's a key component in determining daily energy needs and tailoring dietary or fitness goals.\n\n### Formula Used:\n**Mifflin-St Jeor Equation**\n- **Men:** BMR = 10 × weight (kg) + 6.25 × height (cm) − 5 × age (years) + 5  \n- **Women:** BMR = 10 × weight (kg) + 6.25 × height (cm) − 5 × age (years) − 161\n\n### Use Case:\nBMR is used as a baseline to calculate **Total Daily Energy Expenditure (TDEE)** by multiplying with an activity factor.\n\n### References:\n- Mifflin MD, St Jeor ST, et al. *A new predictive equation for resting energy expenditure in healthy individuals.* Am J Clin Nutr. 1990;51(2):241–247.",
   "formula": "if (gender == 'male') then (10 * weight + 6.25 * height - 5 * age + 5) else (10 * weight + 6.25 * height - 5 * age - 161)",
   "resultUnit": "kcal/day",
   "fields": [

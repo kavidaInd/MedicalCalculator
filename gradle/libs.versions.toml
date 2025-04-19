@@ -1,17 +1,19 @@
 [versions]
+accompanistNavigationAnimation = "0.36.0"
+accompanistNavigationAnimationVersion = "0.36.0"
 activityCompose = "1.10.1"
 billingKtx = "7.1.1"
 coilCompose = "2.7.0"
-composeBom = "2025.03.00"
+composeBom = "2025.04.00"
 composeMarkdown = "0.5.7"
 converterMoshi = "2.11.0"
-coreKtx = "1.15.0"
+coreKtx = "1.16.0"
 coreSplashscreen = "1.1.0-rc01"
 credentials = "1.5.0"
-datastorePreferences = "1.1.3"
+datastorePreferences = "1.1.4"
 espressoCore = "3.6.1"
 firebaseAuthKtx = "23.2.0"
-firebaseFirestore = "25.1.2"
+firebaseFirestore = "25.1.3"
 googleid = "1.1.1"
 gson = "2.12.1"
 hiltAndroid = "2.55"
@@ -28,6 +30,7 @@ lottieCompose = "6.6.2"
 materialIconsExtendedAndroid = "1.7.8"
 mathparserOrgMxparserVersion = "6.1.0"
 moshiKotlin = "1.15.2"
+navigationAnimation = "2.7.7"
 navigationCompose = "2.8.9"
 pagingCompose = "3.3.6"
 playServicesAuth = "21.3.0"
@@ -35,21 +38,25 @@ retrofit = "2.11.0"
 androidGradlePlugin = "8.8.2"
 kotlin = "2.1.10"
 googleServices = "4.4.2"
-roomCompiler = "2.6.1"
-roomKtx = "2.6.1"
-roomRuntimeVersion = "2.6.1"
+roomCompiler = "2.7.0"
+roomKtx = "2.7.0"
+roomRuntimeVersion = "2.7.0"
 timber = "5.0.1"
 workRuntimeKtx = "2.10.0"
 ksp = "2.1.10-1.0.30"
 crashanalytics = "3.0.3"
-firebaseCrashlyticsKtx = "19.4.1"
-firebaseAnalyticsKtx = "22.3.0"
-firebasePerformanceKtx = "21.0.4"
+firebaseCrashlyticsKtx = "19.4.2"
+firebaseAnalyticsKtx = "22.4.0"
+firebasePerformanceKtx = "21.0.5"
 perf = "1.4.2"
 compose = "2.1.10"
-
+material3 = "1.3.2"
+ui-tooling ="1.7.8"
+ui="1.7.8"
+foundation="1.7.8"
 
 [libraries]
+accompanist-navigation-animation = { module = "com.google.accompanist:accompanist-navigation-animation", version.ref = "accompanistNavigationAnimation" }
 androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }
@@ -62,15 +69,17 @@ androidx-hilt-compiler = { module = "androidx.hilt:hilt-compiler", version.ref =
 androidx-junit = { module = "androidx.test.ext:junit", version.ref = "junitVersion" }
 androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
 androidx-material-icons-extended-android = { module = "androidx.compose.material:material-icons-extended-android", version.ref = "materialIconsExtendedAndroid" }
-androidx-material3 = { module = "androidx.compose.material3:material3" }
+androidx-material3 = { module = "androidx.compose.material3:material3", version.ref ="material3" }
+androidx-navigation-animation = { module = "androidx.navigation:navigation-animation", version.ref = "navigationAnimation" }
 androidx-navigation-compose = { module = "androidx.navigation:navigation-compose", version.ref = "navigationCompose" }
 androidx-paging-compose = { module = "androidx.paging:paging-compose", version.ref = "pagingCompose" }
 androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "roomCompiler" }
-androidx-ui = { module = "androidx.compose.ui:ui" }
+androidx-ui = { module = "androidx.compose.ui:ui", version.ref="ui" }
 androidx-ui-graphics = { module = "androidx.compose.ui:ui-graphics" }
+androidx-ui-foundation = { module = "androidx.compose.foundation:foundation", version.ref="foundation" }
 androidx-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
 androidx-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
-androidx-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
+androidx-ui-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref="ui-tooling" }
 androidx-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
 androidx-work-runtime-ktx = { module = "androidx.work:work-runtime-ktx", version.ref = "workRuntimeKtx" }
 billing-ktx = { module = "com.android.billingclient:billing-ktx", version.ref = "billingKtx" }

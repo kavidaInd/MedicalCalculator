@@ -19,8 +19,8 @@ android {
         applicationId = "com.vikasbhardwaj.medicalcalculator"
         minSdk = 24
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 5
+        versionName = "5.1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -31,12 +31,22 @@ android {
             load(project.rootProject.file("local.properties").inputStream())
         }
 
-        buildConfigField("String", "NEWS_BASE_URL", properties.getProperty("NEWS_BASE_URL", "http://10.0.2.2/wordpress/wp-json/calculator/v1/").quote())
+        buildConfigField(
+            "String",
+            "NEWS_BASE_URL",
+            properties.getProperty("NEWS_BASE_URL", "http://10.0.2.2/wordpress/wp-json/calculator/v1/").quote()
+        )
     }
 
     buildTypes {
         release {
             isMinifyEnabled = true // Enable ProGuard for release builds
+
+            // 🔧 Add this block for native debug symbols
+            ndk {
+                debugSymbolLevel = "FULL"
+            }
+
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -48,17 +58,21 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+
     kotlinOptions {
         jvmTarget = "17"
     }
+
     buildFeatures {
         compose = true
         buildConfig = true
         viewBinding = true
     }
+
     composeOptions {
         kotlinCompilerExtensionVersion = libs.versions.compose.get() // Fetch from BOM
     }
+
     packaging {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
@@ -67,10 +81,12 @@ android {
             excludes += "/META-INF/NOTICE"
         }
     }
+
     dependenciesInfo {
         includeInApk = true
         includeInBundle = true
     }
+
     buildToolsVersion = "35.0.0"
 }
 
@@ -101,6 +117,7 @@ dependencies {
     implementation(libs.gson)
 
     implementation(libs.accompanist.navigation.animation)
+
     // Hilt
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)

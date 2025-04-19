@@ -16,9 +16,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavController
 
 @Composable
-fun BookmarkScreen(viewModel: BookmarkViewModel = hiltViewModel()) {
+fun BookmarkScreen(
+    viewModel: BookmarkViewModel = hiltViewModel(),
+    navController: NavController // ✅ Add this
+) {
     val bookmarks by viewModel.bookmarks.collectAsState(emptyList())
     val isLoading by viewModel.isLoading.collectAsState(false) // Example for loading state
     val errorMessage by viewModel.errorMessage.collectAsState(null) // Example for error state
@@ -62,7 +66,10 @@ fun BookmarkScreen(viewModel: BookmarkViewModel = hiltViewModel()) {
                         CalculatorListItem(
                             calculator = bookmark.toCalculator(),
                             isBookmarked = true,
-                            onBookmarkClick = { viewModel.toggleBookmark(bookmark) }
+                            onBookmarkClick = { viewModel.toggleBookmark(bookmark) },
+                            onItemClick = {
+                                navController.navigate("calculator_detail_screen/${bookmark.calculatorId}")
+                            }
                         )
                     }
                 }
