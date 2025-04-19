@@ -9,15 +9,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Interpretation
-import com.vikasbhardwaj.medicalcalculator.presentation.util.parseColor
 
 @Composable
 fun ResultCard(result: String, interpretation: Interpretation?) {
-    val resolvedColor = runCatching { parseColor(interpretation?.color.orEmpty()) }.getOrNull()
-    val cardColor = resolvedColor
-        ?: if (interpretation == null) MaterialTheme.colorScheme.surfaceVariant
-        else MaterialTheme.colorScheme.primaryContainer
-    val textColor = MaterialTheme.colorScheme.onPrimaryContainer
+    val cardColor = MaterialTheme.colorScheme.surfaceVariant
+    val textColor = MaterialTheme.colorScheme.onSurfaceVariant
 
     Card(
         modifier = Modifier
@@ -61,11 +57,8 @@ fun ResultCard(result: String, interpretation: Interpretation?) {
                     fontWeight = FontWeight.Medium,
                     fontSize = 16.sp
                 ),
-                color = interpretation?.let { textColor }
-                    ?: MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .align(Alignment.CenterHorizontally),
+                color = textColor,
+                modifier = Modifier.align(Alignment.CenterHorizontally)
             )
         }
     }

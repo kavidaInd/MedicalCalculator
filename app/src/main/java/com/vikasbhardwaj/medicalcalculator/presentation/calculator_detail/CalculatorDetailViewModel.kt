@@ -153,8 +153,10 @@ class CalculatorDetailViewModel @Inject constructor(
         }
 
         Timber.d("Calculator state initialized with default inputs: $defaultInputs")
-    }
 
+        observeBookmarkStatus(calculatorDetail.id)
+
+    }
 
     private fun handleError(error: DataError) {
         _uiState.update {
@@ -324,6 +326,7 @@ class CalculatorDetailViewModel @Inject constructor(
     }
 
     private fun observeBookmarkStatus(calculatorId: String) {
+        Timber.d("Observing bookmark status for calculatorId: $calculatorId")
         viewModelScope.launch {
             bookmarkRepository.isBookmarkedFlow(calculatorId).collect { isBookmarked ->
                 _uiState.update { it.copy(isBookmarked = isBookmarked) }

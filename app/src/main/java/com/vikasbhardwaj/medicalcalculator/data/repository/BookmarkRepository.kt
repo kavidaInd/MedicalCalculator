@@ -10,14 +10,14 @@ import javax.inject.Inject
 class BookmarkRepository @Inject constructor(private val bookmarkDao: BookmarkDao) {
 
     fun isBookmarkedFlow(calculatorId: String): Flow<Boolean> {
-        return bookmarkDao.getBookmarkByIdFlow(calculatorId).map { it != null } // ✅ Implemented
+        return bookmarkDao.isBookmarked(calculatorId)
     }
 
     fun getBookmarks(): Flow<List<BookmarkEntity>> = bookmarkDao.getAllBookmarks()
 
     suspend fun toggleBookmark(calculator: CalculatorDetail, isBookmarked: Boolean) {
         if (isBookmarked) {
-            bookmarkDao.deleteBookmark(calculator.id) // ✅ Delete if already bookmarked
+            bookmarkDao.deleteBookmark(calculator.id)
         } else {
             bookmarkDao.insertBookmark(
                 BookmarkEntity(calculator.id, calculator.title, calculator.title)
@@ -26,7 +26,7 @@ class BookmarkRepository @Inject constructor(private val bookmarkDao: BookmarkDa
     }
 
     suspend fun isBookmarked(calculatorId: String): Boolean {
-        return bookmarkDao.getBookmark(calculatorId) != null // ✅ Fix: Return Boolean directly
+        return bookmarkDao.getBookmark(calculatorId) != null
     }
 
     suspend fun addBookmark(calculator: CalculatorDetail) {
@@ -36,6 +36,6 @@ class BookmarkRepository @Inject constructor(private val bookmarkDao: BookmarkDa
     }
 
     suspend fun removeBookmark(calculatorId: String) {
-        bookmarkDao.deleteBookmark(calculatorId) // ✅ Remove bookmark
+        bookmarkDao.deleteBookmark(calculatorId)
     }
 }
