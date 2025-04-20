@@ -13,35 +13,46 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavController
 import com.vikasbhardwaj.medicalcalculator.R
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Calculator
-import com.vikasbhardwaj.medicalcalculator.presentation.ui.theme.MedCalTheme
+import com.vikasbhardwaj.medicalcalculator.presentation.components.TopBar
 
 @Composable
 fun CalculatorListScreen(
     category: String,
     viewModel: CalculatorListViewModel = hiltViewModel(),
-    onCalculatorClicked: (String) -> Unit
+    onCalculatorClicked: (String) -> Unit,
+    navController: NavController
 ) {
-    MedCalTheme {
-        LaunchedEffect(category) {
-            viewModel.fetchCalculators(category)
+    LaunchedEffect(category) {
+        viewModel.fetchCalculators(category)
+    }
+
+    val uiState by viewModel.uiState.collectAsState()
+
+    Scaffold(
+        topBar = {
+            TopBar(
+                title = category.replaceFirstChar { it.uppercase() },
+                navController = navController
+            )
         }
-
-        val uiState by viewModel.uiState.collectAsState()
-
-        when {
-            uiState.isLoading -> LoadingState()
-            uiState.errorMessage != null -> ErrorState(
-                errorMessage = uiState.errorMessage?.let { stringResource(id = it) }
-                    ?: stringResource(R.string.server_error),
-                onRetry = { viewModel.fetchCalculators(category) }
-            )
-            uiState.calculators.isNotEmpty() -> CalculatorList(
-                calculators = uiState.calculators,
-                onCalculatorClicked = onCalculatorClicked
-            )
-            else -> EmptyState()
+    ) { innerPadding ->
+        Box(modifier = Modifier.padding(innerPadding)) {
+            when {
+                uiState.isLoading -> LoadingState()
+                uiState.errorMessage != null -> ErrorState(
+                    errorMessage = uiState.errorMessage?.let { stringResource(id = it) }
+                        ?: stringResource(R.string.server_error),
+                    onRetry = { viewModel.fetchCalculators(category) }
+                )
+                uiState.calculators.isNotEmpty() -> CalculatorList(
+                    calculators = uiState.calculators,
+                    onCalculatorClicked = onCalculatorClicked
+                )
+                else -> EmptyState()
+            }
         }
     }
 }

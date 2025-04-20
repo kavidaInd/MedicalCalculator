@@ -1,27 +1,31 @@
 package com.vikasbhardwaj.medicalcalculator.presentation.account
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import com.vikasbhardwaj.medicalcalculator.R
 import com.vikasbhardwaj.medicalcalculator.domain.model.UserData
 import com.vikasbhardwaj.medicalcalculator.presentation.account.components.AccountImage
 import com.vikasbhardwaj.medicalcalculator.presentation.account.components.LogOutAndDeleteAccountButtons
-import com.vikasbhardwaj.medicalcalculator.presentation.components.CenteredTopBar
 import com.vikasbhardwaj.medicalcalculator.presentation.components.ConfirmationDialog
 import com.vikasbhardwaj.medicalcalculator.presentation.components.LoadingContent
 import com.vikasbhardwaj.medicalcalculator.presentation.ui.theme.MedCalTheme
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AccountScreen(
+    navController: NavController,
     userData: UserData?,
     isLoading: Boolean,
     showDialog: Boolean,
@@ -31,7 +35,17 @@ fun AccountScreen(
 ) {
     MedCalTheme {
         Scaffold(
-            topBar = { CenteredTopBar(nameId = R.string.account) }
+            topBar = {
+                // Title Bar with Back Button
+                TopAppBar(
+                    title = { Text(stringResource(R.string.account)) },
+                    navigationIcon = {
+                        IconButton(onClick = { navController.popBackStack() }) {
+                            Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                        }
+                    }
+                )
+            }
         ) { innerPadding ->
             Box(
                 modifier = Modifier
@@ -98,6 +112,7 @@ fun AccountBody(
 fun AccountScreenPreview() {
     MedCalTheme {
         AccountScreen(
+            navController = NavController(context = LocalContext.current),
             userData = UserData(
                 id = "1",
                 imageUrl = "",

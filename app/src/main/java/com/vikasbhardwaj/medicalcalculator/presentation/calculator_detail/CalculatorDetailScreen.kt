@@ -8,6 +8,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -21,10 +23,12 @@ import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Field
 import com.vikasbhardwaj.medicalcalculator.presentation.ui.theme.MedCalTheme
 import timber.log.Timber
 
+@OptIn(ExperimentalMaterial3Api::class)
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun CalculatorDetailScreen(
     calculatorId: String,
+    onBackPressed: () -> Unit, // Callback to handle back press
     viewModel: CalculatorDetailViewModel = hiltViewModel(),
     onTitleChange: (String) -> Unit
 ) {
@@ -39,34 +43,73 @@ fun CalculatorDetailScreen(
             uiState.calculatorDetail?.title?.let { onTitleChange(it) }
         }
 
-        when {
-            uiState.isLoading -> Box(
-                modifier = Modifier.fillMaxSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                CircularProgressIndicator()
+        Scaffold(
+            topBar = {
+                TopAppBar(
+                    title = {
+                        Text(uiState.calculatorDetail?.title ?: "Calculator Detail")
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = { onBackPressed() }) {
+                            Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = { viewModel.toggleBookmark() }) {
+                            Icon(
+                                imageVector = if (uiState.isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                                contentDescription = if (uiState.isBookmarked) "Remove Bookmark" else "Add Bookmark"
+                            )
+                        }
+                    }
+                )
+            },
+            floatingActionButton = {
+                FloatingActionButton(
+                    onClick = { viewModel.calculateResult() },
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ) {
+                    Icon(imageVector = Icons.Default.Check, contentDescription = "Calculate")
+                }
+            },
+            floatingActionButtonPosition = FabPosition.End
+        ) { paddingValues ->
+            when {
+                uiState.isLoading -> Box(
+                    modifier = Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
+                }
+                uiState.errorMessage != null -> ErrorScreen(
+                    errorMessage = uiState.errorMessage,
+                    onRetry = { viewModel.fetchCalculatorDetails(calculatorId) }
+                )
+                uiState.calculatorDetail != null -> CalculatorDetailTabLayout(uiState, viewModel, paddingValues)
+                else -> Text(
+                    "No data available",
+                    modifier = Modifier.padding(16.dp),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
-            uiState.errorMessage != null -> ErrorScreen(
-                errorMessage = uiState.errorMessage,
-                onRetry = { viewModel.fetchCalculatorDetails(calculatorId) }
-            )
-            uiState.calculatorDetail != null -> CalculatorDetailTabLayout(uiState, viewModel)
-            else -> Text(
-                "No data available",
-                modifier = Modifier.padding(16.dp),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
         }
     }
 }
 
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
-fun CalculatorDetailTabLayout(uiState: CalculatorDetailUiState, viewModel: CalculatorDetailViewModel) {
+fun CalculatorDetailTabLayout(
+    uiState: CalculatorDetailUiState,
+    viewModel: CalculatorDetailViewModel,
+    paddingValues: PaddingValues
+) {
     var selectedTabIndex by remember { mutableIntStateOf(0) }
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    Column(modifier = Modifier
+        .fillMaxSize()
+        .padding(paddingValues)
+    ) {
         TabRow(
             selectedTabIndex = selectedTabIndex,
             modifier = Modifier.fillMaxWidth(),
@@ -90,12 +133,6 @@ fun CalculatorDetailTabLayout(uiState: CalculatorDetailUiState, viewModel: Calcu
                     "Information",
                     modifier = Modifier.padding(16.dp),
                     color = if (selectedTabIndex == 1) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-            IconButton(onClick = { viewModel.toggleBookmark() }) {
-                Icon(
-                    imageVector = if (uiState.isBookmarked) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
-                    contentDescription = if (uiState.isBookmarked) "Remove Bookmark" else "Add Bookmark"
                 )
             }
         }
@@ -159,17 +196,6 @@ fun CalculatorDetailContent(uiState: CalculatorDetailUiState, viewModel: Calcula
         }
 
         Spacer(modifier = Modifier.height(16.dp))
-
-        Button(
-            onClick = { viewModel.calculateResult() },
-            modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            )
-        ) {
-            Text(text = "Calculate")
-        }
 
         LaunchedEffect(uiState.result) {
             if (!uiState.result.isNullOrEmpty()) {

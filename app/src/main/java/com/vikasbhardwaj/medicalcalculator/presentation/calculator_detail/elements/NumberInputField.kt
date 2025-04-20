@@ -1,14 +1,12 @@
 package com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.elements
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Field
@@ -24,9 +22,11 @@ fun NumberInputField(
 ) {
     val key = sanitize(field.name)
     val hasUnits = !field.unit.isNullOrEmpty()
-    val numberRegex = Regex("^[0-9]*\\.?[0-9]*$")
     val input = uiState.inputs[key] ?: ""
-    val showError = input.isNotEmpty() && !isValidNumber(input, field)
+
+    var isFocused by remember { mutableStateOf(false) }
+    val shouldValidate = !isFocused || uiState.showValidationErrors
+    val errorText = if (shouldValidate) getValidationError(input, field) else null
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -40,18 +40,8 @@ fun NumberInputField(
             OutlinedTextField(
                 value = input,
                 onValueChange = {
-                    if (it.matches(numberRegex)) {
-                        val number = it.toFloatOrNull()
-
-                        val isValid = number != null && when {
-                            field.min != null && number < field.min -> false
-                            field.max != null && number > field.max -> false
-                            else -> true
-                        }
-
-                        if (isValid || number == null) {
-                            viewModel.updateInput(key, it)
-                        }
+                    if (it.isEmpty() || it.matches(Regex("^[0-9]*\\.?[0-9]*$"))) {
+                        viewModel.updateInput(key, it)
                     }
                 },
                 label = {
@@ -67,9 +57,13 @@ fun NumberInputField(
                     }
                     Text(labelText, style = MaterialTheme.typography.labelMedium)
                 },
-                isError = showError,
+                isError = errorText != null,
                 keyboardOptions = KeyboardOptions.Default.copy(keyboardType = KeyboardType.Number),
-                modifier = Modifier.weight(if (hasUnits) 0.7f else 1.0f),
+                modifier = Modifier
+                    .weight(if (hasUnits) 0.7f else 1.0f)
+                    .onFocusChanged { focusState ->
+                        isFocused = focusState.isFocused
+                    },
                 colors = TextFieldDefaults.colors(
                     focusedContainerColor = MaterialTheme.colorScheme.background,
                     unfocusedContainerColor = MaterialTheme.colorScheme.background,
@@ -88,9 +82,9 @@ fun NumberInputField(
             }
         }
 
-        if (showError) {
+        errorText?.let {
             Text(
-                text = "Value must be between ${field.min} and ${field.max}",
+                text = it,
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodySmall,
                 modifier = Modifier.align(Alignment.Start)
@@ -99,7 +93,18 @@ fun NumberInputField(
     }
 }
 
-private fun isValidNumber(input: String, field: Field): Boolean {
-    val number = input.toFloatOrNull()
-    return number != null && (field.min == null || number >= field.min) && (field.max == null || number <= field.max)
+private fun getValidationError(input: String, field: Field): String? {
+    if (input.isEmpty()) return "Value is required."
+
+    val value = input.toFloatOrNull() ?: return "Invalid number."
+
+    if (field.min != null && value < field.min) {
+        return "Value must be ≥ ${field.min}"
+    }
+
+    if (field.max != null && value > field.max) {
+        return "Value must be ≤ ${field.max}"
+    }
+
+    return null
 }

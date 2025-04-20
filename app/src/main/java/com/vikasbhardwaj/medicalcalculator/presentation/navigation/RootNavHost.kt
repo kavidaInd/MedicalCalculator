@@ -32,9 +32,11 @@ import androidx.navigation.compose.composable
 import com.vikasbhardwaj.medicalcalculator.presentation.account.AccountScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.account.AccountViewModel
 import com.vikasbhardwaj.medicalcalculator.presentation.bookmark.BookmarkScreen
+import com.vikasbhardwaj.medicalcalculator.presentation.bookmark.BookmarkViewModel
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_list.CalculatorListScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.categories.CategoriesScreen
+import com.vikasbhardwaj.medicalcalculator.presentation.categories.CategoriesScreenWithDrawer
 import com.vikasbhardwaj.medicalcalculator.presentation.sign_in.SignInScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.sign_in.SignInViewModel
 import com.vikasbhardwaj.medicalcalculator.presentation.util.findActivity
@@ -48,7 +50,6 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStackEntry?.destination?.route.orEmpty()
 
-    var appBarTitle by rememberSaveable { mutableStateOf("Medical Calculator") }
     var selectedItem by rememberSaveable { mutableIntStateOf(0) }
 
     val bottomNavItems = listOf(
@@ -57,56 +58,15 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
         Screens.Account
     )
 
-    val hideTopBarRoutes = setOf(Screens.Welcome.route, Screens.SignIn.route)
     val hideBottomBarRoutes = setOf(Screens.Welcome.route, Screens.SignIn.route)
-
-    val showTopBar = currentRoute !in hideTopBarRoutes
     val showBottomBar = currentRoute !in hideBottomBarRoutes
 
-    val titleMap = mapOf(
-        Screens.Categories.route to "Medical Calculator",
-        Screens.CalculatorList.route to "Calculators",
-        Screens.Account.route to "Account",
-        Screens.Bookmark.route to "Bookmarks"
-    )
-
     LaunchedEffect(currentRoute) {
-        Log.d("ScreenTracker", "Navigated to: $currentRoute")
-
-        if (!currentRoute.contains("calculator_detail_screen")) {
-            appBarTitle = titleMap[currentRoute] ?: "Medical Calculator"
-        }
-
         selectedItem = bottomNavItems.indexOfFirst { it.route == currentRoute }
             .takeIf { it != -1 } ?: 0
     }
 
     Scaffold(
-        topBar = {
-            if (showTopBar) {
-                CenterAlignedTopAppBar(
-                    title = {
-                        Text(
-                            text = appBarTitle,
-                            fontFamily = FontFamily.Default,
-                            fontWeight = FontWeight.Bold
-                        )
-                    },
-                    navigationIcon = {
-                        if (currentRoute.toString() != Screens.Categories.route) {
-                            IconButton(onClick = { navController.popBackStack() }) {
-                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-                            }
-                        } else {
-                            IconButton(onClick = { /* Menu action */ }) {
-                                Icon(Icons.Default.Menu, contentDescription = "Menu")
-                            }
-                        }
-                    }
-                )
-            }
-        },
-
         bottomBar = {
             if (showBottomBar) {
                 NavigationBar {
@@ -160,7 +120,6 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                         slideOutHorizontally(animationSpec = tween(300)) { it }
             }
         ) {
-            // Screens...
             composable(Screens.Welcome.route) {
                 val welcomeViewModel: WelcomeViewModel = hiltViewModel()
                 WelcomeScreen(
@@ -211,7 +170,9 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                     onLogOutClicked = {
                         accountViewModel.logOut()
                         navController.navigate(Screens.SignIn.route) {
-                            popUpTo(navController.graph.findStartDestination().id) { inclusive = true }
+                            popUpTo(navController.graph.findStartDestination().id) {
+                                inclusive = true
+                            }
                         }
                     },
                     onDeleteAccountClicked = {
@@ -219,12 +180,13 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                     },
                     changeShowDialogValue = { showDialog ->
                         accountViewModel.changeShowDialogValue(showDialog)
-                    }
+                    },
+                    navController = navController
                 )
             }
 
             composable(Screens.Categories.route) {
-                CategoriesScreen(
+                CategoriesScreenWithDrawer(
                     onCategoryClicked = { category ->
                         navController.navigate(Screens.CalculatorList.createRoute(category.slug))
                     },
@@ -244,6 +206,7 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                     onCalculatorClicked = { calculatorId ->
                         navController.navigate(Screens.CalculatorDetail.createRoute(calculatorId))
                     },
+                    navController = navController,
                 )
             }
 
@@ -254,12 +217,19 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                 val calculatorId = backStackEntry.arguments?.getString("calculatorId") ?: ""
                 CalculatorDetailScreen(
                     calculatorId = calculatorId,
-                    onTitleChange = { title -> appBarTitle = title }
+                    onTitleChange = {},
+                    onBackPressed = {
+                        navController.popBackStack()
+                    },
                 )
             }
 
             composable(Screens.Bookmark.route) {
-                BookmarkScreen(navController = navController)
+                val viewModel: BookmarkViewModel = hiltViewModel()
+                BookmarkScreen(
+                    viewModel,
+                    navController = navController
+                )
             }
         }
     }

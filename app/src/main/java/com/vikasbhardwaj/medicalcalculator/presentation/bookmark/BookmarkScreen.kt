@@ -1,12 +1,11 @@
 package com.vikasbhardwaj.medicalcalculator.presentation.bookmark
 
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -18,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun BookmarkScreen(
     viewModel: BookmarkViewModel = hiltViewModel(),
@@ -27,16 +27,32 @@ fun BookmarkScreen(
     val isLoading by viewModel.isLoading.collectAsState(false) // Example for loading state
     val errorMessage by viewModel.errorMessage.collectAsState(null) // Example for error state
 
-    Scaffold { padding ->
+    Scaffold(
+        topBar = {
+            // TopAppBar with a back button
+            TopAppBar(
+                title = {
+                    Text("Bookmarks", style = MaterialTheme.typography.titleLarge)
+                },
+                navigationIcon = {
+                    IconButton(onClick = { navController.popBackStack() }) {
+                        Icon(Icons.Default.ArrowBack, contentDescription = "Back")
+                    }
+                },
+            )
+        }
+    ) { padding ->
         when {
             isLoading -> {
                 // Loading state
-                CircularProgressIndicator(
+                Box(
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(16.dp),
-                    color = Color.Blue
-                )
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                }
             }
             errorMessage != null -> {
                 // Error state
