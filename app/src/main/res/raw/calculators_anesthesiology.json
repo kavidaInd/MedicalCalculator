@@ -3,13 +3,15 @@
     "id": "1901",
     "name": "ASA Physical Status Classification Calculator",
     "description": "Determine the ASA (American Society of Anesthesiologists) physical status classification for preoperative patients.",
-    "categoryId": "19"
+    "categoryId": "19",
+    "isPro": true
   },
   {
     "id": "1902",
     "name": "Local Anesthetic Toxicity Calculator",
     "description": "Calculate the maximum allowable dose of local anesthetics to avoid toxicity.",
-    "categoryId": "19"
+    "categoryId": "19",
+    "isPro": true
   },
   {
     "id": "1904",

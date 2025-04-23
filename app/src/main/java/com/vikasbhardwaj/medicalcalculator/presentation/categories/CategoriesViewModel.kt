@@ -2,7 +2,6 @@ package com.vikasbhardwaj.medicalcalculator.presentation.categories
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Calculator
 import com.vikasbhardwaj.medicalcalculator.data.repository.MedicalCalculatorRepositoryImpl
 import com.vikasbhardwaj.medicalcalculator.domain.util.DataError
 import com.vikasbhardwaj.medicalcalculator.domain.util.Result

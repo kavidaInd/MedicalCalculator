@@ -4,6 +4,7 @@
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="com.android.vending.BILLING" />
 
     <application
         android:name=".MedCalApp"
@@ -29,7 +30,8 @@
         </intent-filter>
     </activity>
 
-    <!-- Firebase Performance Monitoring -->
+        <service android:name="com.android.billingclient.api.BillingClient" />
+        <!-- Firebase Performance Monitoring -->
     <meta-data
         android:name="firebase_performance_logcat_enabled"
         android:value="true" />

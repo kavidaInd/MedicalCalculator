@@ -6,7 +6,6 @@ import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Interpretation
 import timber.log.Timber
 import java.text.SimpleDateFormat
 import java.util.*
-import kotlin.math.pow
 
 data class CalculatorDetailUiState(
     val isLoading: Boolean = false,

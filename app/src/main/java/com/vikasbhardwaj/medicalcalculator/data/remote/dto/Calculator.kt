@@ -5,6 +5,6 @@ data class Calculator(
     val name: String,
     val description: String,
     val categoryId: String? = null,
-    val categoryIcon: String? = null
-
+    val categoryIcon: String? = null,
+    val isPro: Boolean? = false
 )

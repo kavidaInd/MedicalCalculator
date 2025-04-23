@@ -9,37 +9,43 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.NavController
+import androidx.navigation.NavHostController
 import com.vikasbhardwaj.medicalcalculator.R
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Calculator
-import com.vikasbhardwaj.medicalcalculator.presentation.components.TopBar
+import com.vikasbhardwaj.medicalcalculator.presentation.SubscriptionStatusViewModel
+import com.vikasbhardwaj.medicalcalculator.presentation.components.ScreenWithDrawer
 
 @Composable
 fun CalculatorListScreen(
     category: String,
     viewModel: CalculatorListViewModel = hiltViewModel(),
     onCalculatorClicked: (String) -> Unit,
-    navController: NavController
+    navController: NavHostController,
+    subscriptionStatusViewModel: SubscriptionStatusViewModel = hiltViewModel()
 ) {
     LaunchedEffect(category) {
         viewModel.fetchCalculators(category)
     }
 
     val uiState by viewModel.uiState.collectAsState()
+    val formattedTitle = category.replaceFirstChar { it.uppercase() }
+    val isPro by subscriptionStatusViewModel.isPro.collectAsState()
 
-    Scaffold(
-        topBar = {
-            TopBar(
-                title = category.replaceFirstChar { it.uppercase() },
-                navController = navController
-            )
-        }
+    ScreenWithDrawer(
+        navController = navController,
+        screenTitle = formattedTitle,
+        currentRoute = "calculator_list/$category",
+        showBackButton = true // show back button for this screen
     ) { innerPadding ->
-        Box(modifier = Modifier.padding(innerPadding)) {
+        Box(modifier = Modifier
+            .fillMaxSize()
+            .padding(innerPadding)
+        ) {
             when {
                 uiState.isLoading -> LoadingState()
                 uiState.errorMessage != null -> ErrorState(
@@ -49,13 +55,19 @@ fun CalculatorListScreen(
                 )
                 uiState.calculators.isNotEmpty() -> CalculatorList(
                     calculators = uiState.calculators,
-                    onCalculatorClicked = onCalculatorClicked
+                    isSubscribed = isPro,
+                    onCalculatorClicked = onCalculatorClicked,
+                    onUpgradeRequired = {
+                        navController.navigate("upgrade_to_pro_screen") // Adjust route as needed
+                    }
                 )
+
                 else -> EmptyState()
             }
         }
     }
 }
+
 
 @Composable
 fun LoadingState() {
@@ -93,7 +105,12 @@ fun ErrorState(errorMessage: String, onRetry: () -> Unit) {
 }
 
 @Composable
-fun CalculatorList(calculators: List<Calculator>, onCalculatorClicked: (String) -> Unit) {
+fun CalculatorList(
+    calculators: List<Calculator>,
+    isSubscribed: Boolean,
+    onCalculatorClicked: (String) -> Unit,
+    onUpgradeRequired: () -> Unit
+) {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
@@ -101,7 +118,12 @@ fun CalculatorList(calculators: List<Calculator>, onCalculatorClicked: (String) 
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         items(calculators) { calculator ->
-            CalculatorCard(calculator, onCalculatorClicked)
+            CalculatorCard(
+                calculator = calculator,
+                onCalculatorClicked = onCalculatorClicked,
+                isSubscribed = isSubscribed,
+                onUpgradeRequired = onUpgradeRequired
+            )
         }
     }
 }
@@ -121,36 +143,57 @@ fun EmptyState() {
 }
 
 @Composable
-fun CalculatorCard(calculator: Calculator, onCalculatorClicked: (String) -> Unit) {
+fun CalculatorCard(
+    calculator: Calculator,
+    onCalculatorClicked: (String) -> Unit,
+    isSubscribed: Boolean,
+    onUpgradeRequired: () -> Unit
+) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(
-                onClick = { onCalculatorClicked(calculator.id) },
-                onClickLabel = stringResource(R.string.open_calculator, calculator.name)
-            ),
+            .clickable {
+                if (calculator.isPro == true && !isSubscribed) {
+                    onUpgradeRequired()
+                } else {
+                    onCalculatorClicked(calculator.id)
+                }
+            },
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
-        Column(
+        Row(
             modifier = Modifier.padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp)
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Text(
-                text = calculator.name,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                text = calculator.description,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Text(
+                    text = calculator.name,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+                Text(
+                    text = calculator.description,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            if (calculator.isPro == true && !isSubscribed) {
+                Icon(
+                    painter = painterResource(id = R.drawable.lock_24px), // Crown icon in drawable
+                    contentDescription = stringResource(R.string.pro_calculator),
+                    tint = MaterialTheme.colorScheme.primary
+                )
+            }
         }
     }
 }

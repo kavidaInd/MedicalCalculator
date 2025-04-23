@@ -2,7 +2,6 @@ package com.vikasbhardwaj.medicalcalculator.presentation.welcome
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,7 +34,6 @@ import com.vikasbhardwaj.medicalcalculator.presentation.ui.theme.MedCalTheme
 import com.vikasbhardwaj.medicalcalculator.presentation.welcome.components.PagingIndicatorAndButtonControllers
 import com.vikasbhardwaj.medicalcalculator.util.Constants.ONBOARDING_TOTAL_PAGES
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun WelcomeScreen(
     onDoneClicked: () -> Unit,

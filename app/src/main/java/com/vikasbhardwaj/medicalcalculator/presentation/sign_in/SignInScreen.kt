@@ -76,17 +76,31 @@ fun SignInContent(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(
-                color = MaterialTheme.colorScheme.background
-            ),
-        contentAlignment = Alignment.Center
+            .background(color = MaterialTheme.colorScheme.background)
     ) {
+        // Guest Button in Top Right Corner
+        TextButton(
+            onClick = onGuestClick,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(top = 16.dp, end = 16.dp)
+        ) {
+            Text(
+                text = "Continue as Guest",
+                style = MaterialTheme.typography.labelSmall.copy(
+                    color = MaterialTheme.colorScheme.primary
+                )
+            )
+        }
+
+        // Main Content in Center
         Column(
             verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.align(Alignment.Center)
         ) {
             Image(
-                painter = painterResource(id = R.drawable.ic_launcher),
+                painter = painterResource(id = R.drawable.app_icon),
                 contentDescription = stringResource(id = R.string.news_icon),
                 modifier = Modifier.size(230.dp)
             )
@@ -94,7 +108,6 @@ fun SignInContent(
             Text(
                 text = stringResource(id = R.string.app_name),
                 fontSize = 28.sp,
-                fontFamily = FontFamily.Monospace,
                 fontWeight = FontWeight.SemiBold,
                 letterSpacing = 2.sp,
                 color = MaterialTheme.colorScheme.onSurface
@@ -107,6 +120,7 @@ fun SignInContent(
             )
         }
 
+        // Google Sign-In Button at Bottom
         Column(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
@@ -116,21 +130,11 @@ fun SignInContent(
             GoogleSignInButton(
                 isLoading = uiState.isLoading,
                 onSignInClick = onSignInClick,
-                modifier = Modifier
-                    .padding(bottom = 8.dp)
+                modifier = Modifier.padding(bottom = 8.dp)
             )
-            TextButton(onClick = onGuestClick) {
-                Text(
-                    text = "Continue as Guest",
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                )
-            }
         }
     }
 }
-
 
 @Preview(apiLevel = 33, showBackground = true)
 @Composable

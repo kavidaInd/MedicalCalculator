@@ -19,8 +19,8 @@ android {
         applicationId = "com.vikasbhardwaj.medicalcalculator"
         minSdk = 24
         targetSdk = 35
-        versionCode = 10103
-        versionName = "1.1.3"
+        versionCode = 10206
+        versionName = "1.2.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -106,6 +106,7 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     implementation(libs.firebase.crashlytics.ktx)
     implementation(libs.firebase.analytics.ktx)
+    implementation(libs.androidx.runtime.livedata)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
@@ -124,6 +125,8 @@ dependencies {
     ksp(libs.androidx.hilt.compiler)
     ksp(libs.androidx.room.compiler)
     implementation(libs.hilt.navigation.compose)
+
+    implementation(libs.billing.ktx) // Or latest
 
     // Coil
     implementation(libs.coil.compose)

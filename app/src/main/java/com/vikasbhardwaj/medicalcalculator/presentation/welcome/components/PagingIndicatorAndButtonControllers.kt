@@ -1,7 +1,6 @@
 package com.vikasbhardwaj.medicalcalculator.presentation.welcome.components
 
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -28,7 +27,6 @@ import androidx.compose.ui.unit.dp
 import com.vikasbhardwaj.medicalcalculator.R
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun PagingIndicatorAndButtonControllers(
     pagerState: PagerState,

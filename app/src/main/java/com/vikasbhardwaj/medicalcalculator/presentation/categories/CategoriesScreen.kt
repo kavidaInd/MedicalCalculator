@@ -14,33 +14,43 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.currentBackStackEntryAsState
 import com.vikasbhardwaj.medicalcalculator.R
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Calculator
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Category
+import com.vikasbhardwaj.medicalcalculator.presentation.SubscriptionStatusViewModel
+import com.vikasbhardwaj.medicalcalculator.presentation.components.DrawerContent
 import com.vikasbhardwaj.medicalcalculator.presentation.components.ErrorView
 import com.vikasbhardwaj.medicalcalculator.presentation.components.LoadingView
+import com.vikasbhardwaj.medicalcalculator.presentation.components.TopAppBarWithMenu
+import com.vikasbhardwaj.medicalcalculator.presentation.navigation.Screens
 import com.vikasbhardwaj.medicalcalculator.presentation.ui.theme.MedCalTheme
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 @Composable
 fun CategoriesScreen(
     onCategoryClicked: (Category) -> Unit,
     onCalculatorClicked: (Calculator) -> Unit,
     viewModel: CategoriesViewModel = hiltViewModel(),
-) {
+    subscriptionStatusViewModel: SubscriptionStatusViewModel = hiltViewModel(),
+    navController: NavHostController
+    ) {
     val uiState by viewModel.uiState.collectAsState()
     var searchQuery by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue(""))
     }
+    val isPro by subscriptionStatusViewModel.isPro.collectAsState()
 
     DebouncedEffect(searchQuery.text) { query ->
         if (query.isBlank()) viewModel.clearSearch() else viewModel.searchCalculators(query)
@@ -53,15 +63,70 @@ fun CategoriesScreen(
 
         when {
             uiState.isLoading -> LoadingView()
-            uiState.errorMessage != null -> ErrorView(message = stringResource(uiState.errorMessage ?: R.string.server_error))
-            searchQuery.text.isNotBlank() && displayedCalculators.isEmpty() -> ErrorView(message = stringResource(R.string.no_results))
+            uiState.errorMessage != null -> ErrorView(stringResource(uiState.errorMessage ?: R.string.server_error))
+            searchQuery.text.isNotBlank() && displayedCalculators.isEmpty() -> ErrorView(stringResource(R.string.no_results))
             else -> {
-                AnimatedVisibility(visible = searchQuery.text.isNotBlank() && displayedCalculators.isNotEmpty()) {
-                    CalculatorList(calculators = displayedCalculators, onCalculatorClicked = onCalculatorClicked)
+                AnimatedVisibility(searchQuery.text.isNotBlank() && displayedCalculators.isNotEmpty()) {
+                    CalculatorList(
+                        calculators = displayedCalculators,
+                        isPro = isPro, // from your SubscriptionStatusViewModel
+                        onCalculatorClicked = onCalculatorClicked,
+                        onProRequired = { navController.navigate(Screens.UpgradeToPro.route) }
+                    )
                 }
-                AnimatedVisibility(visible = searchQuery.text.isBlank()) {
+                AnimatedVisibility(searchQuery.text.isBlank()) {
                     CategoryList(categories = uiState.categories, onCategoryClicked = onCategoryClicked)
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun CategoriesScreenWithDrawer(
+    navController: NavHostController,
+    onCategoryClicked: (Category) -> Unit,
+    onCalculatorClicked: (Calculator) -> Unit,
+    onDrawerItemClicked: (String) -> Unit,
+    viewModel: CategoriesViewModel = hiltViewModel(),
+    subscriptionStatusViewModel: SubscriptionStatusViewModel = hiltViewModel()
+) {
+    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = navBackStackEntry?.destination?.route
+    val isPro by subscriptionStatusViewModel.isPro.collectAsState()
+
+    ModalNavigationDrawer(
+        drawerState = drawerState,
+        drawerContent = {
+            DrawerContent(scope, drawerState, onDrawerItemClicked, currentRoute)
+        }
+    ) {
+        Scaffold(
+            containerColor = MaterialTheme.colorScheme.background,
+            topBar = {
+                TopAppBarWithMenu(scope, drawerState)
+            }
+        ) { innerPadding ->
+            Box(
+                modifier = Modifier
+                    .padding(innerPadding)
+                    .fillMaxSize()
+                    .background(MaterialTheme.colorScheme.background)
+            ) {
+                CategoriesScreen(
+                    onCategoryClicked = onCategoryClicked,
+                    onCalculatorClicked = { calculator ->
+                        if (!calculator.isPro!! || isPro) {
+                            onCalculatorClicked(calculator)
+                        } else {
+                            navController.navigate("upgrade_to_pro_screen")
+                        }
+                    },
+                    viewModel = viewModel,
+                    navController = navController
+                )
             }
         }
     }
@@ -95,102 +160,90 @@ fun SearchBar(value: TextFieldValue, onValueChange: (TextFieldValue) -> Unit) {
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun CategoriesScreenWithDrawer(
-    onCategoryClicked: (Category) -> Unit,
-    onCalculatorClicked: (Calculator) -> Unit,
-    viewModel: CategoriesViewModel = hiltViewModel(),
-) {
-    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
-    val scope = rememberCoroutineScope()
-
-    ModalNavigationDrawer(
-        drawerState = drawerState,
-        drawerContent = {
-            DrawerContent(scope = scope, drawerState = drawerState)
-        },
-        content = {
-            Scaffold(
-                topBar = {
-                    TopAppBar(
-                        title = { Text("MedCalc Pro") },
-                        navigationIcon = {
-                            IconButton(onClick = {
-                                scope.launch { drawerState.open() }
-                            }) {
-                                Icon(Icons.Default.Menu, contentDescription = "Menu")
-                            }
-                        }
-                    )
-                }
-            ) { innerPadding ->
-                Box(modifier = Modifier.padding(innerPadding)) {
-                    CategoriesScreen(
-                        onCategoryClicked = onCategoryClicked,
-                        onCalculatorClicked = onCalculatorClicked,
-                        viewModel = viewModel
-                    )
-                }
-            }
-        }
-    )
-}
-
-@Composable
-fun DrawerContent(scope: CoroutineScope, drawerState: DrawerState) {
-    ModalDrawerSheet {
-        Column(modifier = Modifier.fillMaxWidth()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(MaterialTheme.colorScheme.primary)
-                    .padding(20.dp)
-            ) {
-                Text(
-                    text = "MedCalc Pro",
-                    color = MaterialTheme.colorScheme.onPrimary,
-                    style = MaterialTheme.typography.headlineSmall
-                )
-            }
-            HorizontalDivider()
-            val drawerItems = listOf(
-                Icons.Default.Home to "Home",
-                Icons.Default.Bookmark to "Bookmarks",
-                Icons.Default.AccountCircle to "Account"
-            )
-            drawerItems.forEach { (icon, label) ->
-                NavigationDrawerItem(
-                    label = { Text(label) },
-                    selected = false,
-                    onClick = { scope.launch { drawerState.close() } },
-                    icon = { Icon(icon, contentDescription = label) }
-                )
-            }
-        }
-    }
-}
-
 @Composable
 fun CalculatorList(
     calculators: List<Calculator>,
-    onCalculatorClicked: (Calculator) -> Unit
+    isPro: Boolean,
+    onCalculatorClicked: (Calculator) -> Unit,
+    onProRequired: () -> Unit
 ) {
     LazyColumn(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         items(calculators) { calculator ->
-            CalculatorItem(calculator, onCalculatorClicked)
+            CalculatorItem(
+                calculator = calculator,
+                isPro = isPro,
+                onCalculatorClicked = onCalculatorClicked,
+                onProRequired = onProRequired
+            )
         }
     }
 }
 
+
 @Composable
-fun CategoryList(
-    categories: List<Category>,
-    onCategoryClicked: (Category) -> Unit
+fun CalculatorItem(
+    calculator: Calculator,
+    isPro: Boolean,
+    onCalculatorClicked: (Calculator) -> Unit,
+    onProRequired: () -> Unit
 ) {
+    val isProItem = calculator.isPro == true
+    val showLock = isProItem && !isPro
+
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable {
+                if (showLock) {
+                    onProRequired()
+                } else {
+                    onCalculatorClicked(calculator)
+                }
+            },
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
+    ) {
+        Column(modifier = Modifier.padding(20.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(
+                    text = calculator.name,
+                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f)
+                )
+                if (isProItem) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.lock_24px), // Crown icon in drawable
+                        contentDescription = stringResource(R.string.pro_calculator),
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                }
+            }
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = calculator.description ?: stringResource(R.string.no_description),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
+        }
+    }
+}
+
+
+@Composable
+fun CategoryList(categories: List<Category>, onCategoryClicked: (Category) -> Unit) {
     LazyColumn(
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -202,53 +255,8 @@ fun CategoryList(
 }
 
 @Composable
-fun CalculatorItem(calculator: Calculator, onCalculatorClicked: (Calculator) -> Unit) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { onCalculatorClicked(calculator) },
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-        elevation = CardDefaults.cardElevation(defaultElevation = 6.dp)
-    ) {
-        Column(modifier = Modifier.padding(20.dp)) {
-            Text(
-                text = calculator.name,
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Spacer(modifier = Modifier.height(6.dp))
-            Text(
-                text = calculator.description ?: stringResource(R.string.no_description),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
-            )
-        }
-    }
-}
-
-@Composable
-fun DebouncedEffect(query: String, onQueryChange: (String) -> Unit) {
-    LaunchedEffect(query) {
-        delay(300)
-        onQueryChange(query)
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun CategoriesScreenPreview() {
-    MedCalTheme {
-        CategoriesScreen(
-            onCategoryClicked = {},
-            onCalculatorClicked = {}
-        )
-    }
-}
-
-@Composable
 fun CategoryItem(category: Category, onCategoryClicked: (Category) -> Unit) {
-    val categoryIcon = when (category.name) {
+    val icon = when (category.name) {
         "Drinks" -> Icons.Default.LocalCafe
         "Furniture" -> Icons.Default.Weekend
         "Baby & Kids" -> Icons.Default.ChildCare
@@ -277,7 +285,7 @@ fun CategoryItem(category: Category, onCategoryClicked: (Category) -> Unit) {
             verticalAlignment = Alignment.CenterVertically
         ) {
             Icon(
-                imageVector = categoryIcon,
+                imageVector = icon,
                 contentDescription = category.name,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(36.dp)
@@ -289,5 +297,25 @@ fun CategoryItem(category: Category, onCategoryClicked: (Category) -> Unit) {
                 color = MaterialTheme.colorScheme.onSurface
             )
         }
+    }
+}
+
+@Composable
+fun DebouncedEffect(query: String, onQueryChange: (String) -> Unit) {
+    LaunchedEffect(query) {
+        delay(300)
+        onQueryChange(query)
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun CategoriesScreenPreview() {
+    MedCalTheme {
+        CategoriesScreen(
+            onCategoryClicked = {},
+            onCalculatorClicked = {},
+            navController = TODO()
+        )
     }
 }

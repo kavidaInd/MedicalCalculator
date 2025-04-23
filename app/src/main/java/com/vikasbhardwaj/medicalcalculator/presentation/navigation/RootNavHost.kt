@@ -1,16 +1,10 @@
 package com.vikasbhardwaj.medicalcalculator.presentation.navigation
 
 import android.os.Build
-import android.util.Log
 import android.widget.Toast
 import androidx.annotation.RequiresApi
-import androidx.compose.animation.*
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -18,33 +12,33 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
-import com.google.accompanist.navigation.animation.AnimatedNavHost
-import androidx.navigation.compose.composable
 import com.vikasbhardwaj.medicalcalculator.presentation.account.AccountScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.account.AccountViewModel
 import com.vikasbhardwaj.medicalcalculator.presentation.bookmark.BookmarkScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.bookmark.BookmarkViewModel
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_list.CalculatorListScreen
-import com.vikasbhardwaj.medicalcalculator.presentation.categories.CategoriesScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.categories.CategoriesScreenWithDrawer
+import com.vikasbhardwaj.medicalcalculator.presentation.information.InformationScreen
+import com.vikasbhardwaj.medicalcalculator.presentation.settings.SettingsScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.sign_in.SignInScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.sign_in.SignInViewModel
+import com.vikasbhardwaj.medicalcalculator.presentation.upgrade.SubscriptionViewModel
+import com.vikasbhardwaj.medicalcalculator.presentation.upgrade.UpgradeToProScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.util.findActivity
 import com.vikasbhardwaj.medicalcalculator.presentation.welcome.WelcomeScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.welcome.WelcomeViewModel
 
 @RequiresApi(Build.VERSION_CODES.O)
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalAnimationApi::class)
 @Composable
 fun RootNavHost(navController: NavHostController, startDestination: String) {
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
@@ -98,27 +92,12 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
             }
         },
         contentWindowInsets = WindowInsets(0.dp)
-    ) { innerPadding ->
-        AnimatedNavHost(
+    ) { innerPadding->
+        NavHost(
             navController = navController,
             startDestination = startDestination,
-            modifier = Modifier.padding(innerPadding),
-            enterTransition = {
-                fadeIn(animationSpec = tween(300)) +
-                        slideInHorizontally(animationSpec = tween(300)) { it }
-            },
-            exitTransition = {
-                fadeOut(animationSpec = tween(300)) +
-                        slideOutHorizontally(animationSpec = tween(300)) { -it }
-            },
-            popEnterTransition = {
-                fadeIn(animationSpec = tween(300)) +
-                        slideInHorizontally(animationSpec = tween(300)) { -it }
-            },
-            popExitTransition = {
-                fadeOut(animationSpec = tween(300)) +
-                        slideOutHorizontally(animationSpec = tween(300)) { it }
-            }
+            modifier = Modifier.padding(innerPadding)
+
         ) {
             composable(Screens.Welcome.route) {
                 val welcomeViewModel: WelcomeViewModel = hiltViewModel()
@@ -192,7 +171,14 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                     },
                     onCalculatorClicked = { calculator ->
                         navController.navigate(Screens.CalculatorDetail.createRoute(calculator.id))
-                    }
+                    },
+                    onDrawerItemClicked = { route ->
+                        navController.navigate(route) {
+                            popUpTo(Screens.Categories.route) { inclusive = false }
+                            launchSingleTop = true
+                        }
+                    },
+                    navController = navController,
                 )
             }
 
@@ -218,9 +204,7 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                 CalculatorDetailScreen(
                     calculatorId = calculatorId,
                     onTitleChange = {},
-                    onBackPressed = {
-                        navController.popBackStack()
-                    },
+                    navController = navController,
                 )
             }
 
@@ -231,6 +215,20 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                     navController = navController
                 )
             }
+
+            // New screens
+            composable(Screens.Information.route) { InformationScreen(
+                navController = navController
+            ) }
+            composable(Screens.UpgradeToPro.route) {
+                val viewModel: SubscriptionViewModel = hiltViewModel()
+                UpgradeToProScreen(
+                    navController = navController,
+                    viewModel = viewModel
+                ) }
+            composable(Screens.Settings.route) { SettingsScreen(
+                navController = navController
+            ) }
         }
     }
 }
