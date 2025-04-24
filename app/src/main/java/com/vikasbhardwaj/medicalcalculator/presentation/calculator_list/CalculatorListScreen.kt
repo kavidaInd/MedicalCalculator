@@ -19,60 +19,75 @@ import com.vikasbhardwaj.medicalcalculator.R
 import com.vikasbhardwaj.medicalcalculator.data.remote.dto.Calculator
 import com.vikasbhardwaj.medicalcalculator.presentation.SubscriptionStatusViewModel
 import com.vikasbhardwaj.medicalcalculator.presentation.components.ScreenWithDrawer
+import com.vikasbhardwaj.medicalcalculator.presentation.navigation.Screens
 
 @Composable
 fun CalculatorListScreen(
     category: String,
-    viewModel: CalculatorListViewModel = hiltViewModel(),
     onCalculatorClicked: (String) -> Unit,
     navController: NavHostController,
-    subscriptionStatusViewModel: SubscriptionStatusViewModel = hiltViewModel()
+    viewModel: CalculatorListViewModel = hiltViewModel()
 ) {
+    val uiState by viewModel.uiState.collectAsState()
+    val subscriptionViewModel: SubscriptionStatusViewModel = hiltViewModel()
+    val isPro by subscriptionViewModel.isPro.collectAsState(initial = false)
+
     LaunchedEffect(category) {
         viewModel.fetchCalculators(category)
     }
 
-    val uiState by viewModel.uiState.collectAsState()
-    val formattedTitle = category.replaceFirstChar { it.uppercase() }
-    val isPro by subscriptionStatusViewModel.isPro.collectAsState()
-
     ScreenWithDrawer(
         navController = navController,
-        screenTitle = formattedTitle,
-        currentRoute = "calculator_list/$category",
-        showBackButton = true // show back button for this screen
+        screenTitle = category.replaceFirstChar { it.uppercase() },
+        currentRoute = Screens.CalculatorList.createRoute(category),
+        showBackButton = true
     ) { innerPadding ->
-        Box(modifier = Modifier
-            .fillMaxSize()
-            .padding(innerPadding)
-        ) {
-            when {
-                uiState.isLoading -> LoadingState()
-                uiState.errorMessage != null -> ErrorState(
+
+        when {
+            uiState.isLoading -> {
+                LoadingState(modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding))
+            }
+
+            uiState.errorMessage != null -> {
+                ErrorState(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding),
                     errorMessage = uiState.errorMessage?.let { stringResource(id = it) }
                         ?: stringResource(R.string.server_error),
                     onRetry = { viewModel.fetchCalculators(category) }
                 )
-                uiState.calculators.isNotEmpty() -> CalculatorList(
+            }
+
+            uiState.calculators.isNotEmpty() -> {
+                CalculatorList(
                     calculators = uiState.calculators,
                     isSubscribed = isPro,
                     onCalculatorClicked = onCalculatorClicked,
                     onUpgradeRequired = {
-                        navController.navigate("upgrade_to_pro_screen") // Adjust route as needed
-                    }
+                        navController.navigate(Screens.UpgradeToPro.route)
+                    },
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding)
                 )
+            }
 
-                else -> EmptyState()
+            else -> {
+                EmptyState(modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding))
             }
         }
     }
 }
 
-
 @Composable
-fun LoadingState() {
+fun LoadingState(modifier: Modifier = Modifier) {
     Box(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         CircularProgressIndicator(
@@ -84,9 +99,13 @@ fun LoadingState() {
 }
 
 @Composable
-fun ErrorState(errorMessage: String, onRetry: () -> Unit) {
+fun ErrorState(
+    errorMessage: String,
+    onRetry: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -104,18 +123,19 @@ fun ErrorState(errorMessage: String, onRetry: () -> Unit) {
     }
 }
 
+
 @Composable
 fun CalculatorList(
     calculators: List<Calculator>,
     isSubscribed: Boolean,
     onCalculatorClicked: (String) -> Unit,
-    onUpgradeRequired: () -> Unit
+    onUpgradeRequired: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        modifier = modifier.navigationBarsPadding(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        contentPadding = PaddingValues(16.dp)
     ) {
         items(calculators) { calculator ->
             CalculatorCard(
@@ -129,9 +149,9 @@ fun CalculatorList(
 }
 
 @Composable
-fun EmptyState() {
+fun EmptyState(modifier: Modifier = Modifier) {
     Box(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         contentAlignment = Alignment.Center
     ) {
         Text(

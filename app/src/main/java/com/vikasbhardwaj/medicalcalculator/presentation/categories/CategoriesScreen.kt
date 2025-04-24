@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -31,6 +32,7 @@ import com.vikasbhardwaj.medicalcalculator.presentation.SubscriptionStatusViewMo
 import com.vikasbhardwaj.medicalcalculator.presentation.components.DrawerContent
 import com.vikasbhardwaj.medicalcalculator.presentation.components.ErrorView
 import com.vikasbhardwaj.medicalcalculator.presentation.components.LoadingView
+import com.vikasbhardwaj.medicalcalculator.presentation.components.ScreenWithDrawer
 import com.vikasbhardwaj.medicalcalculator.presentation.components.TopAppBarWithMenu
 import com.vikasbhardwaj.medicalcalculator.presentation.navigation.Screens
 import com.vikasbhardwaj.medicalcalculator.presentation.ui.theme.MedCalTheme
@@ -44,8 +46,9 @@ fun CategoriesScreen(
     onCalculatorClicked: (Calculator) -> Unit,
     viewModel: CategoriesViewModel = hiltViewModel(),
     subscriptionStatusViewModel: SubscriptionStatusViewModel = hiltViewModel(),
-    navController: NavHostController
-    ) {
+    navController: NavHostController,
+    modifier: Modifier = Modifier
+) {
     val uiState by viewModel.uiState.collectAsState()
     var searchQuery by rememberSaveable(stateSaver = TextFieldValue.Saver) {
         mutableStateOf(TextFieldValue(""))
@@ -58,7 +61,7 @@ fun CategoriesScreen(
 
     val displayedCalculators = if (searchQuery.text.isBlank()) emptyList() else uiState.searchedCalculators
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    Column(modifier = modifier.fillMaxSize()) {
         SearchBar(searchQuery) { searchQuery = it }
 
         when {
@@ -66,15 +69,15 @@ fun CategoriesScreen(
             uiState.errorMessage != null -> ErrorView(stringResource(uiState.errorMessage ?: R.string.server_error))
             searchQuery.text.isNotBlank() && displayedCalculators.isEmpty() -> ErrorView(stringResource(R.string.no_results))
             else -> {
-                AnimatedVisibility(searchQuery.text.isNotBlank() && displayedCalculators.isNotEmpty()) {
+                AnimatedVisibility(visible = searchQuery.text.isNotBlank() && displayedCalculators.isNotEmpty()) {
                     CalculatorList(
                         calculators = displayedCalculators,
-                        isPro = isPro, // from your SubscriptionStatusViewModel
+                        isPro = isPro,
                         onCalculatorClicked = onCalculatorClicked,
                         onProRequired = { navController.navigate(Screens.UpgradeToPro.route) }
                     )
                 }
-                AnimatedVisibility(searchQuery.text.isBlank()) {
+                AnimatedVisibility(visible = searchQuery.text.isBlank()) {
                     CategoryList(categories = uiState.categories, onCategoryClicked = onCategoryClicked)
                 }
             }
@@ -91,44 +94,30 @@ fun CategoriesScreenWithDrawer(
     viewModel: CategoriesViewModel = hiltViewModel(),
     subscriptionStatusViewModel: SubscriptionStatusViewModel = hiltViewModel()
 ) {
-    val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
-    val scope = rememberCoroutineScope()
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
     val isPro by subscriptionStatusViewModel.isPro.collectAsState()
+    val canNavigateBack = navController.previousBackStackEntry != null
 
-    ModalNavigationDrawer(
-        drawerState = drawerState,
-        drawerContent = {
-            DrawerContent(scope, drawerState, onDrawerItemClicked, currentRoute)
-        }
-    ) {
-        Scaffold(
-            containerColor = MaterialTheme.colorScheme.background,
-            topBar = {
-                TopAppBarWithMenu(scope, drawerState)
-            }
-        ) { innerPadding ->
-            Box(
-                modifier = Modifier
-                    .padding(innerPadding)
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.background)
-            ) {
-                CategoriesScreen(
-                    onCategoryClicked = onCategoryClicked,
-                    onCalculatorClicked = { calculator ->
-                        if (!calculator.isPro!! || isPro) {
-                            onCalculatorClicked(calculator)
-                        } else {
-                            navController.navigate("upgrade_to_pro_screen")
-                        }
-                    },
-                    viewModel = viewModel,
-                    navController = navController
-                )
-            }
-        }
+    ScreenWithDrawer(
+        navController = navController,
+        screenTitle = stringResource(R.string.categories),
+        currentRoute = currentRoute,
+        showBackButton = canNavigateBack
+    ) { innerPadding ->
+        CategoriesScreen(
+            onCategoryClicked = onCategoryClicked,
+            onCalculatorClicked = { calculator ->
+                if (!calculator.isPro!! || isPro) {
+                    onCalculatorClicked(calculator)
+                } else {
+                    navController.navigate("upgrade_to_pro_screen")
+                }
+            },
+            viewModel = viewModel,
+            navController = navController,
+            modifier = Modifier.padding(innerPadding)
+        )
     }
 }
 
@@ -231,7 +220,7 @@ fun CalculatorItem(
             }
             Spacer(modifier = Modifier.height(6.dp))
             Text(
-                text = calculator.description ?: stringResource(R.string.no_description),
+                text = calculator.description,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
                 maxLines = 1,

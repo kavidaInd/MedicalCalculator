@@ -1,18 +1,16 @@
 package com.vikasbhardwaj.medicalcalculator.presentation.navigation
 
+import android.annotation.SuppressLint
 import android.os.Build
 import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
@@ -21,6 +19,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
+import com.vikasbhardwaj.medicalcalculator.presentation.SubscriptionStatusViewModel
 import com.vikasbhardwaj.medicalcalculator.presentation.account.AccountScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.account.AccountViewModel
 import com.vikasbhardwaj.medicalcalculator.presentation.bookmark.BookmarkScreen
@@ -28,6 +27,8 @@ import com.vikasbhardwaj.medicalcalculator.presentation.bookmark.BookmarkViewMod
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_detail.CalculatorDetailScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.calculator_list.CalculatorListScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.categories.CategoriesScreenWithDrawer
+import com.vikasbhardwaj.medicalcalculator.presentation.home.HomeScreen
+import com.vikasbhardwaj.medicalcalculator.presentation.home.HomeViewModel
 import com.vikasbhardwaj.medicalcalculator.presentation.information.InformationScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.settings.SettingsScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.sign_in.SignInScreen
@@ -38,66 +39,18 @@ import com.vikasbhardwaj.medicalcalculator.presentation.util.findActivity
 import com.vikasbhardwaj.medicalcalculator.presentation.welcome.WelcomeScreen
 import com.vikasbhardwaj.medicalcalculator.presentation.welcome.WelcomeViewModel
 
+@SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @RequiresApi(Build.VERSION_CODES.O)
 @Composable
 fun RootNavHost(navController: NavHostController, startDestination: String) {
-    val currentBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = currentBackStackEntry?.destination?.route.orEmpty()
-
-    var selectedItem by rememberSaveable { mutableIntStateOf(0) }
-
-    val bottomNavItems = listOf(
-        Screens.Categories,
-        Screens.Bookmark,
-        Screens.Account
-    )
-
-    val hideBottomBarRoutes = setOf(Screens.Welcome.route, Screens.SignIn.route)
-    val showBottomBar = currentRoute !in hideBottomBarRoutes
-
-    LaunchedEffect(currentRoute) {
-        selectedItem = bottomNavItems.indexOfFirst { it.route == currentRoute }
-            .takeIf { it != -1 } ?: 0
-    }
-
     Scaffold(
-        bottomBar = {
-            if (showBottomBar) {
-                NavigationBar {
-                    bottomNavItems.forEachIndexed { index, screen ->
-                        val selected = selectedItem == index
-                        NavigationBarItem(
-                            icon = {
-                                Icon(
-                                    painter = painterResource(id = screen.icon),
-                                    contentDescription = stringResource(id = screen.label)
-                                )
-                            },
-                            label = { Text(stringResource(id = screen.label)) },
-                            selected = selected,
-                            onClick = {
-                                if (!selected) {
-                                    navController.navigate(screen.route) {
-                                        popUpTo(navController.graph.findStartDestination().id) {
-                                            saveState = true
-                                        }
-                                        launchSingleTop = true
-                                        restoreState = true
-                                    }
-                                }
-                            }
-                        )
-                    }
-                }
-            }
-        },
-        contentWindowInsets = WindowInsets(0.dp)
-    ) { innerPadding->
+        contentWindowInsets = WindowInsets(0),
+    ) {
         NavHost(
+            modifier = Modifier
+                .navigationBarsPadding(),
             navController = navController,
-            startDestination = startDestination,
-            modifier = Modifier.padding(innerPadding)
-
+            startDestination = startDestination
         ) {
             composable(Screens.Welcome.route) {
                 val welcomeViewModel: WelcomeViewModel = hiltViewModel()
@@ -178,7 +131,7 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                             launchSingleTop = true
                         }
                     },
-                    navController = navController,
+                    navController = navController
                 )
             }
 
@@ -192,7 +145,7 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                     onCalculatorClicked = { calculatorId ->
                         navController.navigate(Screens.CalculatorDetail.createRoute(calculatorId))
                     },
-                    navController = navController,
+                    navController = navController
                 )
             }
 
@@ -204,31 +157,47 @@ fun RootNavHost(navController: NavHostController, startDestination: String) {
                 CalculatorDetailScreen(
                     calculatorId = calculatorId,
                     onTitleChange = {},
-                    navController = navController,
+                    navController = navController
                 )
             }
 
             composable(Screens.Bookmark.route) {
                 val viewModel: BookmarkViewModel = hiltViewModel()
-                BookmarkScreen(
-                    viewModel,
-                    navController = navController
-                )
+                BookmarkScreen(viewModel, navController)
             }
 
-            // New screens
-            composable(Screens.Information.route) { InformationScreen(
-                navController = navController
-            ) }
+            composable(Screens.Information.route) {
+                InformationScreen(navController = navController)
+            }
+
             composable(Screens.UpgradeToPro.route) {
                 val viewModel: SubscriptionViewModel = hiltViewModel()
                 UpgradeToProScreen(
                     navController = navController,
                     viewModel = viewModel
-                ) }
-            composable(Screens.Settings.route) { SettingsScreen(
-                navController = navController
-            ) }
+                )
+            }
+
+            composable(Screens.Settings.route) {
+                SettingsScreen(navController = navController)
+            }
+
+            composable(Screens.Home.route) {
+                val homeViewModel: HomeViewModel = hiltViewModel()
+                val subscriptionStatusViewModel: SubscriptionStatusViewModel = hiltViewModel()
+
+                val isPro by subscriptionStatusViewModel.isPro.collectAsState()
+                val calculators by homeViewModel.mostUsedCalculators.collectAsState()
+
+                HomeScreen(
+                    navController = navController,
+                    isPro = isPro,
+                    mostUsedCalculators = calculators,
+                    onUpgradeClick = {
+                        navController.navigate(Screens.UpgradeToPro.route)
+                    }
+                )
+            }
         }
     }
 }

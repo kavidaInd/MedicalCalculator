@@ -18,8 +18,8 @@
       "unit": ["no_unit"],
       "baseUnit": "no_unit",
       "optionsValue": {
-        "Male": "male",
-        "Female": "female"
+        "Male": 1,
+        "Female": 2
       }
     },
     {

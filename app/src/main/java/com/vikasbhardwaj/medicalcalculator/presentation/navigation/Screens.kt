@@ -44,34 +44,40 @@ sealed class Screens(
         fun createRoute(calculatorId: String) = "calculator_detail_screen/$calculatorId"
     }
 
+    data object Home : Screens(
+        route = "home",
+        label = R.string.home_label,
+        icon = R.drawable.home_24px
+    )
+
     data object Account : Screens(
         route = "profile_screen",
         label = R.string.account_label,
-        icon = R.drawable.ic_account_circle_24
+        icon = R.drawable.person_24px
     )
 
     data object Bookmark : Screens(
         route = "bookmarks",
         label = R.string.bookmarks_label,
-        icon = R.drawable.ic_bookmark_24
+        icon = R.drawable.bookmark_24px
     )
 
     // New Screens
     data object Information : Screens(
         route = "information_screen",
         label = R.string.information_label,  // You can add the string resource for "Information"
-        icon = R.drawable.ic_bookmark_24  // You can choose a suitable icon
+        icon = R.drawable.info_24px  // You can choose a suitable icon
     )
 
     data object UpgradeToPro : Screens(
         route = "upgrade_to_pro_screen",
         label = R.string.upgrade_to_pro_label,  // Add the string resource for "Upgrade to Pro"
-        icon = R.drawable.ic_bookmark_24  // You can choose a suitable icon
+        icon = R.drawable.upgrade_24px  // You can choose a suitable icon
     )
 
     data object Settings : Screens(
         route = "settings_screen",
         label = R.string.settings_label,  // Add the string resource for "Settings"
-        icon = R.drawable.ic_bookmark_24  // You can choose a suitable icon
+        icon = R.drawable.settings_24px  // You can choose a suitable icon
     )
 }

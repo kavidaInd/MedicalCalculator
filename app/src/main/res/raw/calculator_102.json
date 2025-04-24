@@ -26,7 +26,10 @@
     },
     {
       "name": "Gender",
-      "options": ["male", "female"],
+      "optionsValue": {
+        "Male": 1,
+        "Female": 0
+      },
       "unit": ["no_unit"],
       "baseUnit": "male",
       "type": "radio"

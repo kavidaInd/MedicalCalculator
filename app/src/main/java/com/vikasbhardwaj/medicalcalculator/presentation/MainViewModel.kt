@@ -31,7 +31,7 @@ class MainViewModel @Inject constructor(
 
             _startDestination.value = when {
                 !isOnboardingCompleted -> Screens.Welcome.route
-                isUserLoggedIn -> Screens.Categories.route
+                isUserLoggedIn -> Screens.Home.route
                 else -> Screens.SignIn.route
             }
 

@@ -19,8 +19,8 @@ android {
         applicationId = "com.vikasbhardwaj.medicalcalculator"
         minSdk = 24
         targetSdk = 35
-        versionCode = 10206
-        versionName = "1.2.6"
+        versionCode = 10300
+        versionName = "1.3.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

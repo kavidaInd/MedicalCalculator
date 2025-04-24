@@ -60,8 +60,14 @@ fun DrawerContent(
     onDrawerItemClicked: (String) -> Unit,
     currentRoute: String?
 ) {
-    val drawerWidth = (LocalConfiguration.current.screenWidthDp.dp * 2) / 3
-    val drawerScreens = listOf(Screens.Categories, Screens.Bookmark, Screens.Account, Screens.Information,Screens.Settings, Screens.UpgradeToPro)
+    val drawerWidth = (LocalConfiguration.current.screenWidthDp.dp * 3) / 4
+    val drawerScreens = listOf(
+        Screens.Bookmark,
+        Screens.Account,
+        Screens.Information,
+//        Screens.Settings,
+        Screens.UpgradeToPro
+    )
 
     ModalDrawerSheet(modifier = Modifier.width(drawerWidth)) {
         Column {
