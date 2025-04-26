@@ -21,13 +21,15 @@
     "id": "504",
     "name": "Urine Anion Gap Calculator",
     "description": "Estimate urine anion gap for metabolic acidosis",
-    "categoryId": "4"
+    "categoryId": "4",
+    "isPro": true
   },
   {
     "id": "505",
     "name": "Fractional Excretion of Sodium (FENa) Calculator",
     "description": "Calculate FENa for differential diagnosis of acute kidney injury",
-    "categoryId": "4"
+    "categoryId": "4",
+    "isPro": true
   },
   {
     "id": "506",
@@ -51,7 +53,8 @@
     "id": "509",
     "name": "Hyperkalemia Management Calculator",
     "description": "Guide hyperkalemia treatment based on severity",
-    "categoryId": "4"
+    "categoryId": "4",
+    "isPro": true
   },
   {
     "id": "510",

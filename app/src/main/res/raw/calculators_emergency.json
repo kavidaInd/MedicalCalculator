@@ -21,19 +21,22 @@
     "id": "2405",
     "name": "NEXUS Criteria Calculator",
     "description": "Determine the need for cervical spine imaging using the NEXUS criteria.",
-    "categoryId": "24"
+    "categoryId": "24",
+    "isPro": true
   },
   {
     "id": "2406",
     "name": "Canadian CT Head Rule",
     "description": "Assess the necessity of a CT scan for head trauma using the Canadian CT Head Rule.",
-    "categoryId": "24"
+    "categoryId": "24",
+    "isPro": true
   },
   {
     "id": "2407",
     "name": "Parkland Formula Calculator",
     "description": "Calculate fluid resuscitation requirements for burn patients using the Parkland Formula.",
-    "categoryId": "24"
+    "categoryId": "24",
+    "isPro": true
   },
   {
     "id": "2408",
@@ -45,12 +48,14 @@
     "id": "2409",
     "name": "qSOFA Score Calculator",
     "description": "Estimate the risk of sepsis using the quick Sequential Organ Failure Assessment (qSOFA) score.",
-    "categoryId": "24"
+    "categoryId": "24",
+    "isPro": true
   },
   {
     "id": "2410",
     "name": "APGAR Score Calculator",
     "description": "Assess the health status of newborns using the APGAR score.",
-    "categoryId": "24"
+    "categoryId": "24",
+    "isPro": true
   }
 ]

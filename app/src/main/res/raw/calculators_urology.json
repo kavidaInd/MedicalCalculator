@@ -9,7 +9,8 @@
     "id": "1402",
     "name": "Prostate Volume Calculator",
     "description": "Calculate prostate volume based on ultrasound dimensions.",
-    "categoryId": "14"
+    "categoryId": "14",
+    "isPro": true
   },
   {
     "id": "1403",
@@ -45,7 +46,8 @@
     "id": "1408",
     "name": "Post-Void Residual Volume Calculator",
     "description": "Evaluate post-void residual bladder volume.",
-    "categoryId": "14"
+    "categoryId": "14",
+    "isPro": true
   },
   {
     "id": "1409",

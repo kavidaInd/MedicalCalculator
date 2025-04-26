@@ -39,25 +39,29 @@
     "id": "107",
     "name": "QTc Interval Calculator",
     "description": "Calculate the corrected QT interval using Bazett's formula.",
-    "categoryId": "1"
+    "categoryId": "1",
+    "isPro": true
   },
   {
     "id": "108",
     "name": "CHA2DS2-VASc Score Calculator",
     "description": "Estimate the risk of stroke in patients with atrial fibrillation using the CHA2DS2-VASc Score.",
-    "categoryId": "1"
+    "categoryId": "1",
+    "isPro": true
   },
   {
     "id": "109",
     "name": "HAS-BLED Score Calculator",
     "description": "Evaluate the risk of bleeding in patients on anticoagulation therapy using the HAS-BLED Score.",
-    "categoryId": "1"
+    "categoryId": "1",
+    "isPro": true
   },
   {
     "id": "110",
     "name": "Framingham Risk Score Calculator",
     "description": "Estimate the 10-year cardiovascular disease risk using the Framingham Risk Score.",
-    "categoryId": "1"
+    "categoryId": "1",
+    "isPro": true
   },
   {
     "id": "111",
@@ -87,7 +91,8 @@
     "id": "116",
     "name": "Cardiac Index Calculator",
     "description": "Calculate the cardiac index by dividing cardiac output by body surface area.",
-    "categoryId": "1"
+    "categoryId": "1",
+    "isPro": true
   },
   {
     "id": "117",
@@ -99,12 +104,14 @@
     "id": "118",
     "name": "Aortic Valve Area Calculator",
     "description": "Estimate the aortic valve area using the continuity equation.",
-    "categoryId": "1"
+    "categoryId": "1",
+    "isPro": true
   },
   {
     "id": "119",
     "name": "LV Mass Index Calculator",
     "description": "Calculate the left ventricular mass index (LVMI) for assessing left ventricular hypertrophy.",
-    "categoryId": "1"
+    "categoryId": "1",
+    "isPro": true
   }
 ]

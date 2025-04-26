@@ -15,7 +15,8 @@
     "id": "803",
     "name": "Prostate Cancer Risk Calculator",
     "description": "Assess the risk of prostate cancer based on PSA levels and other factors.",
-    "categoryId": "6"
+    "categoryId": "6",
+    "isPro": true
   },
   {
     "id": "804",
@@ -45,7 +46,8 @@
     "id": "808",
     "name": "Neutropenia Risk Calculator",
     "description": "Assess the risk of neutropenia in patients undergoing chemotherapy.",
-    "categoryId": "6"
+    "categoryId": "6",
+    "isPro": true
   },
   {
     "id": "809",

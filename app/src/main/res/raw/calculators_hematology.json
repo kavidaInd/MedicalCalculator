@@ -51,7 +51,8 @@
     "id": "709",
     "name": "Ferritin Index Calculator",
     "description": "Evaluate iron storage and diagnose anemia.",
-    "categoryId": "6"
+    "categoryId": "6",
+    "isPro": true
   },
   {
     "id": "710",

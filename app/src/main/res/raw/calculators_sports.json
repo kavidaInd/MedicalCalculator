@@ -33,7 +33,8 @@
     "id": "2506",
     "name": "VO2 Max Estimator",
     "description": "Estimate VO2 max to evaluate cardiovascular fitness.",
-    "categoryId": "25"
+    "categoryId": "25",
+    "isPro": true
   },
   {
     "id": "2507",

@@ -68,7 +68,7 @@ fun InformationScreen(navController: NavHostController) {
                             MedCalc was developed by **Vikas Bhardwaj**, an experienced software developer with a passion for building tools that help professionals in the healthcare industry.
                             
                             ## Contact Information:
-                            - Email: vikas.bhardwaj@example.com
+                            - Email: info@vikasbhardwaj.in
                             - Website: [www.vikasbhardwaj.in](http://www.vikasbhardwaj.in)
                             - Developer Profile: RDKV
                         """.trimIndent()

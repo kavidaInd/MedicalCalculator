@@ -3,7 +3,8 @@
     "id": "601",
     "name": "Child-Pugh Score",
     "description": "Assess the severity of chronic liver disease.",
-    "categoryId": "5"
+    "categoryId": "5",
+    "isPro": true
   },
   {
     "id": "602",
@@ -15,13 +16,15 @@
     "id": "603",
     "name": "Glasgow-Blatchford Score",
     "description": "Evaluate the risk of upper gastrointestinal bleeding.",
-    "categoryId": "5"
+    "categoryId": "5",
+    "isPro": true
   },
   {
     "id": "604",
     "name": "Pancreatitis Severity Calculator",
     "description": "Estimate the severity of acute pancreatitis.",
-    "categoryId": "5"
+    "categoryId": "5",
+    "isPro": true
   },
   {
     "id": "605",

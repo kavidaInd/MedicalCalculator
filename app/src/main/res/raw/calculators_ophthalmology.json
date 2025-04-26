@@ -15,7 +15,8 @@
     "id": "1603",
     "name": "Axial Length to IOL Power",
     "description": "Calculate intraocular lens power using axial length and keratometry readings.",
-    "categoryId": "16"
+    "categoryId": "16",
+    "isPro": true
   },
   {
     "id": "1604",
@@ -27,6 +28,7 @@
     "id": "1605",
     "name": "Glaucoma Risk Assessment",
     "description": "Assess the risk of developing glaucoma based on clinical parameters.",
-    "categoryId": "16"
+    "categoryId": "16",
+    "isPro": true
   }
 ]

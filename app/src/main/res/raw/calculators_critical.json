@@ -3,13 +3,15 @@
     "id": "2301",
     "name": "APACHE II Score Calculator",
     "description": "Estimate ICU mortality based on Acute Physiology and Chronic Health Evaluation II score.",
-    "categoryId": "23"
+    "categoryId": "23",
+    "isPro": true
   },
   {
     "id": "2302",
     "name": "SOFA Score Calculator",
     "description": "Calculate Sequential Organ Failure Assessment (SOFA) score for ICU patients.",
-    "categoryId": "23"
+    "categoryId": "23",
+    "isPro": true
   },
   {
     "id": "2303",
@@ -21,7 +23,8 @@
     "id": "2304",
     "name": "Ranson's Criteria Calculator",
     "description": "Evaluate severity and mortality risk in acute pancreatitis.",
-    "categoryId": "23"
+    "categoryId": "23",
+    "isPro": true
   },
   {
     "id": "2305",

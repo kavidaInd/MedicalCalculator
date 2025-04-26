@@ -33,7 +33,8 @@
     "id": "2206",
     "name": "Serum Osmolality Calculator",
     "description": "Estimate serum osmolality to assess hydration and electrolyte balance.",
-    "categoryId": "22"
+    "categoryId": "22",
+    "isPro": true
   },
   {
     "id": "2207",
@@ -45,7 +46,8 @@
     "id": "2208",
     "name": "Creatinine Clearance Calculator",
     "description": "Estimate glomerular filtration rate using creatinine levels.",
-    "categoryId": "22"
+    "categoryId": "22",
+    "isPro": true
   },
   {
     "id": "2210",

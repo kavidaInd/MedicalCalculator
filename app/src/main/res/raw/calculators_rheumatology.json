@@ -3,7 +3,8 @@
     "id": "1001",
     "name": "DAS28 Score Calculator",
     "description": "Calculate the Disease Activity Score (DAS28) for rheumatoid arthritis",
-    "categoryId": "10"
+    "categoryId": "10",
+    "isPro": true
   },
   {
     "id": "1002",
@@ -15,7 +16,8 @@
     "id": "1003",
     "name": "BASDAI Calculator",
     "description": "Calculate the Bath Ankylosing Spondylitis Disease Activity Index (BASDAI)",
-    "categoryId": "10"
+    "categoryId": "10",
+    "isPro": true
   },
   {
     "id": "1004",
@@ -45,12 +47,14 @@
     "id": "1008",
     "name": "ASDAS Calculator",
     "description": "Assess Ankylosing Spondylitis Disease Activity Score (ASDAS)",
-    "categoryId": "10"
+    "categoryId": "10",
+    "isPro": true
   },
   {
     "id": "1010",
     "name": "Fibromyalgia Impact Calculator",
     "description": "Evaluate the impact of fibromyalgia using standard scoring systems",
-    "categoryId": "10"
+    "categoryId": "10",
+    "isPro": true
   }
 ]

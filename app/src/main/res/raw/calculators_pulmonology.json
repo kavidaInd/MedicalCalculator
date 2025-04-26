@@ -21,13 +21,15 @@
     "id": "404",
     "name": "Oxygen Flow Rate Calculator",
     "description": "Determine the appropriate oxygen flow rate for patients.",
-    "categoryId": "3"
+    "categoryId": "3",
+    "isPro": true
   },
   {
     "id": "405",
     "name": "Pulmonary Embolism Severity Index (PESI)",
     "description": "Assess the severity of pulmonary embolism and estimate mortality risk.",
-    "categoryId": "3"
+    "categoryId": "3",
+    "isPro": true
   },
   {
     "id": "406",
@@ -45,7 +47,8 @@
     "id": "408",
     "name": "Peak Flow Prediction Calculator",
     "description": "Estimate peak expiratory flow for asthma management.",
-    "categoryId": "3"
+    "categoryId": "3",
+    "isPro": true
   },
   {
     "id": "409",

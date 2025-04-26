@@ -21,13 +21,15 @@
     "id": "904",
     "name": "Pneumonia Severity Index (PSI)",
     "description": "Estimate the severity of pneumonia and guide management.",
-    "categoryId": "8"
+    "categoryId": "8",
+    "isPro": true
   },
   {
     "id": "905",
     "name": "CURB-65 Score",
     "description": "Assess mortality risk in community-acquired pneumonia (CAP).",
-    "categoryId": "8"
+    "categoryId": "8",
+    "isPro": true
   },
   {
     "id": "906",
@@ -51,7 +53,8 @@
     "id": "909",
     "name": "Hepatitis Severity Score",
     "description": "Estimate the severity of hepatitis infection using lab values.",
-    "categoryId": "8"
+    "categoryId": "8",
+    "isPro": true
   },
   {
     "id": "910",

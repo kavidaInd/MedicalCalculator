@@ -27,13 +27,15 @@
     "id": "1305",
     "name": "Melanoma Risk Calculator",
     "description": "Estimate the risk of melanoma using patient risk factors.",
-    "categoryId": "13"
+    "categoryId": "13",
+    "isPro": true
   },
   {
     "id": "1306",
     "name": "Nail Psoriasis Severity Index (NAPSI)",
     "description": "Evaluate the severity of nail psoriasis.",
-    "categoryId": "13"
+    "categoryId": "13",
+    "isPro": true
   },
   {
     "id": "1307",
@@ -51,6 +53,7 @@
     "id": "1309",
     "name": "Erythema Nodosum Score",
     "description": "Evaluate and track erythema nodosum severity.",
-    "categoryId": "13"
+    "categoryId": "13",
+    "isPro": true
   }
 ]

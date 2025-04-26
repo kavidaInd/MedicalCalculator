@@ -1,7 +1,7 @@
 [
   {
     "id": "302",
-    "name": "A1C Calculator",
+    "name": "A1C-Glucose Calculator",
     "description": "Estimates long-term blood sugar levels based on glycated hemoglobin assessments.",
     "categoryId": "3"
   },
@@ -15,13 +15,15 @@
     "id": "304",
     "name": "Free Androgen Index (FAI) Calculator",
     "description": "Calculates the FAI ratio used in screening for abnormal androgen status.",
-    "categoryId": "3"
+    "categoryId": "3",
+    "isPro": true
   },
   {
     "id": "305",
     "name": "Insulin Dosage Calculator",
     "description": "Assists in determining total mealtime insulin doses, including carbohydrate coverage and correction doses.",
-    "categoryId": "3"
+    "categoryId": "3",
+    "isPro": true
   },
   {
     "id": "306",
@@ -33,7 +35,8 @@
     "id": "307",
     "name": "Burch-Wartofsky Point Scale (BWPS) Calculator",
     "description": "Predicts the likelihood of thyroid storm in thyrotoxic patients.",
-    "categoryId": "3"
+    "categoryId": "3",
+    "isPro": true
   },
   {
     "id": "308",
@@ -45,13 +48,15 @@
     "id": "309",
     "name": "Adrenal Nodule MRI Calculator",
     "description": "Helps differentiate between adenomas and malignant adrenal tumors using MRI data.",
-    "categoryId": "3"
+    "categoryId": "3",
+    "isPro": true
   },
   {
     "id": "310",
     "name": "Hyponatremia Correction Infusate Rate Calculator",
     "description": "Aids in correcting hyponatremia based on patient-specific clinical data.",
-    "categoryId": "3"
+    "categoryId": "3",
+    "isPro": true
   },
   {
     "id": "311",
@@ -69,7 +74,8 @@
     "id": "313",
     "name": "Fractional Excretion of Calcium (FeCa) Calculator",
     "description": "Assesses calcium excretion to differentiate between conditions like familial hypocalciuric hypercalcemia and primary hyperparathyroidism.",
-    "categoryId": "3"
+    "categoryId": "3",
+    "isPro": true
   },
   {
     "id": "314",
@@ -87,7 +93,8 @@
     "id": "318",
     "name": "Plasma Sodium Concentration Correction Calculator",
     "description": "Adjusts sodium concentration readings in the presence of hyperglycemia.",
-    "categoryId": "3"
+    "categoryId": "3",
+    "isPro": true
   },
   {
     "id": "319",

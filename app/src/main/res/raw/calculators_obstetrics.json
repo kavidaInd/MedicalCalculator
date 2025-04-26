@@ -3,7 +3,8 @@
     "id": "1203",
     "name": "Bishop Score Calculator",
     "description": "Assess the readiness of the cervix for labor induction using the Bishop Score.",
-    "categoryId": "12"
+    "categoryId": "12",
+    "isPro": true
   },
   {
     "id": "1204",
@@ -15,7 +16,8 @@
     "id": "1205",
     "name": "Preeclampsia Risk Calculator",
     "description": "Estimate the risk of developing preeclampsia during pregnancy.",
-    "categoryId": "12"
+    "categoryId": "12",
+    "isPro": true
   },
   {
     "id": "1207",
@@ -27,7 +29,8 @@
     "id": "1208",
     "name": "Amniotic Fluid Index (AFI) Calculator",
     "description": "Calculate the AFI using ultrasound measurements to evaluate amniotic fluid levels.",
-    "categoryId": "12"
+    "categoryId": "12",
+    "isPro": true
   },
   {
     "id": "1209",

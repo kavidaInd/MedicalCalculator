@@ -15,7 +15,8 @@
     "id": "1503",
     "name": "Bone Mineral Density (BMD) T-Score Calculator",
     "description": "Evaluate bone density and assess osteoporosis risk.",
-    "categoryId": "15"
+    "categoryId": "15",
+    "isPro": true
   },
   {
     "id": "1504",
@@ -33,7 +34,8 @@
     "id": "1506",
     "name": "Scoliosis Cobb Angle Calculator",
     "description": "Determine the Cobb angle for scoliosis assessment.",
-    "categoryId": "15"
+    "categoryId": "15",
+    "isPro": true
   },
   {
     "id": "1507",
@@ -45,7 +47,8 @@
     "id": "1508",
     "name": "Pelvic Fracture Classification Calculator",
     "description": "Classify pelvic fractures using Tile or Young-Burgess classification.",
-    "categoryId": "15"
+    "categoryId": "15",
+    "isPro": true
   },
   {
     "id": "1509",

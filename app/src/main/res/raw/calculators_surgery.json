@@ -39,7 +39,8 @@
     "id": "2008",
     "name": "Wound Healing Time Estimator",
     "description": "Estimate the healing time for surgical wounds.",
-    "categoryId": "20"
+    "categoryId": "20",
+    "isPro": true
   },
   {
     "id": "2009",
@@ -51,6 +52,7 @@
     "id": "2010",
     "name": "Gallstone Probability Calculator",
     "description": "Estimate the probability of gallstones based on symptoms and test results.",
-    "categoryId": "20"
+    "categoryId": "20",
+    "isPro": true
   }
 ]

@@ -51,12 +51,14 @@
     "id": "209",
     "name": "Cerebral Perfusion Pressure (CPP) Calculator",
     "description": "Calculate cerebral perfusion pressure",
-    "categoryId": "2"
+    "categoryId": "2",
+    "isPro": true
   },
   {
     "id": "210",
     "name": "Carotid Stenosis Risk Calculator",
     "description": "Evaluate the risk of carotid artery stenosis",
-    "categoryId": "2"
+    "categoryId": "2",
+    "isPro": true
   }
 ]

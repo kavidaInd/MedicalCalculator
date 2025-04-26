@@ -33,7 +33,8 @@
     "id": "1706",
     "name": "Sinusitis Severity Score",
     "description": "Quantify sinusitis symptoms and severity.",
-    "categoryId": "17"
+    "categoryId": "17",
+    "isPro": true
   },
   {
     "id": "1707",
@@ -51,7 +52,8 @@
     "id": "1709",
     "name": "Reflux Symptom Index (RSI)",
     "description": "Assess symptoms of laryngopharyngeal reflux.",
-    "categoryId": "17"
+    "categoryId": "17",
+    "isPro": true
   },
   {
     "id": "1710",
