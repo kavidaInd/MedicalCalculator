@@ -23,6 +23,7 @@ android {
         versionName = "1.3.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        testInstrumentationRunnerArguments["clearPackageData"] = "true"
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -36,13 +37,17 @@ android {
             "NEWS_BASE_URL",
             properties.getProperty("NEWS_BASE_URL", "http://10.0.2.2/wordpress/wp-json/calculator/v1/").quote()
         )
+
+        // Add build config for billing
+        buildConfigField("String", "BILLING_PREMIUM_SKU", "\"monthly\"")
+        buildConfigField("String", "BILLING_YEARLY_SKU", "\"yearly\"")
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = true // Enable ProGuard for release builds
+            isMinifyEnabled = true
+            isShrinkResources = true
 
-            // 🔧 Add this block for native debug symbols
             ndk {
                 debugSymbolLevel = "FULL"
             }
@@ -52,25 +57,42 @@ android {
                 "proguard-rules.pro"
             )
         }
+
+        debug {
+            applicationIdSuffix = ""
+            versionNameSuffix = ""
+            isDebuggable = true
+        }
     }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        isCoreLibraryDesugaringEnabled = true
     }
 
-    kotlinOptions {
-        jvmTarget = "17"
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+            freeCompilerArgs.addAll(
+                listOf(
+                    "-opt-in=kotlin.RequiresOptIn",
+                    "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
+                    "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi",
+                    "-opt-in=androidx.compose.animation.ExperimentalAnimationApi"
+                )
+            )
+        }
     }
+
 
     buildFeatures {
         compose = true
         buildConfig = true
-        viewBinding = true
     }
 
     composeOptions {
-        kotlinCompilerExtensionVersion = libs.versions.compose.get() // Fetch from BOM
+        kotlinCompilerExtensionVersion = libs.versions.compose.get()
     }
 
     packaging {
@@ -79,102 +101,108 @@ android {
             excludes += "/META-INF/DEPENDENCIES"
             excludes += "/META-INF/LICENSE"
             excludes += "/META-INF/NOTICE"
+            excludes += "**/attach_hotspot_windows.dll"
+            excludes += "META-INF/licenses/**"
+            excludes += "META-INF/AL2.0"
+            excludes += "META-INF/LGPL2.1"
         }
     }
 
-    dependenciesInfo {
-        includeInApk = true
-        includeInBundle = true
+    testOptions {
+        execution = "ANDROIDX_TEST_ORCHESTRATOR"
+        unitTests {
+            isIncludeAndroidResources = true
+        }
     }
-
-    buildToolsVersion = "35.0.0"
 }
 
 dependencies {
+    // Core Android
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
+
+    // Compose BOM
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.foundation)
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
-    implementation(libs.room.runtime)
-    implementation(libs.kotlinx.metadata.jvm)
-    implementation(libs.androidx.work.runtime.ktx)
-    implementation(libs.androidx.room.ktx)
-    implementation(libs.firebase.crashlytics.ktx)
-    implementation(libs.firebase.analytics.ktx)
-    implementation(libs.androidx.runtime.livedata)
+//    implementation(libs.androidx.material.icons.extended)
 
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.ui.test.junit4)
-    debugImplementation(libs.androidx.ui.tooling)
-    debugImplementation(libs.androidx.ui.test.manifest)
-    implementation(libs.gson)
-
+    // Compose Navigation & Animation
+    implementation(libs.androidx.navigation.compose)
     implementation(libs.accompanist.navigation.animation)
 
-    // Hilt
+    // Room Database
+    implementation(libs.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+
+    // WorkManager
+    implementation(libs.androidx.work.runtime.ktx)
+
+    // Firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.crashlytics.ktx)
+    implementation(libs.firebase.analytics.ktx)
+    implementation(libs.firebase.auth.ktx)
+    implementation(libs.firebase.firestore.ktx)
+    implementation(libs.firebase.performance.ktx)
+
+    // Play Services
+    implementation(libs.play.services.auth)
+    implementation(libs.play.review.ktx)
+
+    // Google Billing
+    implementation(libs.billing.ktx)
+
+    // Hilt DI
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
-    ksp(libs.androidx.hilt.compiler)
-    ksp(libs.androidx.room.compiler)
     implementation(libs.hilt.navigation.compose)
+    ksp(libs.androidx.hilt.compiler)
 
-    implementation(libs.billing.ktx) // Or latest
-
-    // Coil
-    implementation(libs.coil.compose)
-
-    // Retrofit
+    // Network
     implementation(libs.retrofit)
     implementation(libs.converter.moshi)
     implementation(libs.moshi.kotlin)
     implementation(libs.logging.interceptor)
 
-    // Splash API
-    implementation(libs.androidx.core.splashscreen)
+    // Image Loading
+    implementation(libs.coil.compose)
 
-    // Compose Navigation
-    implementation(libs.androidx.navigation.compose)
-
-    // Lottie
+    // UI Components
+    implementation(libs.androidx.core.splashscreen.v101)
     implementation(libs.lottie.compose)
-
-    // Paging
     implementation(libs.androidx.paging.compose)
 
-    // Firebase Auth
-    implementation(libs.firebase.auth.ktx)
-
-    // Play Services Auth
-    implementation(libs.play.services.auth)
-
-    // Credentials
-    implementation(libs.androidx.credentials)
-    implementation(libs.androidx.credentials.play.services.auth)
-
-    // Identity
-    implementation(libs.googleid)
-
-    // Firebase Firestore
-    implementation(libs.firebase.firestore)
-    implementation(libs.firebase.performance.ktx)
-
-    // DataStore
+    // Data Storage
     implementation(libs.androidx.datastore.preferences)
 
-    // Icons Extended
-    implementation(libs.androidx.material.icons.extended.android)
+    // Utilities
+    implementation(libs.gson)
+    implementation(libs.timber)
     implementation(libs.mariuszgromada.mathparser.org.mxparser)
     implementation(libs.compose.markdown)
 
-    implementation(libs.timber)
+    // LiveData for Compose
+    implementation(libs.androidx.runtime.livedata)
+
+    // Java 8+ API desugaring
+    coreLibraryDesugaring(libs.android.desugarJdkLibs)
+
+    // Testing
+    testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.androidx.ui.test.junit4)
+
+    // Debug
+    debugImplementation(libs.androidx.ui.tooling)
+    debugImplementation(libs.androidx.ui.test.manifest)
     debugImplementation(libs.leakcanary.android)
 }
 
