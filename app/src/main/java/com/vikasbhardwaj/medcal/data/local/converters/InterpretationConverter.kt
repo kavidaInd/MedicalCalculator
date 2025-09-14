@@ -7,14 +7,14 @@ import com.google.gson.reflect.TypeToken
 import com.vikasbhardwaj.medcal.data.remote.dto.Interpretation
 
 @ProvidedTypeConverter
-class InterpretationConverter {
+public class InterpretationConverter {
     @TypeConverter
-    fun fromList(value: List<Interpretation>?): String {
+    public fun fromList(value: List<Interpretation>?): String {
         return Gson().toJson(value)
     }
 
     @TypeConverter
-    fun toList(value: String): List<Interpretation>? {
+    public fun toList(value: String): List<Interpretation>? {
         val type = object : TypeToken<List<Interpretation>>() {}.type
         return Gson().fromJson(value, type)
     }

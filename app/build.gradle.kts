@@ -1,5 +1,3 @@
-import com.android.build.api.dsl.Packaging
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -19,8 +17,8 @@ android {
         applicationId = "com.vikasbhardwaj.medcal"
         minSdk = 23
         targetSdk = 36
-        versionCode = 42
-        versionName = "1.4.0"
+        versionCode = 45
+        versionName = "1.4.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -84,6 +82,9 @@ android {
     testOptions {
         unitTests.isReturnDefaultValues = true
     }
+    kotlinOptions {
+        freeCompilerArgs = listOf("-XXLanguage:+PropertyParamAnnotationDefaultTargetMode")
+    }
 }
 
 dependencies {
@@ -101,8 +102,10 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.accompanist.navigation.animation)
     implementation(libs.androidx.material.icons.extended.android)
+    implementation(libs.googleid)
     debugImplementation(libs.androidx.ui.tooling)
     debugImplementation(libs.androidx.ui.test.manifest)
+    implementation(libs.androidx.core.splashscreen)
 
     // Lifecycle + ViewModel
     implementation(libs.lifecycle.viewmodel.ktx)
@@ -112,6 +115,7 @@ dependencies {
     implementation(libs.hilt.android)
     ksp(libs.hilt.android.compiler)
     implementation(libs.hilt.navigation.compose)
+    implementation(libs.gson)
 
     // Room
     implementation(libs.room.runtime)
@@ -142,10 +146,13 @@ dependencies {
 
     // Play Services Auth
     implementation(libs.play.services.auth)
-
+    implementation(libs.androidx.credentials.play.services.auth)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.paging.compose)
+    implementation(libs.androidx.runtime.livedata)
     // WorkManager
     implementation(libs.androidx.work.runtime.ktx)
-
+    implementation(libs.mariuszgromada.mathparser.org.mxparser)
     // Other utilities
     implementation(libs.timber)
     debugImplementation(libs.leakcanary.android)

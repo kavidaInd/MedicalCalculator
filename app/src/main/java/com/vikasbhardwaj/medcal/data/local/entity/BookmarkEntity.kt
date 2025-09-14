@@ -4,12 +4,12 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "bookmarks")
-data class BookmarkEntity(
+public data class BookmarkEntity(
     @PrimaryKey val calculatorId: String,
     val calculatorName: String,
     val categoryId: String // 🔹 Change this from categoryName to categoryId
 ) {
-    fun toCalculator(): CalculatorEntity {
+    public fun toCalculator(): CalculatorEntity {
         return CalculatorEntity(
             id = calculatorId,
             name = calculatorName,

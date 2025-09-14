@@ -7,16 +7,16 @@ import androidx.room.Query
 import com.vikasbhardwaj.medcal.data.local.entity.CalculatorDetailEntity
 
 @Dao
-interface CalculatorDetailsDao {
+public interface CalculatorDetailsDao {
     // Insert & Update
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertCalculatorDetail(calculatorDetail: CalculatorDetailEntity)
+    public suspend fun insertCalculatorDetail(calculatorDetail: CalculatorDetailEntity)
 
     // Get Data
     @Query("SELECT * FROM calculator_details WHERE id = :calculatorId")
-    suspend fun getCalculatorDetail(calculatorId: String): CalculatorDetailEntity?
+    public suspend fun getCalculatorDetail(calculatorId: String): CalculatorDetailEntity?
 
     // Delete
     @Query("DELETE FROM calculator_details")
-    suspend fun clearCalculatorDetails()
+    public suspend fun clearCalculatorDetails()
 }

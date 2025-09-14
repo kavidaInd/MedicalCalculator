@@ -4,20 +4,20 @@ import androidx.room.*
 import com.vikasbhardwaj.medcal.data.local.entity.*
 
 @Dao
-interface CalculatorDao {
+public interface CalculatorDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertCalculators(calculators: List<CalculatorEntity>)
+    public suspend fun insertCalculators(calculators: List<CalculatorEntity>)
 
     @Query("SELECT * FROM calculators WHERE categoryId = :categoryId")
-    suspend fun getCalculators(categoryId: String): List<CalculatorEntity>
+    public suspend fun getCalculators(categoryId: String): List<CalculatorEntity>
 
     @Query("DELETE FROM calculators")
-    suspend fun clearCalculators()
+    public suspend fun clearCalculators()
 
     @Query("SELECT * FROM calculators WHERE name LIKE '%' || :query || '%'")
-    suspend fun searchCalculators(query: String): List<CalculatorEntity>
+    public suspend fun searchCalculators(query: String): List<CalculatorEntity>
 
     @Query("SELECT * FROM calculators")
-    suspend fun getAllCalculators(): List<CalculatorEntity>
+    public suspend fun getAllCalculators(): List<CalculatorEntity>
 }

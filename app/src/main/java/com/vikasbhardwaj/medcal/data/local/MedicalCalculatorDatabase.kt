@@ -21,10 +21,10 @@ import com.vikasbhardwaj.medcal.data.local.entity.*
     exportSchema = false
 )
 
-abstract class MedicalCalculatorDatabase : RoomDatabase() {
-    abstract fun calculatorDao(): CalculatorDao
-    abstract fun categoryDao(): CategoryDao
-    abstract fun calculatorDetailDao(): CalculatorDetailsDao
-    abstract fun lastUpdateDao(): LastUpdateDao
-    abstract fun bookmarkDao(): BookmarkDao
+public abstract class MedicalCalculatorDatabase : RoomDatabase() {
+    public abstract fun calculatorDao(): CalculatorDao
+    public abstract fun categoryDao(): CategoryDao
+    public abstract fun calculatorDetailDao(): CalculatorDetailsDao
+    public abstract fun lastUpdateDao(): LastUpdateDao
+    public abstract fun bookmarkDao(): BookmarkDao
 }

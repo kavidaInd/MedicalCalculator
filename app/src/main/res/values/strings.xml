@@ -1,5 +1,6 @@
 <resources>
-    <string name="app_name">Medical Calculator</string>
+    <!-- ===== EXISTING STRINGS (Enhanced & Fixed) ===== -->
+    <string name="app_name">Medical Calculator Pro</string>
     <string name="first_onboarding_title">Access reliable medical calculators</string>
     <string name="second_onboarding_title">All your clinical tools in one place</string>
     <string name="third_onboarding_title">Evidence-based, offline, and easy to use</string>
@@ -8,12 +9,14 @@
     <string name="back">Back</string>
     <string name="done">Done</string>
     <string name="sign_in_with_google">Sign in with Google</string>
-    <string name="sign_in_with_google_loading">Sign in you</string>
+    <string name="sign_in_with_google_loading">Signing you in…</string>
     <string name="news_icon">Icon</string>
     <string name="sign_in_desc">Save your bookmarks and access personalized medical tools</string>
     <string name="web_client_id">292101499760-kc3mk4rikg2n8qfni957cbg7hffiqav1.apps.googleusercontent.com</string>
     <string name="default_web_client_id">292101499760-kc3mk4rikg2n8qfni957cbg7hffiqav1.apps.googleusercontent.com</string>
-    <string name="sign_in_successfully">Sign in successfully</string>
+    <string name="sign_in_successfully">Sign in successful</string>
+
+    <!-- Generic Categories (Legacy Support) -->
     <string name="general">General</string>
     <string name="business">Business</string>
     <string name="entertainment">Entertainment</string>
@@ -21,55 +24,364 @@
     <string name="science">Science</string>
     <string name="sports">Sports</string>
     <string name="technology">Technology</string>
-    <string name="the_request_timed_out">The request timed out</string>
-    <string name="too_many_requests">Too many requests</string>
-    <string name="unauthorized">Unauthorized. Problem with API key</string>
-    <string name="youve_hit_your_rate_limit">You\'ve hit your rate limit</string>
-    <string name="no_internet">Couldn\'t reach server. Check your internet connection.</string>
-    <string name="server_error">Oops, something went wrong. Please try again.</string>
-    <string name="unknown_error">An unknown error occurred</string>
+
+    <!-- Error Messages (Enhanced) -->
+    <string name="the_request_timed_out">Request timed out. Please try again.</string>
+    <string name="too_many_requests">Too many requests. Please wait and try again.</string>
+    <string name="unauthorized">Authentication error. Please sign in again.</string>
+    <string name="youve_hit_your_rate_limit">Rate limit exceeded. Please try again later.</string>
+    <string name="no_internet">No internet connection. Please check your network settings.</string>
+    <string name="server_error">Server error occurred. Please try again later.</string>
+    <string name="unknown_error">An unexpected error occurred. Please try again.</string>
+
+    <!-- Icons and Images -->
     <string name="news_image">News image</string>
     <string name="bookmark_icon">Bookmark icon</string>
     <string name="search_icon">Search Icon</string>
-    <string name="refresh">Refresh</string>
-    <string name="open_calculator">Open Calculator</string>
-    <string name="no_calculators_available">No Calculator available in Category</string>
     <string name="arrowback_icon">ArrowBack icon</string>
     <string name="close_icon">Close icon</string>
-    <string name="search_placeholder_text">Type your search query</string>
+    <string name="delete_icon">Delete icon</string>
+    <string name="account_image">Account image</string>
+
+    <!-- Core Navigation -->
+    <string name="refresh">Refresh</string>
+    <string name="open_calculator">Open Calculator</string>
+    <string name="no_calculators_available">No calculators available in this category</string>
+    <string name="search_placeholder_text">Search medical calculators…</string>
     <string name="home_label">Home</string>
     <string name="bookmarks_label">Bookmarks</string>
     <string name="account_label">Account</string>
-    <string name="calculator_categories" translatable="false">Calculator Categories</string>
     <string name="categories_label" translatable="false">Categories</string>
-    <string name="failed_to_fetch_bookmarks_errors">Failed to fetch bookmarks error</string>
-    <string name="failed_to_toogle_bookmarks_errors">Failed to toogle bookmarks error</string>
-    <string name="search_whatever_you_want">Search whatever you want</string>
-    <string name="empty_bookmarks_content_text">Oops. It looks like you don\'t have saved bookmarks yet</string>
-    <string name="bookmark_successfully_deleted">Bookmark successfully deleted</string>
+    <string name="calculator_categories" translatable="false">Calculator Categories</string>
+
+    <!-- Bookmarks -->
+    <string name="failed_to_fetch_bookmarks_errors">Failed to load bookmarks</string>
+    <string name="failed_to_toogle_bookmarks_errors">Failed to update bookmark</string>
+    <string name="search_whatever_you_want">Search any medical calculator</string>
+    <string name="empty_bookmarks_content_text">No saved calculators yet. Bookmark your favorites for quick access.</string>
+    <string name="bookmark_successfully_deleted">Bookmark removed</string>
+    <string name="bookmarks_successfully_deleted">All bookmarks deleted</string>
+    <string name="empty_bookmarks_message">You don\'t have any bookmarks yet</string>
+    <string name="delete_bookmarks_alert_dialog_title">Delete all bookmarks?</string>
     <string name="undo">Undo</string>
     <string name="bookmarks">Bookmarks</string>
+
+    <!-- Account Management -->
     <string name="account">Account</string>
-    <string name="account_image">Account image</string>
-    <string name="logout">Log Out</string>
+    <string name="logout">Sign Out</string>
     <string name="delete_account">Delete Account</string>
-    <string name="no_name">Guest Account</string>
-    <string name="delete_account_alert_dialog_title">Are you sure you want to delete your account?</string>
-    <string name="delete_account_alert_dialog_text">If you do this you will lose all your saved bookmarks and it can not be restored.</string>
+    <string name="no_name">Guest User</string>
+    <string name="delete_account_alert_dialog_title">Delete your account?</string>
+    <string name="delete_account_alert_dialog_text">This will permanently delete your account and all saved data. This action cannot be undone.</string>
     <string name="cancel">Cancel</string>
     <string name="confirm">Confirm</string>
-    <string name="delete_icon">Delete icon</string>
-    <string name="bookmarks_successfully_deleted">Bookmarks successfully deleted</string>
-    <string name="empty_bookmarks_message">You don\'t have any bookmarks yet</string>
-    <string name="delete_bookmarks_alert_dialog_title">Are you sure you want to delete your bookmarks?</string>
+
+    <!-- Search and Results -->
     <string name="unknown">Unknown</string>
     <string name="search_placeholder" translatable="false">Search calculators...</string>
     <string name="no_results" translatable="false">No results found.</string>
     <string name="no_description">No description available</string>
+
+    <!-- Core Features -->
     <string name="information_label">Information</string>
     <string name="upgrade_to_pro_label">Upgrade to Pro</string>
     <string name="settings_label">Settings</string>
     <string name="pro_calculator">Pro Calculator</string>
     <string name="categories">Calculator Categories</string>
+
+    <!-- ===== NEW MEDICAL PROFESSIONAL STRINGS ===== -->
+
+    <!-- Medical Calculator Categories -->
+    <string name="category_cardiology">Cardiology</string>
+    <string name="category_emergency">Emergency Medicine</string>
+    <string name="category_nephrology">Nephrology</string>
+    <string name="category_endocrinology">Endocrinology</string>
+    <string name="category_neurology">Neurology</string>
+    <string name="category_pediatrics">Pediatrics</string>
+    <string name="category_pulmonology">Pulmonology</string>
+    <string name="category_gastroenterology">Gastroenterology</string>
+    <string name="category_hematology">Hematology</string>
+    <string name="category_infectious_disease">Infectious Disease</string>
+    <string name="category_orthopedics">Orthopedics</string>
+    <string name="category_obstetrics">Obstetrics &amp; Gynecology</string>
+    <string name="category_oncology">Oncology</string>
+    <string name="category_psychiatry">Psychiatry</string>
+    <string name="category_anesthesiology">Anesthesiology</string>
+    <string name="category_dermatology">Dermatology</string>
+    <string name="category_ophthalmology">Ophthalmology</string>
+    <string name="category_urology">Urology</string>
+    <string name="category_radiology">Radiology</string>
+    <string name="category_surgery">Surgery</string>
+    <string name="category_internal_medicine">Internal Medicine</string>
+    <string name="category_family_medicine">Family Medicine</string>
+    <string name="category_critical_care">Critical Care</string>
+    <string name="category_pharmacology">Pharmacology</string>
+
+    <!-- Medical Calculator Types -->
+    <string name="calculator_risk_assessment">Risk Assessment</string>
+    <string name="calculator_diagnostic_tool">Diagnostic Tool</string>
+    <string name="calculator_dosage">Dosage Calculator</string>
+    <string name="calculator_conversion">Unit Conversion</string>
+    <string name="calculator_scoring_system">Scoring System</string>
+    <string name="calculator_formula">Medical Formula</string>
+    <string name="calculator_reference">Clinical Reference</string>
+
+    <!-- Common Medical Calculators -->
+    <string name="calculator_bmi">BMI Calculator</string>
+    <string name="calculator_bsa">Body Surface Area</string>
+    <string name="calculator_gfr">Glomerular Filtration Rate</string>
+    <string name="calculator_wells_score">Wells Score</string>
+    <string name="calculator_chads_vasc">CHA₂DS₂-VASc Score</string>
+    <string name="calculator_apache_ii">APACHE II Score</string>
+    <string name="calculator_glasgow_coma">Glasgow Coma Scale</string>
+    <string name="calculator_qsofa">qSOFA Score</string>
+    <string name="calculator_nihss">NIHSS Scale</string>
+    <string name="calculator_meld_score">MELD Score</string>
+
+    <!-- Authentication & Auto-Login -->
+    <string name="auto_login_failed">Automatic sign-in failed</string>
+    <string name="auto_login_success">Welcome back!</string>
+    <string name="biometric_login_title">Use fingerprint to sign in</string>
+    <string name="biometric_login_subtitle">Touch the fingerprint sensor to continue</string>
+    <string name="biometric_login_error">Biometric authentication failed</string>
+    <string name="remember_me">Remember me</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="create_account">Create account</string>
+    <string name="continue_as_guest">Continue as guest</string>
+    <string name="authentication_required">Please sign in to continue</string>
+    <string name="session_expired">Your session has expired. Please sign in again.</string>
+    <string name="offline_mode_enabled">You\'re offline. Some features may be limited.</string>
+
+    <!-- Google Play Billing & Subscriptions -->
+    <string name="subscription_required">Pro subscription required</string>
+    <string name="upgrade_now">Upgrade Now</string>
+    <string name="restore_purchases">Restore Purchases</string>
+    <string name="purchase_successful">Purchase successful! Welcome to Pro.</string>
+    <string name="purchase_failed">Purchase failed. Please try again.</string>
+    <string name="purchase_pending">Purchase is being processed…</string>
+    <string name="subscription_monthly">Monthly Pro - $4.99/month</string>
+    <string name="subscription_yearly">Yearly Pro - $49.99/year</string>
+    <string name="subscription_lifetime">Lifetime Pro - $99.99 one-time</string>
+    <string name="free_trial">Start 7-day free trial</string>
+    <string name="trial_ending_soon">Your free trial ends in %d days</string>
+    <string name="trial_ended">Your free trial has ended</string>
+    <string name="subscription_active">Pro subscription active</string>
+    <string name="subscription_expired">Subscription expired</string>
+    <string name="subscription_cancelled">Subscription cancelled</string>
+    <string name="billing_unavailable">Billing service unavailable</string>
+    <string name="item_unavailable">This item is not available for purchase</string>
+    <string name="developer_error">Purchase configuration error</string>
+    <string name="network_error">Network error during purchase</string>
+    <string name="user_cancelled">Purchase cancelled</string>
+    <string name="item_already_owned">You already own this item</string>
+    <string name="item_not_owned">This item is not in your purchases</string>
+    <string name="manage_subscription">Manage Subscription</string>
+    <string name="cancel_subscription">Cancel Subscription</string>
+    <string name="subscription_benefits_title">Pro Features</string>
+    <string name="subscription_benefits_unlimited">Unlimited calculator access</string>
+    <string name="subscription_benefits_offline">Full offline functionality</string>
+    <string name="subscription_benefits_sync">Cloud sync across devices</string>
+    <string name="subscription_benefits_support">Priority support</string>
+    <string name="subscription_benefits_updates">Early access to new calculators</string>
+
+    <!-- Input Validation (Fixed Issues) -->
+    <string name="field_required">This field is required</string>
+    <string name="invalid_number">Please enter a valid number</string>
+    <string name="value_too_low">Value is too low (minimum: %s)</string>
+    <string name="value_too_high">Value is too high (maximum: %s)</string>
+    <string name="invalid_range">Value must be between %1$s and %2$s</string>
+    <string name="invalid_email">Please enter a valid email address</string>
+    <string name="password_too_short">Password must be at least 8 characters</string>
+    <string name="passwords_dont_match">Passwords don\'t match</string>
+    <string name="invalid_age">Please enter a valid age (0-150)</string>
+    <string name="invalid_weight">Please enter a valid weight</string>
+    <string name="invalid_height">Please enter a valid height</string>
+    <string name="invalid_date">Please enter a valid date</string>
+    <string name="future_date_not_allowed">Future dates are not allowed</string>
+    <string name="calculation_error">Error in calculation. Please check your inputs.</string>
+
+    <!-- Performance & Loading States -->
+    <string name="loading">Loading…</string>
+    <string name="calculating">Calculating…</string>
+    <string name="loading_calculators">Loading calculators…</string>
+    <string name="syncing_data">Syncing your data…</string>
+    <string name="updating_app">Updating application…</string>
+    <string name="initializing">Initializing…</string>
+    <string name="please_wait">Please wait</string>
+    <string name="processing_request">Processing your request…</string>
+
+    <!-- In-App Rating System -->
+    <string name="rate_app_title">Enjoying Medical Calculator?</string>
+    <string name="rate_app_message">Help other medical professionals discover this app by rating it on Google Play.</string>
+    <string name="rate_now">Rate Now</string>
+    <string name="rate_later">Later</string>
+    <string name="never_ask_again">No Thanks</string>
+    <string name="feedback_title">Share Your Feedback</string>
+    <string name="feedback_message">Help us improve by sharing your thoughts</string>
+    <string name="send_feedback">Send Feedback</string>
+    <string name="feedback_sent">Thank you for your feedback!</string>
+    <string name="rating_submitted">Thank you for rating our app!</string>
+
+    <!-- Social Sharing (HIPAA Compliant) -->
+    <string name="share_calculator">Share Calculator</string>
+    <string name="share_result">Share Result</string>
+    <string name="share_with_colleague">Share with Colleague</string>
+    <string name="share_via">Share via</string>
+    <string name="professional_referral">Professional Referral</string>
+    <string name="recommend_to_colleague">Recommend to Colleague</string>
+    <string name="share_app_title">Medical Calculator Pro</string>
+    <string name="share_app_message">I recommend this medical calculator app for clinical practice: %s</string>
+    <string name="share_calculator_message">Check out this medical calculator: %s</string>
+    <string name="privacy_notice">No patient data is shared</string>
+    <string name="hipaa_compliance">HIPAA compliant sharing</string>
+    <string name="sharing_guidelines">Sharing Guidelines</string>
+    <string name="share_responsibly">Share responsibly - no patient data</string>
+    <string name="email_colleague">Email Colleague</string>
+    <string name="copy_link">Copy Link</string>
+    <string name="link_copied">Link copied to clipboard</string>
+
+    <!-- Professional Features -->
+    <string name="clinical_decision_support">Clinical Decision Support</string>
+    <string name="evidence_based">Evidence-Based</string>
+    <string name="peer_reviewed">Peer-Reviewed</string>
+    <string name="updated_guidelines">Updated Guidelines</string>
+    <string name="medical_references">Medical References</string>
+    <string name="clinical_notes">Clinical Notes</string>
+    <string name="save_calculation">Save Calculation</string>
+    <string name="calculation_history">Calculation History</string>
+    <string name="recent_calculations">Recent Calculations</string>
+    <string name="favorite_calculators">Favorite Calculators</string>
+    <string name="frequently_used">Frequently Used</string>
+    <string name="last_used">Last used: %s</string>
+    <string name="usage_count">Used %d times</string>
+    <string name="clear_history">Clear History</string>
+    <string name="export_data">Export Data</string>
+    <string name="import_data">Import Data</string>
+
+    <!-- Accessibility Strings -->
+    <string name="accessibility_calculator_input">Calculator input field for %s</string>
+    <string name="accessibility_calculate_button">Calculate result</string>
+    <string name="accessibility_clear_button">Clear all inputs</string>
+    <string name="accessibility_bookmark_button">Bookmark this calculator</string>
+    <string name="accessibility_share_button">Share calculator or result</string>
+    <string name="accessibility_back_button">Go back</string>
+    <string name="accessibility_menu_button">Open menu</string>
+    <string name="accessibility_search_button">Search calculators</string>
+    <string name="accessibility_settings_button">Open settings</string>
+    <string name="accessibility_result_display">Calculation result: %s</string>
+    <string name="accessibility_category_card">%s category with %d calculators</string>
+    <string name="accessibility_calculator_card">%s calculator - tap to open</string>
+
+    <!-- Settings & Preferences -->
+    <string name="preferences">Preferences</string>
+    <string name="app_settings">App Settings</string>
+    <string name="display_settings">Display</string>
+    <string name="notification_settings">Notifications</string>
+    <string name="privacy_settings">Privacy</string>
+    <string name="data_settings">Data &amp; Sync</string>
+    <string name="theme_settings">Theme</string>
+    <string name="language_settings">Language</string>
+    <string name="units_settings">Units</string>
+    <string name="about_app">About</string>
+    <string name="app_version">Version %s</string>
+    <string name="build_number">Build %s</string>
+    <string name="copyright">© 2024 Medical Calculator Pro</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="terms_of_service">Terms of Service</string>
+    <string name="licenses">Open Source Licenses</string>
+    <string name="contact_support">Contact Support</string>
+    <string name="report_bug">Report Bug</string>
+    <string name="feature_request">Feature Request</string>
+
+    <!-- Theme Options -->
+    <string name="theme_light">Light Theme</string>
+    <string name="theme_dark">Dark Theme</string>
+    <string name="theme_system">Follow System</string>
+    <string name="theme_high_contrast">High Contrast</string>
+    <string name="theme_professional">Professional</string>
+
+    <!-- Unit Options -->
+    <string name="units_metric">Metric (kg, cm, L)</string>
+    <string name="units_imperial">Imperial (lbs, ft/in, fl oz)</string>
+    <string name="units_mixed">Mixed Units</string>
+
+    <!-- Notification Types -->
+    <string name="notification_reminders">Calculator Reminders</string>
+    <string name="notification_updates">App Updates</string>
+    <string name="notification_tips">Clinical Tips</string>
+    <string name="notification_subscription">Subscription Status</string>
+
+    <!-- Emergency & Critical Care -->
+    <string name="emergency_calculator">Emergency Calculator</string>
+    <string name="critical_result">Critical Result</string>
+    <string name="urgent_attention">Requires Urgent Attention</string>
+    <string name="normal_result">Normal Result</string>
+    <string name="abnormal_result">Abnormal Result</string>
+    <string name="borderline_result">Borderline Result</string>
+    <string name="result_interpretation">Result Interpretation</string>
+    <string name="clinical_significance">Clinical Significance</string>
+    <string name="recommended_action">Recommended Action</string>
+    <string name="follow_up_needed">Follow-up Needed</string>
+    <string name="consult_specialist">Consult Specialist</string>
+
+    <!-- Data Privacy & Security -->
+    <string name="data_encryption">Data is encrypted</string>
+    <string name="no_patient_data">No patient data stored</string>
+    <string name="anonymous_usage">Anonymous usage only</string>
+    <string name="secure_connection">Secure connection</string>
+    <string name="privacy_protected">Privacy protected</string>
+    <string name="gdpr_compliant">GDPR compliant</string>
+    <string name="hipaa_notice">HIPAA compliance notice</string>
+
+    <!-- Error Recovery & Help -->
+    <string name="something_went_wrong">Something went wrong</string>
+    <string name="try_again">Try Again</string>
+    <string name="reload_data">Reload Data</string>
+    <string name="contact_support_error">If this persists, please contact support</string>
+    <string name="help_center">Help Center</string>
+    <string name="user_guide">User Guide</string>
+    <string name="tutorial">Tutorial</string>
+    <string name="faq">FAQ</string>
+    <string name="troubleshooting">Troubleshooting</string>
+
+    <!-- Success Messages -->
+    <string name="data_saved">Data saved successfully</string>
+    <string name="settings_updated">Settings updated</string>
+    <string name="calculation_complete">Calculation complete</string>
+    <string name="sync_complete">Sync completed successfully</string>
+    <string name="backup_created">Backup created</string>
+    <string name="restore_complete">Data restored successfully</string>
+
+    <!-- Time & Date Formats -->
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="days_ago">%d days ago</string>
+    <string name="hours_ago">%d hours ago</string>
+    <string name="minutes_ago">%d minutes ago</string>
+    <string name="just_now">Just now</string>
+
+    <!-- Professional Disclaimers -->
+    <string name="medical_disclaimer_title">Medical Disclaimer</string>
+    <string name="medical_disclaimer_text">This app is for educational and informational purposes only. Always consult with qualified healthcare professionals for medical decisions.</string>
+    <string name="not_medical_advice">Not intended as medical advice</string>
+    <string name="professional_judgment">Use professional clinical judgment</string>
+    <string name="educational_purpose">For educational purposes</string>
+    <string name="consult_physician">Always consult with a physician</string>
+    <string name="clinical_correlation">Correlate with clinical findings</string>
+
+    <!-- Update & Maintenance -->
+    <string name="app_update_available">Update available</string>
+    <string name="update_now">Update Now</string>
+    <string name="update_later">Update Later</string>
+    <string name="update_required">Update required to continue</string>
+    <string name="maintenance_mode">App is temporarily under maintenance</string>
+    <string name="maintenance_complete">Maintenance complete</string>
+
+    <!-- Analytics & Usage (Privacy Compliant) -->
+    <string name="usage_analytics">Anonymous usage analytics</string>
+    <string name="improve_app">Help improve the app</string>
+    <string name="analytics_opt_out">Opt out of analytics</string>
+    <string name="crash_reporting">Anonymous crash reporting</string>
+    <string name="performance_monitoring">Performance monitoring</string>
 
 </resources>

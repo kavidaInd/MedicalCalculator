@@ -4,16 +4,16 @@ import androidx.room.*
 import com.vikasbhardwaj.medcal.data.local.entity.CategoryEntity
 
 @Dao
-interface CategoryDao {
+public interface CategoryDao {
     // Insert & Update
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertCategories(categories: List<CategoryEntity>)
+    public suspend fun insertCategories(categories: List<CategoryEntity>)
 
     // Get Data
     @Query("SELECT * FROM categories")
-    suspend fun getCategories(): List<CategoryEntity>
+    public suspend fun getCategories(): List<CategoryEntity>
 
     // Delete
     @Query("DELETE FROM categories")
-    suspend fun clearCategories()
+    public suspend fun clearCategories()
 }

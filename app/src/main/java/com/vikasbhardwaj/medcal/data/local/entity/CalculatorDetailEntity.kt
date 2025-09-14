@@ -10,7 +10,7 @@ import com.vikasbhardwaj.medcal.data.remote.dto.Interpretation
 
 @Entity(tableName = "calculator_details")
 @TypeConverters(FieldConverter::class, InterpretationConverter::class)
-data class CalculatorDetailEntity(
+public data class CalculatorDetailEntity(
     @PrimaryKey val id: String,
     val title: String,
     val description: String,

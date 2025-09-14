@@ -8,7 +8,7 @@ import timber.log.Timber
 import java.io.IOException
 
 @HiltAndroidApp
-class MedCalApp : Application() {
+public class MedCalApp : Application() {
     override fun onCreate() {
         super.onCreate()
 
@@ -39,7 +39,7 @@ class MedCalApp : Application() {
 /**
  * Custom Timber Tree for Firebase Crashlytics in Release Builds
  */
-class CrashReportingTree : Timber.Tree() {
+public class CrashReportingTree : Timber.Tree() {
     private val crashlytics = FirebaseCrashlytics.getInstance()
 
     override fun log(priority: Int, tag: String?, message: String, t: Throwable?) {

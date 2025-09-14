@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.PrimaryKey
 
 @Entity(tableName = "calculators")
-data class CalculatorEntity(
+public data class CalculatorEntity(
     @PrimaryKey val id: String,
     val name: String,
     val description: String,

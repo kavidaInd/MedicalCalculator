@@ -2,7 +2,7 @@ package com.vikasbhardwaj.medcal.data.remote.dto
 
 import com.vikasbhardwaj.medcal.presentation.util.sanitize
 
-data class CalculatorDetail(
+public data class CalculatorDetail(
     val id: String,
     val title: String,
     val description: String,
@@ -12,7 +12,7 @@ data class CalculatorDetail(
     val interpretations: List<Interpretation>? = null
 )
 
-data class VisibleIf(
+public data class VisibleIf(
     val fieldName: String,      // which field to watch
     val valueEquals: String? = null, // exact match trigger
     val valueIn: List<String>? = null, // allow multiple match options
@@ -21,7 +21,7 @@ data class VisibleIf(
     val maxValue: Float? = null
 )
 
-data class Field(
+public data class Field(
     val name: String,
     val unit: List<String>? = null,
     val baseUnit: String?=null,
@@ -38,7 +38,7 @@ data class Field(
 
     val visibleIf: VisibleIf? = null
 ) {
-    fun isVisibleBasedOn(inputs: Map<String, Any?>): Boolean {
+    public fun isVisibleBasedOn(inputs: Map<String, Any?>): Boolean {
         val condition = this.visibleIf ?: return true // visibleIf not defined = always visible
 
         val targetFieldName = sanitize(condition.fieldName ?: return true)

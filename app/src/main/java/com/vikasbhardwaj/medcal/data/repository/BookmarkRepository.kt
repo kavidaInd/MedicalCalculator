@@ -6,15 +6,15 @@ import com.vikasbhardwaj.medcal.data.remote.dto.CalculatorDetail
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
-class BookmarkRepository @Inject constructor(private val bookmarkDao: BookmarkDao) {
+public class BookmarkRepository @Inject constructor(private val bookmarkDao: BookmarkDao) {
 
-    fun isBookmarkedFlow(calculatorId: String): Flow<Boolean> {
+    public fun isBookmarkedFlow(calculatorId: String): Flow<Boolean> {
         return bookmarkDao.isBookmarked(calculatorId)
     }
 
-    fun getBookmarks(): Flow<List<BookmarkEntity>> = bookmarkDao.getAllBookmarks()
+    public fun getBookmarks(): Flow<List<BookmarkEntity>> = bookmarkDao.getAllBookmarks()
 
-    suspend fun toggleBookmark(calculator: CalculatorDetail, isBookmarked: Boolean) {
+    public suspend fun toggleBookmark(calculator: CalculatorDetail, isBookmarked: Boolean) {
         if (isBookmarked) {
             bookmarkDao.deleteBookmark(calculator.id)
         } else {
@@ -24,17 +24,17 @@ class BookmarkRepository @Inject constructor(private val bookmarkDao: BookmarkDa
         }
     }
 
-    suspend fun isBookmarked(calculatorId: String): Boolean {
+    public suspend fun isBookmarked(calculatorId: String): Boolean {
         return bookmarkDao.getBookmark(calculatorId) != null
     }
 
-    suspend fun addBookmark(calculator: CalculatorDetail) {
+    public suspend fun addBookmark(calculator: CalculatorDetail) {
         bookmarkDao.insertBookmark(
             BookmarkEntity(calculator.id, calculator.title, calculator.title)
         )
     }
 
-    suspend fun removeBookmark(calculatorId: String) {
+    public suspend fun removeBookmark(calculatorId: String) {
         bookmarkDao.deleteBookmark(calculatorId)
     }
 }

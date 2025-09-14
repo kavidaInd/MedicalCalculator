@@ -22,7 +22,7 @@ import javax.inject.Inject
 
 private const val TAG = "GoogleAuthRepositoryImpl"
 
-class GoogleAuthRepositoryImpl @Inject constructor(
+public class GoogleAuthRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
     private val auth: FirebaseAuth,
     private val credentialManager: CredentialManager,

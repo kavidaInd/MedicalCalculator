@@ -1,9 +1,54 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <style name="Theme.AnimatedSplash.MySplash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/white</item>
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ===== LEGACY THEME (Backward Compatibility) ===== -->
+    <style name="Theme.MedCalTheme" parent="Theme.MedCal.Starting">
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.MedCal.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/black</item>
         <item name="windowSplashScreenAnimationDuration">1000</item>
         <item name="postSplashScreenTheme">@style/Theme.MedCalTheme</item>
     </style>
+
+    <!-- ===== ENHANCED MEDICAL PROFESSIONAL SPLASH SCREEN ===== -->
+
+    <!-- Main Medical Splash Theme -->
+    <style name="Theme.MedicalCalculator.Splash" parent="Theme.SplashScreen">
+        <!-- Medical Professional Background -->
+        <item name="windowSplashScreenBackground">@color/medical_primary</item>
+
+        <!-- Medical Calculator Icon (Animated) -->
+<!--        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_medical_calculator_splash</item>-->
+        <item name="windowSplashScreenAnimationDuration">1500</item>
+
+        <!-- Medical Branding -->
+<!--        <item name="android:windowSplashScreenBrandingImage" tools:targetApi="31">@drawable/ic_medical_brand_logo</item>-->
+        <item name="android:windowSplashScreenIconBackgroundColor" tools:targetApi="31">@color/medical_primary_surface</item>
+
+        <!-- Post-Splash Theme (Enhanced Medical Theme) -->
+        <item name="postSplashScreenTheme">@style/Theme.MedCalTheme</item>
+
+        <!-- Status Bar Configuration -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/medical_primary</item>
+
+        <!-- Navigation Bar Configuration -->
+        <item name="android:navigationBarColor">@color/medical_primary</item>
+<!--        <item name="android:windowLightNavigationBar">false</item>-->
+
+        <!-- Window Configuration -->
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+
+        <!-- Performance Optimizations -->
+        <item name="android:windowContentTransitions">false</item>
+        <item name="android:windowActivityTransitions">false</item>
+        <item name="android:windowEnterAnimation">@null</item>
+        <item name="android:windowExitAnimation">@null</item>
+    </style>
+
 </resources>

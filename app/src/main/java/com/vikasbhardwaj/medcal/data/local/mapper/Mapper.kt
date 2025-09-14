@@ -7,14 +7,14 @@ import com.vikasbhardwaj.medcal.data.remote.dto.Calculator
 import com.vikasbhardwaj.medcal.data.remote.dto.Category
 import com.vikasbhardwaj.medcal.data.remote.dto.CalculatorDetail
 
-class Mapper {
-    fun CategoryEntity.toDto() = Category(id, name, slug)
+public class Mapper {
+    public fun CategoryEntity.toDto() = Category(id, name, slug)
 
-    fun CalculatorDetailEntity.toDto() = CalculatorDetail(
+    public fun CalculatorDetailEntity.toDto() = CalculatorDetail(
         id, title, description, formula, resultUnit, fields, interpretations
     )
 
-    fun Calculator.toCalculatorEntity(): CalculatorEntity {
+    public fun Calculator.toCalculatorEntity(): CalculatorEntity {
         return CalculatorEntity(
             id = this.id,
             name = this.name,  // Keep `name` consistent
@@ -23,7 +23,7 @@ class Mapper {
         )
     }
 
-    fun CalculatorEntity.toDto(): Calculator {
+    public fun CalculatorEntity.toDto(): Calculator {
         return Calculator(
             id = this.id,
             name = this.name, // Use `name` from entity

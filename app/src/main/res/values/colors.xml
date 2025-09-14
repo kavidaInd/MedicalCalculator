@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Legacy colors (keeping for backward compatibility) -->
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -7,4 +8,247 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- ===== MEDICAL PROFESSIONAL DESIGN SYSTEM ===== -->
+
+    <!-- Primary Medical Blue - Trust, Reliability, Medical Authority -->
+    <color name="medical_primary">#1565C0</color>
+    <color name="medical_primary_variant">#0D47A1</color>
+    <color name="medical_primary_light">#42A5F5</color>
+    <color name="medical_primary_surface">#E3F2FD</color>
+
+    <!-- Secondary Medical Green - Health, Life, Positive Outcomes -->
+    <color name="medical_secondary">#2E7D32</color>
+    <color name="medical_secondary_variant">#1B5E20</color>
+    <color name="medical_secondary_light">#66BB6A</color>
+    <color name="medical_secondary_surface">#E8F5E8</color>
+
+    <!-- Medical Accent Colors -->
+    <color name="medical_accent">#0288D1</color>
+    <color name="medical_accent_light">#29B6F6</color>
+
+    <!-- Critical Medical Alert Colors (WCAG AA Compliant) -->
+    <color name="medical_error">#D32F2F</color>
+    <color name="medical_error_light">#EF5350</color>
+    <color name="medical_error_surface">#FFEBEE</color>
+    <color name="medical_warning">#F57C00</color>
+    <color name="medical_warning_light">#FF9800</color>
+    <color name="medical_warning_surface">#FFF3E0</color>
+    <color name="medical_success">#388E3C</color>
+    <color name="medical_success_light">#4CAF50</color>
+    <color name="medical_success_surface">#E8F5E8</color>
+    <color name="medical_info">#1976D2</color>
+    <color name="medical_info_light">#2196F3</color>
+    <color name="medical_info_surface">#E3F2FD</color>
+
+    <!-- Neutral Medical Grays (Professional Hierarchy) -->
+    <color name="medical_gray_900">#212121</color>
+    <color name="medical_gray_800">#424242</color>
+    <color name="medical_gray_700">#616161</color>
+    <color name="medical_gray_600">#757575</color>
+    <color name="medical_gray_500">#9E9E9E</color>
+    <color name="medical_gray_400">#BDBDBD</color>
+    <color name="medical_gray_300">#E0E0E0</color>
+    <color name="medical_gray_200">#EEEEEE</color>
+    <color name="medical_gray_100">#F5F5F5</color>
+    <color name="medical_gray_50">#FAFAFA</color>
+
+    <!-- Medical Background Colors -->
+    <color name="medical_background_light">#FFFFFF</color>
+    <color name="medical_background_surface">#F8F9FA</color>
+    <color name="medical_background_card">#FFFFFF</color>
+    <color name="medical_background_elevated">#FFFFFF</color>
+
+    <!-- Medical Text Colors (WCAG AA Compliant) -->
+    <color name="medical_text_primary">#212121</color>
+    <color name="medical_text_secondary">#757575</color>
+    <color name="medical_text_hint">#9E9E9E</color>
+    <color name="medical_text_disabled">#BDBDBD</color>
+    <color name="medical_text_on_primary">#FFFFFF</color>
+    <color name="medical_text_on_secondary">#FFFFFF</color>
+    <color name="medical_text_on_surface">#212121</color>
+    <color name="medical_text_on_error">#FFFFFF</color>
+
+    <!-- ===== DARK THEME COLORS ===== -->
+
+    <!-- Dark Theme Primary Colors -->
+    <color name="medical_primary_dark">#90CAF9</color>
+    <color name="medical_primary_variant_dark">#64B5F6</color>
+    <color name="medical_primary_surface_dark">#1A237E</color>
+
+    <!-- Dark Theme Secondary Colors -->
+    <color name="medical_secondary_dark">#A5D6A7</color>
+    <color name="medical_secondary_variant_dark">#81C784</color>
+    <color name="medical_secondary_surface_dark">#1B5E20</color>
+
+    <!-- Dark Theme Background Colors -->
+    <color name="medical_background_dark">#121212</color>
+    <color name="medical_background_surface_dark">#1E1E1E</color>
+    <color name="medical_background_card_dark">#2C2C2C</color>
+    <color name="medical_background_elevated_dark">#383838</color>
+
+    <!-- Dark Theme Text Colors -->
+    <color name="medical_text_primary_dark">#FFFFFF</color>
+    <color name="medical_text_secondary_dark">#B3B3B3</color>
+    <color name="medical_text_hint_dark">#808080</color>
+    <color name="medical_text_disabled_dark">#616161</color>
+    <color name="medical_text_on_surface_dark">#FFFFFF</color>
+
+    <!-- Dark Theme Alert Colors -->
+    <color name="medical_error_dark">#CF6679</color>
+    <color name="medical_error_surface_dark">#3A1A1A</color>
+    <color name="medical_warning_dark">#FFB74D</color>
+    <color name="medical_warning_surface_dark">#3A2A1A</color>
+    <color name="medical_success_dark">#81C784</color>
+    <color name="medical_success_surface_dark">#1A3A1A</color>
+
+    <!-- ===== MATERIAL DESIGN 3 COLORS ===== -->
+
+    <!-- Material Design 3 Seed Colors -->
+    <color name="md_theme_light_primary">#1565C0</color>
+    <color name="md_theme_light_onPrimary">#FFFFFF</color>
+    <color name="md_theme_light_primaryContainer">#E3F2FD</color>
+    <color name="md_theme_light_onPrimaryContainer">#0D47A1</color>
+    <color name="md_theme_light_secondary">#2E7D32</color>
+    <color name="md_theme_light_onSecondary">#FFFFFF</color>
+    <color name="md_theme_light_secondaryContainer">#E8F5E8</color>
+    <color name="md_theme_light_onSecondaryContainer">#1B5E20</color>
+    <color name="md_theme_light_tertiary">#0288D1</color>
+    <color name="md_theme_light_onTertiary">#FFFFFF</color>
+    <color name="md_theme_light_tertiaryContainer">#E1F5FE</color>
+    <color name="md_theme_light_onTertiaryContainer">#01579B</color>
+    <color name="md_theme_light_error">#D32F2F</color>
+    <color name="md_theme_light_errorContainer">#FFEBEE</color>
+    <color name="md_theme_light_onError">#FFFFFF</color>
+    <color name="md_theme_light_onErrorContainer">#B71C1C</color>
+    <color name="md_theme_light_background">#FFFFFF</color>
+    <color name="md_theme_light_onBackground">#212121</color>
+    <color name="md_theme_light_surface">#F8F9FA</color>
+    <color name="md_theme_light_onSurface">#212121</color>
+    <color name="md_theme_light_surfaceVariant">#F5F5F5</color>
+    <color name="md_theme_light_onSurfaceVariant">#757575</color>
+    <color name="md_theme_light_outline">#BDBDBD</color>
+    <color name="md_theme_light_inverseOnSurface">#FFFFFF</color>
+    <color name="md_theme_light_inverseSurface">#212121</color>
+    <color name="md_theme_light_inversePrimary">#90CAF9</color>
+    <color name="md_theme_light_shadow">#000000</color>
+    <color name="md_theme_light_surfaceTint">#1565C0</color>
+    <color name="md_theme_light_outlineVariant">#E0E0E0</color>
+    <color name="md_theme_light_scrim">#000000</color>
+
+    <!-- Material Design 3 Dark Colors -->
+    <color name="md_theme_dark_primary">#90CAF9</color>
+    <color name="md_theme_dark_onPrimary">#0D47A1</color>
+    <color name="md_theme_dark_primaryContainer">#1565C0</color>
+    <color name="md_theme_dark_onPrimaryContainer">#E3F2FD</color>
+    <color name="md_theme_dark_secondary">#A5D6A7</color>
+    <color name="md_theme_dark_onSecondary">#1B5E20</color>
+    <color name="md_theme_dark_secondaryContainer">#2E7D32</color>
+    <color name="md_theme_dark_onSecondaryContainer">#E8F5E8</color>
+    <color name="md_theme_dark_tertiary">#81D4FA</color>
+    <color name="md_theme_dark_onTertiary">#01579B</color>
+    <color name="md_theme_dark_tertiaryContainer">#0288D1</color>
+    <color name="md_theme_dark_onTertiaryContainer">#E1F5FE</color>
+    <color name="md_theme_dark_error">#CF6679</color>
+    <color name="md_theme_dark_errorContainer">#B71C1C</color>
+    <color name="md_theme_dark_onError">#B71C1C</color>
+    <color name="md_theme_dark_onErrorContainer">#FFEBEE</color>
+    <color name="md_theme_dark_background">#121212</color>
+    <color name="md_theme_dark_onBackground">#FFFFFF</color>
+    <color name="md_theme_dark_surface">#1E1E1E</color>
+    <color name="md_theme_dark_onSurface">#FFFFFF</color>
+    <color name="md_theme_dark_surfaceVariant">#2C2C2C</color>
+    <color name="md_theme_dark_onSurfaceVariant">#B3B3B3</color>
+    <color name="md_theme_dark_outline">#616161</color>
+    <color name="md_theme_dark_inverseOnSurface">#121212</color>
+    <color name="md_theme_dark_inverseSurface">#FFFFFF</color>
+    <color name="md_theme_dark_inversePrimary">#1565C0</color>
+    <color name="md_theme_dark_shadow">#000000</color>
+    <color name="md_theme_dark_surfaceTint">#90CAF9</color>
+    <color name="md_theme_dark_outlineVariant">#616161</color>
+    <color name="md_theme_dark_scrim">#000000</color>
+
+    <!-- ===== MEDICAL CALCULATOR SPECIFIC COLORS ===== -->
+
+    <!-- Calculator Input Colors -->
+    <color name="calculator_input_background">#FFFFFF</color>
+    <color name="calculator_input_background_dark">#2C2C2C</color>
+    <color name="calculator_input_border">#E0E0E0</color>
+    <color name="calculator_input_border_dark">#616161</color>
+    <color name="calculator_input_border_focused">#1565C0</color>
+    <color name="calculator_input_border_error">#D32F2F</color>
+
+    <!-- Calculator Result Colors -->
+    <color name="calculator_result_normal">#2E7D32</color>
+    <color name="calculator_result_elevated">#F57C00</color>
+    <color name="calculator_result_high">#D32F2F</color>
+    <color name="calculator_result_background">#E8F5E8</color>
+    <color name="calculator_result_background_dark">#1A3A1A</color>
+
+    <!-- Category Colors -->
+    <color name="category_cardiology">#E91E63</color>
+    <color name="category_emergency">#FF5722</color>
+    <color name="category_nephrology">#3F51B5</color>
+    <color name="category_endocrinology">#9C27B0</color>
+    <color name="category_neurology">#607D8B</color>
+    <color name="category_pediatrics">#4CAF50</color>
+    <color name="category_general">#795548</color>
+
+    <!-- UI State Colors -->
+    <color name="loading_overlay">#80000000</color>
+    <color name="shimmer_base">#F0F0F0</color>
+    <color name="shimmer_highlight">#FFFFFF</color>
+    <color name="shimmer_base_dark">#2C2C2C</color>
+    <color name="shimmer_highlight_dark">#383838</color>
+
+    <!-- Navigation Colors -->
+    <color name="navigation_selected">#1565C0</color>
+    <color name="navigation_unselected">#9E9E9E</color>
+    <color name="navigation_background">#FFFFFF</color>
+    <color name="navigation_background_dark">#1E1E1E</color>
+
+    <!-- Rating & Engagement Colors -->
+    <color name="rating_star_filled">#FFD700</color>
+    <color name="rating_star_empty">#E0E0E0</color>
+    <color name="share_button">#1976D2</color>
+    <color name="bookmark_active">#FF6B6B</color>
+    <color name="bookmark_inactive">#BDBDBD</color>
+
+    <!-- Professional Badge Colors -->
+    <color name="pro_badge_gold">#FFD700</color>
+    <color name="pro_badge_background">#FFF8E1</color>
+    <color name="pro_badge_background_dark">#3A2F00</color>
+
+    <!-- Accessibility Colors (High Contrast) -->
+    <color name="accessibility_focus">#FF6B35</color>
+    <color name="accessibility_outline">#000000</color>
+    <color name="accessibility_high_contrast_text">#000000</color>
+    <color name="accessibility_high_contrast_background">#FFFFFF</color>
+
+    <!-- Transparent Colors for Overlays -->
+    <color name="transparent">#00000000</color>
+    <color name="semi_transparent_black">#80000000</color>
+    <color name="semi_transparent_white">#80FFFFFF</color>
+    <color name="light_overlay">#1A000000</color>
+    <color name="medium_overlay">#4D000000</color>
+    <color name="dark_overlay">#80000000</color>
+
+    <!-- Gradient Colors for Modern UI -->
+    <color name="gradient_start_light">#E3F2FD</color>
+    <color name="gradient_end_light">#FFFFFF</color>
+    <color name="gradient_start_dark">#1A237E</color>
+    <color name="gradient_end_dark">#121212</color>
+
+    <!-- Medical Priority Colors (Clinical Decision Support) -->
+    <color name="priority_critical">#D32F2F</color>
+    <color name="priority_urgent">#FF5722</color>
+    <color name="priority_moderate">#FF9800</color>
+    <color name="priority_low">#4CAF50</color>
+    <color name="priority_routine">#2196F3</color>
+
+    <!-- HIPAA Compliant Sharing Colors -->
+    <color name="secure_share_background">#E8F5E8</color>
+    <color name="secure_share_border">#4CAF50</color>
+    <color name="data_protection_indicator">#1976D2</color>
+
 </resources>
