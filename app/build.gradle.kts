@@ -12,15 +12,15 @@ plugins {
 }
 
 android {
-    namespace = "com.vikasbhardwaj.medicalcalculator"
+    namespace = "com.vikasbhardwaj.medcal"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.vikasbhardwaj.medicalcalculator"
+        applicationId = "com.vikasbhardwaj.medcal"
         minSdk = 24
         targetSdk = 35
-        versionCode = 10302
-        versionName = "1.3.2"
+        versionCode = 10305
+        versionName = "1.3.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

@@ -30,13 +30,12 @@
         </intent-filter>
     </activity>
 
-        <service android:name="com.android.billingclient.api.BillingClient" />
-        <!-- Firebase Performance Monitoring -->
+        <service android:name="com.android.billingclient.api.BillingClient"
+            tools:ignore="Instantiatable" />
     <meta-data
         android:name="firebase_performance_logcat_enabled"
         android:value="true" />
 
-    <!-- Optional: Firebase Analytics -->
     <meta-data
         android:name="google_analytics_auto_collection_enabled"
         android:value="true" />

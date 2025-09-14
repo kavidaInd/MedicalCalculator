@@ -95,7 +95,7 @@
 -dontwarn kotlinx.coroutines.**
 
 # Preserve your app's main package
--keep class com.vikasbhardwaj.medicalcalculator.** { *; }
+-keep class com.vikasbhardwaj.medcal.** { *; }
 
 # Optimize settings
 -optimizations !code/simplification/arithmetic,!field/*,!class/merging/*

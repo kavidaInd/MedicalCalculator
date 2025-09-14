@@ -1,0 +1,6 @@
+package com.vikasbhardwaj.medcal.domain.model
+
+data class SignInResult(
+    val userData: UserData?,
+    val error: String?
+)

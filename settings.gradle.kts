@@ -15,5 +15,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MedicalCalculator" // Ensure consistency (remove space)
+rootProject.name = "MedCal" // Ensure consistency (remove space)
 include(":app")

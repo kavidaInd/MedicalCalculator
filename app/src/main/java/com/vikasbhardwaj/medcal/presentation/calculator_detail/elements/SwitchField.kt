@@ -1,0 +1,54 @@
+package com.vikasbhardwaj.medcal.presentation.calculator_detail.elements
+
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.vikasbhardwaj.medcal.data.remote.dto.Field
+import com.vikasbhardwaj.medcal.presentation.calculator_detail.CalculatorDetailUiState
+import com.vikasbhardwaj.medcal.presentation.calculator_detail.CalculatorDetailViewModel
+import com.vikasbhardwaj.medcal.presentation.ui.theme.MedCalTheme
+import com.vikasbhardwaj.medcal.presentation.util.sanitize
+
+@Composable
+fun SwitchField(
+    field: Field,
+    uiState: CalculatorDetailUiState,
+    viewModel: CalculatorDetailViewModel
+) {
+    MedCalTheme {
+        val key = sanitize(field.name)
+        val checked = uiState.inputs[key]?.toString()?.toBooleanStrictOrNull() ?: false
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = field.name,
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f)
+            )
+            Switch(
+                checked = checked,
+                onCheckedChange = { isChecked ->
+                    viewModel.updateInput(key, isChecked.toString())
+                },
+                modifier = Modifier.semantics {
+                    contentDescription = "Toggle ${field.name}"
+                }
+            )
+        }
+    }
+}

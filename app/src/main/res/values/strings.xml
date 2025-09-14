@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">MedCalc Medical Calculator</string>
+    <string name="app_name">Medical Calculator</string>
     <string name="first_onboarding_title">Access reliable medical calculators</string>
     <string name="second_onboarding_title">All your clinical tools in one place</string>
     <string name="third_onboarding_title">Evidence-based, offline, and easy to use</string>
@@ -9,7 +9,7 @@
     <string name="done">Done</string>
     <string name="sign_in_with_google">Sign in with Google</string>
     <string name="sign_in_with_google_loading">Sign in you</string>
-    <string name="news_icon">MedCalc icon</string>
+    <string name="news_icon">Icon</string>
     <string name="sign_in_desc">Save your bookmarks and access personalized medical tools</string>
     <string name="web_client_id">292101499760-kc3mk4rikg2n8qfni957cbg7hffiqav1.apps.googleusercontent.com</string>
     <string name="default_web_client_id">292101499760-kc3mk4rikg2n8qfni957cbg7hffiqav1.apps.googleusercontent.com</string>
