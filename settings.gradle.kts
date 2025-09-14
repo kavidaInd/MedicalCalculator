@@ -11,9 +11,10 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
-        maven("https://jitpack.io") // Required for libraries hosted on JitPack
+        maven("https://jitpack.io")
+        maven("https://oss.sonatype.org/content/repositories/snapshots/")
     }
 }
 
-rootProject.name = "MedCal" // Ensure consistency (remove space)
+rootProject.name = "MedCal"
 include(":app")

@@ -1,104 +1,87 @@
-# General Android rules
--keep public class * extends android.app.Application
--keep public class * extends android.content.BroadcastReceiver
--keep public class * extends android.app.Service
--keep public class * extends android.content.ContentProvider
--keep public class * extends android.view.View {
-    public <init>(android.content.Context);
-    public <init>(android.content.Context, android.util.AttributeSet);
-    public <init>(android.content.Context, android.util.AttributeSet, int);
-}
--keepclasseswithmembers class * {
-    public <init>(android.content.Context, android.util.AttributeSet);
-    public <init>(android.content.Context, android.util.AttributeSet, int);
-}
--dontwarn android.arch.**
--dontwarn androidx.**
+########################################
+# General
+########################################
+-dontnote
+-dontwarn sun.misc.**
+-dontwarn java.lang.invoke.*
+-keep class kotlin.Metadata { *; }
 
-# Keep attributes for Parcelable classes
--keepattributes InnerClasses
--keepattributes Signature
--keepattributes *Annotation*
--keepclasseswithmembers class * implements android.os.Parcelable {
-    public static final android.os.Parcelable$Creator *;
-}
+# Retain annotations (needed for Hilt, Room, Moshi, Retrofit)
+-keepattributes *Annotation*, InnerClasses, Signature, EnclosingMethod
 
-# Timber (logging library)
--assumenosideeffects class timber.log.Timber {
-    public static *** d(...);
-    public static *** i(...);
-    public static *** w(...);
-    public static *** e(...);
-    public static *** wtf(...);
-}
-
-# Retrofit and Moshi
--keep class retrofit2.** { *; }
--keepattributes Signature
--keepattributes *Annotation*
--keep class com.squareup.moshi.** { *; }
--dontwarn okhttp3.**
-
-# Room Database
--keep class androidx.room.** { *; }
--keep @androidx.room.* class * { *; }
--keepattributes *Annotation*
-
-# Firebase (Auth, Firestore, Crashlytics, Analytics, Performance)
--keep class com.google.firebase.** { *; }
--dontwarn com.google.firebase.**
--keepattributes *Annotation*
--keep public class * extends com.google.firebase.components.ComponentRegistrar { *; }
-
-# Compose
+########################################
+# AndroidX / Compose
+########################################
 -keep class androidx.compose.** { *; }
--keepclassmembers class androidx.compose.** { *; }
+-keep class androidx.activity.** { *; }
+-keep class androidx.navigation.** { *; }
+-keepclassmembers class * extends androidx.lifecycle.ViewModel {
+    <init>(...);
+}
 -dontwarn androidx.compose.**
 
-# Paging
--keep class androidx.paging.** { *; }
-
-# Hilt (Dependency Injection)
+########################################
+# Hilt / Dagger
+########################################
 -keep class dagger.hilt.** { *; }
--keep class androidx.hilt.** { *; }
--keep class dagger.internal.** { *; }
--dontwarn javax.annotation.**
+-keep class * implements dagger.hilt.internal.GeneratedComponent { *; }
+-keep class * extends dagger.hilt.EntryPoint { *; }
+-keep class * extends dagger.hilt.InstallIn { *; }
+-keep class * extends dagger.hilt.components.SingletonComponent { *; }
+-keep class * extends androidx.hilt.work.HiltWorker { *; }
+-dontwarn dagger.hilt.internal.**
 
-# Lottie (Animation)
--keep class com.airbnb.lottie.** { *; }
--dontwarn com.airbnb.lottie.**
+########################################
+# Room
+########################################
+-keep class androidx.room.** { *; }
+-keep @androidx.room.Dao public interface * { *; }
+-keepclassmembers class * {
+    @androidx.room.* <methods>;
+}
+-dontwarn androidx.room.paging.**
 
-# Gson
--keep class com.google.gson.** { *; }
--keepattributes *Annotation*
+########################################
+# Retrofit / Moshi
+########################################
+-keepattributes Signature
+-keep class retrofit2.** { *; }
+-dontwarn retrofit2.Platform
+-keep class com.squareup.moshi.** { *; }
+-keep @com.squareup.moshi.JsonClass class * { *; }
+-keepclassmembers class * {
+    @com.squareup.moshi.* <fields>;
+}
 
-# Coil (Image Loading)
--keep class coil.** { *; }
--dontwarn coil.**
+########################################
+# Firebase
+########################################
+-keep class com.google.firebase.** { *; }
+-dontwarn com.google.firebase.**
 
-# OkHttp (Networking)
--keep class okhttp3.** { *; }
--dontwarn okhttp3.**
+########################################
+# Google Play Billing
+########################################
+-keep class com.android.billingclient.** { *; }
+-dontwarn com.android.billingclient.**
 
+########################################
+# Google Play Services Auth
+########################################
+-keep class com.google.android.gms.** { *; }
+-dontwarn com.google.android.gms.**
+
+########################################
 # WorkManager
+########################################
 -keep class androidx.work.** { *; }
+-dontwarn androidx.work.impl.**
 
-# Exclude test dependencies from release builds
--dontwarn androidx.test.**
--dontwarn junit.framework.**
-
-# Accompanist (Navigation Animation)
--keep class com.google.accompanist.** { *; }
-
-# Prevent warnings for generated code
--dontwarn androidx.lifecycle.GeneratedAdapter
--dontwarn kotlinx.coroutines.**
-
-# Preserve your app's main package
--keep class com.vikasbhardwaj.medcal.** { *; }
-
-# Optimize settings
--optimizations !code/simplification/arithmetic,!field/*,!class/merging/*
--dontpreverify
--ignorewarnings
--verbose
+########################################
+# Timber (strip debug)
+########################################
+-assumenosideeffects class timber.log.Timber {
+    public static *** d(...);
+    public static *** v(...);
+    public static *** i(...);
+}
